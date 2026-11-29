@@ -13,4 +13,4 @@ if (oItemManager.hasGunpowder) {
 	t.purpose = 1;
 }
 
-audio_play_sound_at(aBoom, x, y, z, 1, 1, 1, false, 0, global.sfxAudio)
+audio_play_sound_at(aBoom, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)

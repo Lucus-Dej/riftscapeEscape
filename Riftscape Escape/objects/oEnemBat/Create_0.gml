@@ -18,9 +18,8 @@ if (layer_get_name(layer) != "Flying") {
 }
 maxDist = 256;
 if (global.difficulty >= 4) {
-	shoot_delay = 20;
+	shoot_delay = 55;
 	dashDuration = 20;
 	dashSpeed = 8;
 	damage = 15;
-	show_debug_message("EVIL MODE ACTIVATED")
 }

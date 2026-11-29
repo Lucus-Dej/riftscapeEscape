@@ -161,7 +161,7 @@ if (shoot_cooldown <= 0) {
 				chargeTargetX = oTruePlayer.x;
 				chargeTargetY = oTruePlayer.y;
 				chargeDir = point_direction(x, y, chargeTargetX, chargeTargetY);
-				audio_play_sound(aPortalOpen, 1, 0, global.sfxAudio)
+				audio_play_sound_at(aPortalOpen, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
 				path_end();
 				state = RIFTERCHARGE.WINDUP;
 				attackTimer = attackDelay;

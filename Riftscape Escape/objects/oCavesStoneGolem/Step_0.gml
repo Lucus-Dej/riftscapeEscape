@@ -23,7 +23,7 @@ if (!halfRaged && !fullRaged && rageTimer > rageBreak*0.5) {
 if (!fullRaged && rageTimer >= rageBreak) {
 	image_index = 2;
 	fullRaged = true;
-	speedBonus += 0.4;
+	speedBonus += 0.8;
 	bullet_speed+= 2;
 	enemSpeed = initalSpeed;
 }

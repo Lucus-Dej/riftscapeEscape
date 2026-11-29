@@ -10,12 +10,12 @@ recoil_timer = 4;
  enemyHP = 6.3;
 
 ang = 0;
-enemSpeed = 1.4;
+enemSpeed = 2.4;
 baseSpeed = enemSpeed;
 damage = 32.5;
 bullet_speed = 4;
 playerPercent = 0;
 if (global.difficulty >= 4) {
 	damage = 37;
-	shoot_delay = 140;
+	shoot_delay = 135;
 }

@@ -9,7 +9,7 @@ recoil_timer = 0;
 on_cooldown = false;
 
 ang = 0;
-enemSpeed = 3.15;
+enemSpeed = 4.45;
 baseSpeed = enemSpeed;
 damage = 14;
 bullet_speed = 5;

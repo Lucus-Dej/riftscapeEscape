@@ -18,7 +18,16 @@ global.lifestats = {
 }
 queueEvilRuneAdd = false;
 extendRun = false;
-//audio_falloff_set_model(audio_falloff_exponent_distance);
+
+
+// audio stuff
+global.maxHearingDist = 1024;
+global.dropOffStarting = 20;
+global.audioMultiplier = 15;
+
+audio_falloff_set_model(audio_falloff_exponent_distance_scaled);
+audio_listener_orientation(0,1,0,  0,0,1)
+
 // meta challenge progrssion
 password = "CONQUEST";
 inputIndex = 0;

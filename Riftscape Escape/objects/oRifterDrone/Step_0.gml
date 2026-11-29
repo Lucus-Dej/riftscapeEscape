@@ -4,7 +4,7 @@ if (brainDead) {
 }
 
 if (!canSeePlayer || point_distance(x, y, oTruePlayer.x, oTruePlayer.y) > 256) {
-	enemSpeed = initalSpeed*3.2;
+	enemSpeed = initalSpeed*5.2;
 } else if (canSeePlayer) {
 	enemSpeed = initalSpeed;
 } 

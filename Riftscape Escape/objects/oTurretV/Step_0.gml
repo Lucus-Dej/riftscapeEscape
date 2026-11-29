@@ -13,7 +13,11 @@ if (cooldown > 0) {
 } else {
 	if (instance_exists(target) && canSeePlayer) {
 		var f = bulletFire(x, y, dir+40, 8, 25, oBadBullet, id);
+		f.isGhost = true;
+		f.image_alpha = 0.8;
 		var t = bulletFire(x, y, dir-40, 8, 25, oBadBullet, id);
+		t.isGhost = true;
+		t.image_alpha = 0.8;
 		cooldown = delay;
 	}
 	

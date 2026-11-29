@@ -20,6 +20,6 @@ target = noone;
 fire = false;
 damageArray = [];
 damageTimerArray = [];
-dmgRefreshTime = 300;
+dmgRefreshTime = 600;
 targetList = ds_list_create();
 damage = 0;

@@ -56,7 +56,7 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 				global.enemBulletCount++;
 			}
 			if (global.enemBulletCount <= 2) {
-				audio_play_sound(aEnemFire, 1, false, global.sfxAudio)
+				audio_play_sound_at(aEnemFire, _x, _y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
 			}
 			
 		}
@@ -98,7 +98,7 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 				b.sprite_index = sMinionFateBullet;
 			}
 			if (!_silent) {
-				audio_play_sound(aSniperMiss, 1, false, global.sfxAudio)
+				audio_play_sound_at(aSniperMiss, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
 			}
 			
 		}
@@ -170,7 +170,7 @@ function bulletFireAt(_x, _y, _target, _speed, _damage, _bulletType, _owner) {
     return bulletFire(_x, _y, dir, _speed, _damage, _bulletType, _owner);
 }
 function playerBulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner) {
-	audio_play_sound(aPlayerFire, 1, false, global.sfxAudio)
+	audio_play_sound_at(aPlayerFire, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
 	if (!instance_exists(_owner)) {
 		exit;
 	}
@@ -239,18 +239,8 @@ function playerBulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner) {
 		t.image_xscale /= 1.5;
 		t.image_yscale /= 1.5;
 	}
-	/*var critNum = irandom_range(1, 100) + global.playerTime;
-	if (critNum >= 100 || oPlayerManager.trueCrit) {
-		oPlayerManager.trueCrit = false;
-		b.damage = b.damage * (1.3+(global.playerTime*0.015));
-		b.image_xscale += 0.5;
-		b.image_yscale += 0.5;
-		b.image_blend = c_aqua;
-		b.critShot = true;
-		audio_play_sound(aSniperMiss, 1, false, global.sfxAudio)
-	} else {
-		audio_play_sound(aPlayerFire, 1, false, global.sfxAudio)
-	}*/
+
+
 	if (instance_exists(oItemManager)) {
 		if (oItemManager.hasMetalOrb) {
 			var orbAngOffset = 25;
@@ -266,22 +256,7 @@ function playerBulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner) {
 						sideBulletA.turretApplied = true;
 					}
 				}
-				/*
-				sideBulletA.baseSpeed = _speed;
-				sideBulletA.direction = _dir+orbAngOffset;
-				sideBulletA.image_angle = _dir+orbAngOffset;
-				sideBulletA.speed = _speed;
-				sideBulletA.damage = _damage*0.65;
-				sideBulletA.owner = _owner;
-				var critNumA = irandom_range(1, 100) + global.playerTime;
-				if (critNumA >= 100 || oPlayerManager.trueCrit) {
-					oPlayerManager.trueCrit = false;
-					sideBulletA.damage = b.damage * (1.3+(global.playerTime/40))*0.65;
-					sideBulletA.image_xscale += 0.5;
-					sideBulletA.image_yscale += 0.5;
-					sideBulletA.image_blend = c_aqua;
-					audio_play_sound(aSniperMiss, 1, false, global.sfxAudio)
-				}*/
+				
 				if (place_meeting(_owner.x, _owner.y, oCricleOfFate) && oPlayerManager.hasCircleReality && _owner.object_index == oTruePlayer) {
 					 var t = bulletFire(_x, _y, _dir+orbAngOffset, _speed*0.6, _damage*0.3, _bulletType, _owner);
 						t.image_xscale /= 1.5;
@@ -301,23 +276,7 @@ function playerBulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner) {
 						sideBulletB.isTurret = false;
 						sideBulletB.turretApplied = true;
 					}
-				}/*
-				sideBulletB.baseSpeed = _dir;
-				sideBulletB.direction = _dir-orbAngOffset;
-				sideBulletB.image_angle = _dir-orbAngOffset;
-				sideBulletB.speed = _speed;
-				sideBulletB.damage = _damage*0.65;
-				sideBulletA.owner = _owner;
-				sideBulletB.owner = _owner;
-				var critNumB = irandom_range(1, 100 ) + global.playerTime;
-				if (critNumB >= 100 || oPlayerManager.trueCrit) {
-					oPlayerManager.trueCrit = false;
-					sideBulletB.damage = b.damage * (1.3+(global.playerTime/40))*0.65;
-					sideBulletB.image_xscale += 0.5;
-					sideBulletB.image_yscale += 0.5;
-					sideBulletB.image_blend = c_aqua;
-					audio_play_sound(aSniperMiss, 1, false, global.sfxAudio)
-				}*/
+				}
 				if (place_meeting(_owner.x, _owner.y, oCricleOfFate) && oPlayerManager.hasCircleReality && _owner.object_index == oTruePlayer) {
 					 var t = bulletFire(_x, _y, _dir-orbAngOffset, _speed*0.6, _damage*0.3, _bulletType, _owner);
 						t.image_xscale /= 1.5;

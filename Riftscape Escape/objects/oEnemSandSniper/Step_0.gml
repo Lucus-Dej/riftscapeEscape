@@ -4,7 +4,7 @@ if (brainDead) {
 }
 
 if (!canSeePlayer) {
-	enemSpeed = initalSpeed*15;
+	enemSpeed = initalSpeed*22;
 	image_alpha = 1;
 } else if (canSeePlayer) {
 	image_alpha = modifiedAlpha;

@@ -7,7 +7,7 @@ var playerDir = point_direction(x, y, oTruePlayer.x, oTruePlayer.y);
 image_angle = playerDir+90;
 
 if (!canSeePlayer) {
-	tempSpeedMult = 3;
+	tempSpeedMult = 2;
 } else if (canSeePlayer) {
 	tempSpeedMult = 1;
 }

@@ -1,5 +1,5 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"new bullet bounce code",
   "name":"new bullet bounce code",
   "parent":{

@@ -22,7 +22,7 @@ if (state == ENEM_STATE.CHASE) {
 		chargeTargetX = oTruePlayer.x;
 		chargeTargetY = oTruePlayer.y;
 		chargeDir = point_direction(x, y, chargeTargetX, chargeTargetY);
-		audio_play_sound(aPortalOpen, 1, 0, global.sfxAudio)
+		audio_play_sound_at(aPortalOpen, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
 		canPathfind = false;
 		path_end();
 		state = ENEM_STATE.WINDUP;
@@ -39,9 +39,9 @@ if (state == ENEM_STATE.WINDUP) {
 		chargeBonus = 3;
 		contactDamage *= chargeBonus;
 		if (enraged) {
-			enemSpeed = 16;
+			enemSpeed = 18;
 		} else {
-			enemSpeed = 14;
+			enemSpeed = 15;
 		}
 	}
 }
@@ -60,27 +60,29 @@ if (state == ENEM_STATE.CHARGE) {
 	}
 	
 	var moved = false;
-	
+
 	if (!place_meeting(x + hsp, y + vsp, oIndestructable) && !place_meeting(x + hsp, y + vsp, oAbyss)) {
-        x += hsp;
-		y += vsp;
-		moved = true;
-    } else {
-        if (!place_meeting(x + hsp, y, oIndestructable) && !place_meeting(x + hsp, y + vsp, oAbyss)) {
-			x += hsp;
-			moved = true;
-		}
-		if (!place_meeting(x, y + vsp, oIndestructable) && !place_meeting(x + hsp, y + vsp, oAbyss)) {
-			y += vsp;
-			moved = true;
-		}
+	    x += hsp;
+	    y += vsp;
+	    moved = true;
+	} else {
+		if (!place_meeting(x + hsp, y, oIndestructable) && !place_meeting(x + hsp, y, oAbyss)) {
+	        x += hsp;
+	        moved = true;
+	    }
+		
+		if (!place_meeting(x, y + vsp, oIndestructable) && !place_meeting(x, y + vsp, oAbyss)) {
+	        y += vsp;
+	        moved = true;
+	    }
 	}
+
 	if (chargeTime <= 0 || !moved) {
-		state = ENEM_STATE.RECOVER;
-		contactDamage /= chargeBonus;
-		chargeBonus = 0;
-		enemSpeed = 0;
-		path_timer = path_cooldown;
+	    state = ENEM_STATE.RECOVER;
+	    contactDamage /= chargeBonus;
+	    chargeBonus = 0;
+	    enemSpeed = 0;
+	    path_timer = path_cooldown;
 	}
 }
 

@@ -1,7 +1,7 @@
 event_inherited();
 
 shoot_cooldown = irandom_range(10, 25);
-enemSpeed = 0.6;
+enemSpeed = 1.3;
 baseSpeed = enemSpeed;
 bullet_speed = 10.5;
 shoot_delay = 200;
@@ -16,5 +16,5 @@ damage = 19;
 ang = irandom_range(35, 60);
 if (global.difficulty >= 4) {
 	damage = 23;
-	shoot_delay = 160;
+	shoot_delay = 110;
 }

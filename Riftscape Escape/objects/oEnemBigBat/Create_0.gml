@@ -5,7 +5,7 @@ enemyHP = 4.2;
 enemSpeed = 0.5;
 baseSpeed = enemSpeed;
 damage = 17.5;
-bullet_speed = 6.5;
+bullet_speed = 4.5;
 searchPlayer();
 isDashing = false;
 dashDuration = 80;
@@ -19,8 +19,8 @@ if (layer_get_name(layer) != "Flying") {
 image_xscale += 1;
 image_yscale += 1;
 if (global.difficulty >= 4) {
-	dashSpeed = 4.4;
-	shoot_delay = 70;
-	dashDuration = 35;
+	dashSpeed = 5.4;
+	shoot_delay = 65;
+	dashDuration = 25;
 	damage = 22.5;
 }

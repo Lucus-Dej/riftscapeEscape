@@ -9,6 +9,6 @@ oTurretFire, oTurretFireDouble, oTurretFireTriple, oTurretFireQuad, oTurretHomin
 
 currentTurret = noone;
 turretIndex = -1;
-switchCooldown = 120;
+switchCooldown = 480;
 switchTimer = switchCooldown;
 childExistence = childExistenceTot;

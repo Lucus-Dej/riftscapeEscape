@@ -170,7 +170,7 @@ enum damageType {
 global.contactDmg = 0;
 dodgeContactDmg = 0;
 addHPBonus = 0;
-baseSpeed = 7;
+baseSpeed = 8.5;
 statSpeed = 0;
 dodgeSpeed = 0;
 overHealthSpeedBonus = 0;

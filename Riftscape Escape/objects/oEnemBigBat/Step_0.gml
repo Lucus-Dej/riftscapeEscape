@@ -38,6 +38,8 @@ if (shoot_cooldown <= 0) {
 		var futureY = oTruePlayer.y + oTruePlayer.vsp*tth*0.8;
 		var dir = point_direction(x, y,futureX, futureY);
 		var bullet = bulletFire(x, y, dir, bullet_speed, damage, oBadBullet, id);
+		bullet.image_xscale += 0.5;
+		bullet.image_yscale += 0.5;
 		bullet.isGhost = true;
 		with (bullet) {
 			if (layer_get_name(layer) != "Flying") {

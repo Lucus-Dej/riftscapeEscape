@@ -4,4 +4,4 @@ damageArray = [];
 damageTimerArray = [];
 dmgRefreshTime = 60;
 flash = 1;
-audio_play_sound(aLightning, 4, false, global.sfxAudio)
+audio_play_sound_at(aLightning, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)

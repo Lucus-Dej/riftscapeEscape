@@ -10,5 +10,5 @@ if (oItemManager.hasIceCharm) {
 		snow.direction = inc*i;
 		snow.speed = 6;
 	}
-	instance_create_layer(x, y, "Items", oLightningCircle);
+
 }

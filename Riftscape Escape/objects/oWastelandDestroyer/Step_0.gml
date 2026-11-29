@@ -214,7 +214,7 @@ if (shoot_cooldown <= 0) {
 		var target = oTruePlayer;
 		var inc = 360/missleMax;
 		if (missleMax > missleCount) {
-			audio_play_sound(aBoom, 1, false, global.sfxAudio)
+			audio_play_sound_at(aBoom, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
 			var startingX = lengthdir_x(sprite_width/6, missleDir);
 			var startingY = lengthdir_y(sprite_height/6, missleDir);
 			var rocket = bulletFire(x+startingX, y+startingY, missleDir, 6, damage, oBadBullet, id);

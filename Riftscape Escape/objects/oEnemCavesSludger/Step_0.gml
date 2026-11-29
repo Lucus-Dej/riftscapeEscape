@@ -28,7 +28,7 @@ if (shoot_cooldown <= 0) {
 	var bullet = bulletFire(x, y, dir, bullet_speed, damage, oBadBullet, id);
 
     shoot_cooldown = shoot_delay;
-	var sand = instance_create_layer(x, y, "Instances", oSludgerSludge);
+	var sand = instance_create_layer(x, y, "Items", oSludgerSludge);
 	sand.image_xscale = 0.1;
 	sand.image_yscale = 0.1;
 	if (isBoss) {

@@ -9,6 +9,6 @@ baseSpeed = enemSpeed;
 damage = 12.5;
 contactDamage = damage;
 if (global.difficulty >= 4) {
-	shoot_delay = 30;
+	enemSpeed += 1.45;
 	damage = 15;
 }

@@ -10,5 +10,5 @@ contactDamage = 30;
 damage = contactDamage;
 if (global.difficulty >= 4) {
 	damage = 20;
-	shoot_delay = 25;
+	enemSpeed += 1.75;
 }

@@ -1,5 +1,10 @@
 global.gameSteps++;
 restartRunKey = keyboard_check(ord("L"));
+if (instance_exists(oTruePlayer)) {
+	audio_listener_position(oTruePlayer.x, oTruePlayer.y, 0);
+} else {
+	audio_listener_position(x, y, 0);
+}
 if (restartRunKey) {
 	restartRunCurrent++;
 	if (instance_exists(oLightManager)) {
