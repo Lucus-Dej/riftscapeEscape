@@ -45,19 +45,19 @@ function essenceUp() {
 
 
 function realityDown() {
-	if (global.playerReality > 0) {
+	if (global.playerReality > 1) {
 		global.playerReality--;
 		oPlayerManager.statSpeed = sqrt(global.playerReality) * 0.55;
 	}
 }
 function fateDown() {
-	if (global.playerFate > 0) {
+	if (global.playerFate > 1) {
 		global.playerFate--;
 		oPlayerManager.fateDamageBuff = sqrt(global.playerFate)*0.22-0.23;
 	}
 }
 function thoughtDown() {
-	if (global.playerThought > 0) {
+	if (global.playerThought > 1) {
 		global.playerThought--;
 		
 		oPlayerManager.statCooldown -= 1;
@@ -98,13 +98,13 @@ function healthDown(_bonus) {
 	}
 }
 function timeDown() {
-	if (global.playerTime > 0) {
+	if (global.playerTime > 1) {
 		global.playerTime--;
 	}
 }
 
 function essenceDown() {
-	if (global.playerEssence > 0) {
+	if (global.playerEssence > 1) {
 		global.playerEssence--;
 	}
 }

@@ -26,7 +26,7 @@ function consumableAdd (_item) {
 		break;
 	}
 }
-function rollConsumable(_mngr) {
+function rollConsumable(_mngr, _xBon = 0, _yBon = 0) {
 	var ranCheck = irandom_range(1, 100) + global.playerTime*1.5 - 1.5;
 	if (global.difficulty == 1) {
 		ranCheck += 15;
@@ -40,7 +40,7 @@ function rollConsumable(_mngr) {
 			powerUp = oDust;
 		}
 		with (_mngr) {
-			instance_create_layer(x, y, "Instances", powerUp);
+			instance_create_layer(x+_xBon, y+_yBon, "Instances", powerUp);
 		}
 	}
 }
@@ -94,9 +94,6 @@ function itemAdd(_item, _addToInventory = true){
 		case oRadioactiveMaterial:
 		oItemManager.hasRadioactiveMaterial = true;
 		break;
-		case oBottleOil:
-		oItemManager.hasBottleOil = true;
-		break;
 		case oPropheticRune:
 		oItemManager.hasPropheticRune = true;
 		break;
@@ -105,6 +102,7 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		case oOilBarrel:
 		oItemManager.hasOilBarrel = true;
+		oItemManager.hasBottleOil = true;
 		break;
 		case oD2:
 		oItemManager.hasD2 = true;
@@ -475,9 +473,6 @@ function displayItemFunction(_item){
 		case oRifterBloodSample:
 		desc = "Rifter Blood Sample: Critical Hits Cause Enemies To Bleed";
 		break;
-		case oBottleOil:
-		desc = "Bottle Of Oil: Chance For Bullets To Leave Oil Spill Behind";
-		break;
 		case oPropheticRune:
 		desc = "Prophetic Rune: Graze Bullets For Cooldown Bonus";
 		break;
@@ -485,7 +480,7 @@ function displayItemFunction(_item){
 		desc = "Antidote: Gain Immunity To Poison DoT";
 		break;
 		case oOilBarrel:
-		desc = "Oil Barrel: Taking Damage Has A Chance To Cause A Small DoT To Nearby Enemies";
+		desc = "Oil Barrel: Chance For Oil Spill + Taking Damage Can Burn Nearby Enemies";
 		break;
 		case oD2:
 		desc = "D2: Chance To Reroll An Item When Taking Damage. Gain Luck When This Occurs";
@@ -854,9 +849,6 @@ function itemRemove(_item, _removeFromInventory = true){
 		case oRadioactiveMaterial:
 		oItemManager.hasRadioactiveMaterial = false;
 		break;
-		case oBottleOil:
-		oItemManager.hasBottleOil = false;
-		break;
 		case oPropheticRune:
 		oItemManager.hasPropheticRune = false;
 		break;
@@ -865,6 +857,7 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		case oOilBarrel:
 		oItemManager.hasOilBarrel = false;
+		oItemManager.hasBottleOil = false;
 		break;
 		
 		case oD2:

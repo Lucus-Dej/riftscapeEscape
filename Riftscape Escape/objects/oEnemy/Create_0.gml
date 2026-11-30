@@ -11,7 +11,7 @@ maxLinks = global.playerTime;
 checkCircleFlag = false;
 if (instance_exists(oCricleOfFate)) {
 	with (oCricleOfFate) {
-		if !(playerLeftCircle) {
+		if (!playerLeftCircle) {
 			other.checkCircleFlag = true;
 		}
 	}

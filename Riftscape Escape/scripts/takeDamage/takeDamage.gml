@@ -246,32 +246,38 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 				if (_source.checkCircleFlag) {
 					if (instance_exists(oCricleOfFate)) {
 						with (oCricleOfFate) {
-							if (!playerLeftCircle) {
+							if (!global.meta.challenges.beatBossWhileInisdeCircle && !playerLeftCircle) {
 								global.meta.challenges.beatBossWhileInisdeCircle = true;
+								showChallenge("beatBossWhileInisdeCircle")
 							}
 						}
 					}
 				}
 				if (array_length(_source.damagedByArray) == 1) {
 					var dmgCheck = _source.damagedByArray[0];
-					if (dmgCheck == damageType.torzMinion) {
+					if (dmgCheck == damageType.torzMinion && !global.meta.challenges.beatBossWithOnlyMinion) {
 						global.meta.challenges.beatBossWithOnlyMinion = true;
+						showChallenge("beatBossWithOnlyMinion")
 					}
 					
-					if (dmgCheck == damageType.dodge) {
+					if (dmgCheck == damageType.dodge && !global.meta.challenges.beatBossWithOnlyDodge) {
 						global.meta.challenges.beatBossWithOnlyDodge = true;
+						showChallenge("beatBossWithOnlyDodge")
 					}
 					
-					if (dmgCheck == damageType.husk) {
+					if (dmgCheck == damageType.husk && !global.meta.challenges.beatBossWithOnlyHus) {
 						global.meta.challenges.beatBossWithOnlyHusk = true;
+						showChallenge("beatBossWithOnlyHusk")
 					}
 					
-					if (dmgCheck == damageType.sword) {
+					if (dmgCheck == damageType.sword && !global.meta.challenges.beatBossWithOnlySword) {
 						global.meta.challenges.beatBossWithOnlySword = true;
+						showChallenge("beatBossWithOnlySword")
 					}
 					
-					if (dmgCheck == damageType.bomb) {
+					if (dmgCheck == damageType.bomb && !global.meta.challenges.beatBossWithOnlyBomb) {
 						global.meta.challenges.beatBossWithOnlyBomb = true;
+						showChallenge("beatBossWithOnlyBomb")
 					}
 				}
 			}
@@ -299,8 +305,8 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 		}
 	}
 }
-function playerTakeDamage(_dmg, _type = damageType.basic, _source = noone) {
-	if (oPlayerManager.iframes <= 0) {
+function playerTakeDamage(_dmg, _type = damageType.basic, _source = noone, _ignoreIframes = false) {
+	if (oPlayerManager.iframes <= 0 || _ignoreIframes) {
 		if (instance_exists(oJavWarMinion)) {
 			with (oJavWarMinion) {
 				warPowerDmg++;
@@ -322,8 +328,8 @@ function playerTakeDamage(_dmg, _type = damageType.basic, _source = noone) {
 			oPlayerManager.dodgeLifeBonus -= _dmg;
 			addDamageNumber(312+irandom_range(-3, 3), 64+irandom_range(-3, 3), _dmg, c_white, , true, oTruePlayer.id);
 		} else if (oPlayerManager.inOverhealth) {
-			addDamageNumber(312+irandom_range(-3, 3), 64+irandom_range(-3, 3), oPlayerManager.overhealthTimer/3, c_aqua, , true, oTruePlayer.id);
-			oPlayerManager.overhealthTimer -= 17.5;
+			addDamageNumber(312+irandom_range(-3, 3), 64+irandom_range(-3, 3), (_dmg*(1-global.playerEssence*0.02)), c_aqua, , true, oTruePlayer.id);
+			oPlayerManager.overhealthTimer -= (_dmg*(1-global.playerEssence*0.02));
 			
 		} else {
 			global.player_health -= _dmg;

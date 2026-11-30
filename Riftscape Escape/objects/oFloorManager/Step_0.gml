@@ -160,7 +160,7 @@ if (floorState == genState.complete ) {
 	}
 	
 	var ritualIndex = -1;
-	var ritualCheck = irandom_range(1, 100) + global.playerTime*0.4;
+	var ritualCheck = irandom_range(1, 100) + global.playerTime*0.4+specialRoomBonus;
 	if (global.difficulty == 4) {
 		ritualCheck += 10;
 	}
@@ -209,7 +209,7 @@ if (floorState == genState.complete ) {
 	}
 	
 	var arenaIndex = -1;
-	var arenaCheck = irandom_range(1, 100) + global.playerTime*0.4;
+	var arenaCheck = irandom_range(1, 100) + global.playerTime*0.4+specialRoomBonus;
 	if (global.difficulty == 4) {
 		arenaCheck += 10;
 	}
@@ -261,7 +261,7 @@ if (floorState == genState.complete ) {
 		
 	
 	var runeIndex = 0;
-	var runeCheck = irandom_range(1, 100) + global.playerTime*0.4 + oItemManager.dustCount;
+	var runeCheck = irandom_range(1, 100) + global.playerTime*0.4 + oItemManager.dustCount+specialRoomBonus;
 	if (global.difficulty == 4) {
 		runeCheck += 10;
 	}
@@ -311,7 +311,7 @@ if (floorState == genState.complete ) {
 	
 	
 	var confluxIndex = 0;
-	var confluxCheck = irandom_range(1, 100) + global.playerTime*0.4 + global.playerFate*0.2;
+	var confluxCheck = irandom_range(1, 100) + global.playerTime*0.4 + global.playerFate*0.2+specialRoomBonus;
 	if (global.difficulty == 4) {
 		confluxCheck += 10;
 	}
@@ -359,7 +359,7 @@ if (floorState == genState.complete ) {
 		}
 	}
 	var pureIndex = 0;
-	var pureCheck = irandom_range(1, 100) + global.playerTime*0.6;
+	var pureCheck = irandom_range(1, 100) + global.playerTime*0.6+specialRoomBonus;
 	if (global.difficulty == 4) {
 		pureCheck += 10;
 	}
@@ -407,7 +407,7 @@ if (floorState == genState.complete ) {
 		}
 	}
 	var shopIndex = 0;
-	var shopCheck = irandom_range(1, 100) + global.playerTime*0.8;
+	var shopCheck = irandom_range(1, 100) + global.playerTime*0.8+specialRoomBonus;
 	var luck = oItemManager.luckBonus+ oItemManager.reflectiveGemLuckBonus + global.playerTime;
 	if (global.difficulty == 4) {
 		shopCheck += 10;

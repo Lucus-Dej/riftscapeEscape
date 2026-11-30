@@ -13,7 +13,8 @@ if (array_length(dotArray) > 0) {
 					dot.time =0;
 					break;	
 				}
-				global.player_health -= dot.damage;
+				playerTakeDamage(dot.damage, dot.type, dot.source, true)
+				//global.player_health -= dot.damage;
 				oPlayer.flash = 1.4;
 			}
 			

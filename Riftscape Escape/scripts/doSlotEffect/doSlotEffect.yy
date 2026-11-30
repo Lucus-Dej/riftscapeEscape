@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"doSlotEffect",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"doSlotEffect",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

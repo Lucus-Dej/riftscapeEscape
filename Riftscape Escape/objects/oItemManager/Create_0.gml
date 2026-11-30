@@ -102,7 +102,7 @@ ds_list_add(runeItemList, oBloodCharm, oPoisonCharm, oIceCharm, oLightningCharm,
 
 ds_list_add(simpleItemList, oBloodySkull, oPottedPlant, oDeformedBrain,oTornPainting,oBurntBook,oBlueprint);
 
-ds_list_add(commonItemList, oRadioactiveMaterial, oBottleOil,
+ds_list_add(commonItemList, oRadioactiveMaterial,
 	oPropheticRune, oD2, oSmallSculpture, oBrokenBoomerang)
 ds_list_add(rareItemList, oRifterBloodSample, oPlasmaOrb, 
 	oAntidote, oWeightlessHourglass, oOilBarrel, oHarvestBook, oBloodyGem, 

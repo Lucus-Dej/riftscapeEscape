@@ -10,6 +10,7 @@ global.roomQueue = ds_queue_create();
 global.roomStack = ds_stack_create();
 currentRequest = noone;
 doorTimer = 12;
+specialRoomBonus = 0;
 enum genState {
 	idle, 
 	generating, 

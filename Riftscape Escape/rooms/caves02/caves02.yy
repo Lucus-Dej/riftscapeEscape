@@ -179,7 +179,6 @@
     {"name":"inst_6FEE43FB","path":"rooms/caves02/caves02.yy",},
     {"name":"inst_7772AB76","path":"rooms/caves02/caves02.yy",},
     {"name":"inst_669C8AFC","path":"rooms/caves02/caves02.yy",},
-    {"name":"inst_567FC74C","path":"rooms/caves02/caves02.yy",},
     {"name":"inst_78CE404B","path":"rooms/caves02/caves02.yy",},
     {"name":"inst_FEC8AE0","path":"rooms/caves02/caves02.yy",},
     {"name":"inst_2FE3A765","path":"rooms/caves02/caves02.yy",},
@@ -516,9 +515,6 @@
         {"$GMRInstance":"v4","%Name":"inst_669C8AFC","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_669C8AFC","objectId":{"name":"oAlternatingSpikes","path":"objects/oAlternatingSpikes/oAlternatingSpikes.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oAlternatingSpikes","path":"objects/oAlternatingSpikes/oAlternatingSpikes.yy",},"propertyId":{"name":"RoomID","path":"objects/oAlternatingSpikes/oAlternatingSpikes.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":9280.0,"y":5184.0,},
-        {"$GMRInstance":"v4","%Name":"inst_567FC74C","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_567FC74C","objectId":{"name":"oTurretFireTriple","path":"objects/oTurretFireTriple/oTurretFireTriple.yy",},"properties":[
-            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oSuperwalls","path":"objects/oSuperwalls/oSuperwalls.yy",},"propertyId":{"name":"RoomID","path":"objects/oSuperwalls/oSuperwalls.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
-          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":9152.0,"y":5280.0,},
         {"$GMRInstance":"v4","%Name":"inst_78CE404B","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_78CE404B","objectId":{"name":"oTurretFireTriple","path":"objects/oTurretFireTriple/oTurretFireTriple.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oSuperwalls","path":"objects/oSuperwalls/oSuperwalls.yy",},"propertyId":{"name":"RoomID","path":"objects/oSuperwalls/oSuperwalls.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":8672.0,"y":4512.0,},
