@@ -2,6 +2,9 @@ if (tempEnem) {
 	exit;
 }
 if (!sub) {
+	if (oPlayerManager.hasWarRune) {
+		instance_create_layer(x, y, "Items", oWarRuneCorpse)
+	}
 	if (oPlayerManager.hasPestRune) {
 		var dir = point_direction(x, y, oTruePlayer.x, oTruePlayer.y);
 		for (i = 0; i < irandom_range(2, 5); i++) {

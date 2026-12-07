@@ -167,7 +167,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasRitualCoin) {
 		ritualCheck += 30;
 	}
-	if (ritualCheck >= 70 || evilRoomFlag) {
+	if (ritualCheck >= 85 || evilRoomFlag) {
 		var ritualFlag = false;
 		ritualIndex = irandom(array_length(bossDoorArray)-1);
 		while (ritualIndex == bossIndex || ritualIndex == itemIndex) {
@@ -216,7 +216,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasArenaCoin) {
 		arenaCheck += 30;
 	}
-	if (arenaCheck >= 5 || evilRoomFlag) {
+	if (arenaCheck >= 75 || evilRoomFlag) {
 		var arenaFlag = false;
 		arenaIndex = irandom(array_length(bossDoorArray)-1);
 		while (arenaIndex == bossIndex || arenaIndex == itemIndex || arenaIndex == ritualIndex) {
@@ -261,14 +261,14 @@ if (floorState == genState.complete ) {
 		
 	
 	var runeIndex = 0;
-	var runeCheck = irandom_range(1, 100) + global.playerTime*0.4 + oItemManager.dustCount+specialRoomBonus;
+	var runeCheck = irandom_range(1, 100) + global.playerTime*0.75 + oItemManager.dustCount+specialRoomBonus;
 	if (global.difficulty == 4) {
 		runeCheck += 10;
 	}
 	if (oItemManager.hasRuneCoin) {
 		runeCheck += 30;
 	}
-	if (runeCheck >= 45 || evilRoomFlag) {
+	if (runeCheck >= 60 || evilRoomFlag) {
 		var runeFlag = false;
 		runeIndex = irandom(array_length(bossDoorArray)-1);
 		while (runeIndex == bossIndex || runeIndex == itemIndex || runeIndex == ritualIndex || runeIndex = arenaIndex) {
@@ -366,7 +366,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasPurificationCoin) {
 		pureCheck += 30;
 	}
-	if ((evilRoomFlag || pureCheck >= 55 ) && (room != caves0 && room != caves01)  && (array_length(oPlayerManager.activeRuneArray) > 1)) {
+	if ((evilRoomFlag || pureCheck >= 65 ) && (room != caves0 && room != caves01)  && (array_length(oPlayerManager.activeRuneArray) > 1)) {
 		var pureFlag = false;
 		pureIndex = irandom(array_length(bossDoorArray)-1);
 		while (pureIndex == bossIndex || pureIndex == itemIndex || pureIndex == confluxIndex || pureIndex == ritualIndex || pureIndex == arenaIndex || pureIndex == runeIndex) {
@@ -422,7 +422,7 @@ if (floorState == genState.complete ) {
 		shopCheck += 10;
 	}
 	show_debug_message("shop Index is "+string(shopCheck))
-	if ((evilRoomFlag || shopCheck >= 70 ) && luck > 0) {
+	if ((evilRoomFlag || shopCheck >= 75 ) && luck > 0) {
 		var shopFlag = false;
 		shopIndex = irandom(array_length(bossDoorArray)-1);
 		while (shopIndex == pureIndex || shopIndex == bossIndex || shopIndex == itemIndex || shopIndex == confluxIndex || shopIndex == ritualIndex || shopIndex == arenaIndex || shopIndex == runeIndex) {
@@ -462,6 +462,57 @@ if (floorState == genState.complete ) {
 			}
 		}
 	}
+	
+	var slotIndex = 0;
+	var slotCheck = irandom_range(1, 100) + global.playerTime*0.8+specialRoomBonus;
+	if (global.difficulty == 4) {
+		slotCheck += 10;
+	}
+	if (oItemManager.hasSlotCoin) {
+		slotCheck += 30;
+	}
+	show_debug_message("slot Index is "+string(slotCheck))
+	if ((evilRoomFlag || slotCheck >= 80 )) {
+		var slotFlag = false;
+		slotIndex = irandom(array_length(bossDoorArray)-1);
+		while (slotIndex == pureIndex || slotIndex == bossIndex || slotIndex == itemIndex || slotIndex == confluxIndex || slotIndex == ritualIndex || slotIndex == arenaIndex || slotIndex == runeIndex || slotIndex == shopIndex) {
+			slotIndex = irandom(array_length(bossDoorArray)-1);
+		}
+		var slotDoor = bossDoorArray[slotIndex];
+		dir = slotDoor.doorDir;
+		var slotR = findSpecialRoom(dir, "slot");
+		with (slotDoor) {
+			doorType = "slot";
+			show_debug_message("slot door made")
+			connectRoom(id, dir, slotR, Manager1, false);
+			if (invalid) {
+				doorType = "null";
+				for (var i = 0; i < array_length(other.bossDoorArray); i++) {
+					if (!slotFlag) {
+						show_debug_message("trying again: slot")
+						var newslotDoor = other.bossDoorArray[i]; 
+						slotIndex = i;
+						//instance_create_layer(newBossDoor.x, newBossDoor.y, "Instances", oLightWall);
+						dir = newslotDoor.doorDir;
+						show_debug_message(dir)
+						BossR = findSpecialRoom(dir, "slot");
+						//connectRoom(id, req.dir, req.room, req.owner);
+						with (newslotDoor) {
+							doorType = "slot";
+							invalid = false;
+							connectRoom(id, dir, slotR, Manager1, false);
+							if (!invalid) {
+								doorType = "slot";
+								slotFlag = true;
+							}
+						}
+						other.retryCount++;
+					}
+				}
+			}
+		}
+	}
+	
 	if (evilRoomFlag) {
 		evilRoomFlag = false;
 		global.initEvilRoom = false;

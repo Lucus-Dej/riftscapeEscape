@@ -147,6 +147,7 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		case oWaterDamagedNote:
 		oItemManager.hasWaterDamagedNote = true;
+		oPlayerManager.staticItemDmgPercent += 0.2;
 		break;
 		case oBloodyGem:
 		instance_create_layer(oTruePlayer.x, oTruePlayer.y, "Instances", oBloodyGemMinion)
@@ -331,6 +332,9 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		case oRuneCoin:
 		oItemManager.hasRuneCoin = true;
+		break;
+		case oSlotCoin:
+		oItemManager.hasSlotCoin = true;
 		break;
 		
 		
@@ -519,7 +523,7 @@ function displayItemFunction(_item){
 		desc = "Small Sculpture: Speed On Kill";
 		break;
 		case oWaterDamagedNote:
-		desc = "Water Damaged Note: First Hit Deals More Damage";
+		desc = "Water Damaged Note: First Hit Deals Much More Damage + Slight Damage Down";
 		break;
 		
 
@@ -686,6 +690,9 @@ function displayItemFunction(_item){
 		break;
 		case oRuneCoin:
 		desc = "Rune Coin: +30% Chance For Rune Rooms";
+		break;
+		case oSlotCoin:
+		desc = "Slots Coin: +30% Chance For Slots Rooms";
 		break;
 		
 		case oBloodCharm:
@@ -902,6 +909,7 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		case oWaterDamagedNote:
 		oItemManager.hasWaterDamagedNote = false;
+		oPlayerManager.staticItemDmgPercent -= 0.2;
 		break;
 		case oBloodyGem:
 		instance_destroy(oBloodyGemMinion);
@@ -1092,6 +1100,9 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		case oRuneCoin:
 		oItemManager.hasRuneCoin = false;
+		break;
+		case oSlotCoin:
+		oItemManager.hasSlotCoin = false;
 		break;
 		
 		case oElectricDartGun:
@@ -1533,30 +1544,32 @@ function findRaritySprite(_rarity) {
 function findItemRarity(_item) {
 	var rarity = 0;
 	var check = -1;
-	check = ds_list_find_index(oItemManager.simpleItemCopy, _item);
-	if (check == -1) {
-		check = ds_list_find_index(oItemManager.commonItemCopy, _item);
-		rarity = 1;
-	}
-	if (check == -1) {
-		check = ds_list_find_index(oItemManager.rareItemCopy, _item);
-		rarity = 2;
-	}
-	if (check == -1) {
-		check = ds_list_find_index(oItemManager.powerfulItemCopy, _item);
-		rarity = 3;
-	}
-	if (check == -1) {
-		check = ds_list_find_index(oItemManager.mythicItemCopy, _item);
-		rarity = 4;
-	}
-	if (check == -1) {
-		check = ds_list_find_index(oItemManager.runeItemCopy, _item);
-		rarity = 5;
-	}
-	if (check == -1) {
-		check = ds_list_find_index(oItemManager.ultraItemCopy, _item);
-		rarity = 6;
+	if (instance_exists(oItemManager)) {
+		check = ds_list_find_index(oItemManager.simpleItemCopy, _item);
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.commonItemCopy, _item);
+			rarity = 1;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.rareItemCopy, _item);
+			rarity = 2;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.powerfulItemCopy, _item);
+			rarity = 3;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.mythicItemCopy, _item);
+			rarity = 4;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.runeItemCopy, _item);
+			rarity = 5;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.ultraItemCopy, _item);
+			rarity = 6;
+		}
 	}
 	
 	return rarity;

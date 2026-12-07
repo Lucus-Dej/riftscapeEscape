@@ -282,15 +282,17 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 				}
 			}
 		var overkill = _dmg - _source. enemyHP;
+		
 		var xp = _source.xp;
 		instance_destroy(_source);
 		global.playerKilled = true;
 		if (oItemManager.hasHauntedGravestone) {
 			var ghost = instance_create_layer(oPlayerManager.lastKilledX, oPlayerManager.lastKilledY, "Instances", oGravestoneGhost);
+			overkill *= 0.6;
 		if (oItemManager.hasLostCrown) {
-			ghost.damage += overkill*1.2;
+			ghost.damage += overkill*1.1;
 		} else {
-			ghost.damage += overkill*1.05;
+			ghost.damage += overkill*1.03;
 			}
 		}
 		if (_type == damageType.sword) {

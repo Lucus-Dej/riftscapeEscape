@@ -8,7 +8,7 @@ if (global.difficulty == 1) {
 delay = cooldown;
 type = TURRET_TYPE.NULL;
 dir = irandom(360);
-lineLength = 640;
+lineLength = 1280;
 lineSpacing = 64;
 damage = 18;
 lineInterval = 1;

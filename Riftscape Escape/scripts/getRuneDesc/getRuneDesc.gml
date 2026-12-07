@@ -6,7 +6,7 @@ function getRuneDesc(_rune){
 	var runeDesc = "";
 	switch (_rune) {
 		case oWarRune:
-		desc = "War Rune: Enemies Can Reflect Bullets";
+		desc = "War Rune: Enemies Enemies Drop Linking Crystal On Death";
 		break;
 		case oPestRune:
 		desc = "Pestilence Rune: Enemies Spawn Homing Flies On Death";

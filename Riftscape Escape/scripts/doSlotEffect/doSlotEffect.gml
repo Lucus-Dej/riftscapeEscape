@@ -14,10 +14,19 @@ function doSlotEffect(_num){
 				instance_create_layer(x, y+64, "Items", item);
 			}
 			break;
-		
+			case "maxHealthFull":
+			desc = "FEEL REFRESHED";
+			global.healthPenalty = 1;
+			break;
+			
+			case "shatterRune":
+			desc = "BREAK THY CHAINS";
+			oPlayerManager.canDestroyRune = true;
+			break;
+			
 			case "lotsPowerup": 
 			desc = "POWERUPS FOR EVERYONE!"
-			var count = irandom_range(20, 28);
+			var count = irandom_range(22, 28);
 			for (var i = 0; i < count; i++) {
 				rollConsumable(instance_nearest(x, y, oSlotMachine), irandom_range(-128, 128), irandom_range(-128, 128));
 			}
@@ -107,7 +116,7 @@ function doSlotEffect(_num){
 					var r = findItemRarity(item)
 					itemRemove(item, true);
 				
-					var count = irandom_range(r*4, r*8);
+					var count = irandom_range(r*4+6, r*8+8);
 					for (var f = 0; f < count; f++) {
 						rollConsumable(instance_nearest(x, y, oSlotMachine), irandom_range(-128, 128), irandom_range(-128, 128));
 	
@@ -119,14 +128,14 @@ function doSlotEffect(_num){
 		
 			case "powerupsForItems": 
 			if (instance_exists(oItemManager)) {
-				desc = "ITEM... AT A COST!"
+				desc = "ITEM... AT A COST!";
 				var newItem = rollItem(true, itemSearchType.random, true);
 				var r = findItemRarity(newItem)
-				if (oPlayerManager.xpMult > r*0.05) {
-					oPlayerManager.xpMult -= r*0.05;
+				if (oPlayerManager.xpMult > r*0.04) {
+					oPlayerManager.xpMult -= r*0.04;
 				}
 				
-				oItemManager.luckBonus -= r;
+				oItemManager.luckBonus -= r*0.75;
 				instance_create_layer(x, y-64, "Items", newItem)
 			}
 			break;
@@ -134,6 +143,13 @@ function doSlotEffect(_num){
 			case "freeCharge": 
 			global.itemCharges++;
 			desc = "CHARGE UP!"
+			break;
+			
+			case "maxHealthUp":
+			global.healthPenalty += 0.15;
+			if (global.healthPenalty > 1) {
+				global.healthPenalty = 1;
+			}
 			break;
 		}
 		break;

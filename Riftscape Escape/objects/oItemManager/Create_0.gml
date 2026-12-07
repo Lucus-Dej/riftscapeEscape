@@ -97,7 +97,7 @@ flashRate = 0.05;
 pageArray = [oFreedomPage, oDeathPage, oBlackHolePage, oHarvestPage, oDreamsPage, oCriminalRecordPage]
 
 ds_list_add(runeItemList, oBloodCharm, oPoisonCharm, oIceCharm, oLightningCharm, oFireCharm, 
-	oHeartPendent, oLaserPointer, oUnstableEnergy, oDirectorsNote,
+	oHeartPendent, oLaserPointer, oUnstableEnergy, oDirectorsNote, oSlotCoin,
 	oRuneCoin, oArenaCoin, oPurificationCoin, oShopCoin, oRitualCoin, oConfluxCoin, oBloodTransfusion);
 
 ds_list_add(simpleItemList, oBloodySkull, oPottedPlant, oDeformedBrain,oTornPainting,oBurntBook,oBlueprint);
@@ -359,6 +359,7 @@ hasRitualCoin = false;
 hasConfluxCoin = false;
 hasRuneCoin = false;
 hasPurificationCoin = false;
+hasSlotCoin = false;
 
 hasHorseWar = false;
 hasHorseDeath = false;

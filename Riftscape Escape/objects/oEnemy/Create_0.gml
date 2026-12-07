@@ -80,3 +80,4 @@ slowMaxTimerArray = [];
 slowTargetArray = [];
 slowPenaltyWashoff = 0;
 healthTotal =  0;
+

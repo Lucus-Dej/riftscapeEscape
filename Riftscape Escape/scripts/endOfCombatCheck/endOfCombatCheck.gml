@@ -1,5 +1,11 @@
 function endOfCombatCheck(){
 	show_debug_message("CALLING END OF ROOM CHECK FOR ROOM ID: "+string(RoomID))
+	if (instance_exists(oWarRuneCorpse)) {
+		with (oWarRuneCorpse) {
+			instance_create_layer(x, y, "Items", oExplosiveRuneBoom)
+			instance_destroy();
+		}
+	}
 	if (oItemManager.hasReflectiveGem && !global.damageCheck) {
 		oItemManager.reflectiveGemLuckBonus += 0.75;
 	}

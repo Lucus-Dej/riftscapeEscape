@@ -5,20 +5,23 @@ enum slotRarity {
 	bad,
 	reallyBad,
 }
-reallyGoodArray = ["newItem", "lotsPowerup"];
-goodArray = ["specialRoomUp", "ranStatUp", "freePage", "freePowerupsSmall"];
-neutralArray = ["dust", "itemForPowerups", "powerupsForItems", "freeCharge"];
+reallyGoodArray = ["newItem", "lotsPowerup", "shatterRune", "maxHealthFull"];
+goodArray = ["specialRoomUp", "ranStatUp", "freePage", "freePowerupsSmall", "freeReroll"];
+neutralArray = ["dust", "itemForPowerups", "powerupsForItems", "freeCharge", "maxHealthUp"]
 badArray = ["ranStatDown", "xpDown", "dmgLmao"];
 reallyBadArray = ["loseItem", "rune"];
-reallyGoodCount = 96;
-goodCount = 80;
-neutralCount = 60;
+reallyGoodCount = 100;
+goodCount = 95;
+neutralCount = 80;
 badCount = 20;
-reallyBadCount = 4;
+reallyBadCount = 6;
 rarity = slotRarity.neutral;
 count = array_length(neutralArray);
 
 rarityArray = ["test"];
+
+failChance = 2.5;
+exploded = false;
 
 collisionCooldown = 60;
 collisionTimer = 0;

@@ -13,8 +13,8 @@
   "name":"oBulletLightningLink",
   "overriddenProperties":[],
   "parent":{
-    "name":"items",
-    "path":"folders/items.yy",
+    "name":"Bullets",
+    "path":"folders/playerstuff/Bullets.yy",
   },
   "parentObjectId":null,
   "persistent":false,
