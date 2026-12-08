@@ -135,10 +135,11 @@ if (global.meta.challenges.gotItemGenStone) {
 }
 if (global.meta.challenges.gotItemRifterBug) {
 	ds_list_add(rareItemList, oRifterBug);
+	rifterBugCheck = false;
 } else {
 	rifterBugCheck = true;
 }
-show_debug_message("CURRENT BLOOD CHECK IS: "+string(rifterBugCheck));
+
 if (global.meta.challenges.gotItemPiggyBank) {
 	ds_list_add(rareItemList, oPiggyBank);
 }
