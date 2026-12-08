@@ -1,4 +1,5 @@
 if (canHeal) {
+	oItemManager.rifterBugCheck = true;
 	if (oPlayerManager.hasSifterRune) {
 		sifterRuneAbilityUpdate();
 	}

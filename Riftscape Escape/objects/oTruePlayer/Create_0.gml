@@ -36,3 +36,6 @@ if (!instance_exists(oFloorManager)) {
 		event_user(5);
 	}
 }
+if (oItemManager.hasRifterBug && !instance_exists(oRifterBugMinion)) {
+	instance_create_layer(x, y, "Items", oRifterBugMinion);
+}

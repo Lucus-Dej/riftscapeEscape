@@ -86,6 +86,11 @@ function doSlotEffect(_num){
 		
 			break;
 		
+			case "grantReroll":
+			desc = "CHANGE YOUR FATE!"
+			oItemManager.ritualRerollAvailable = true;
+			break;
+			
 			case "freePowerupsSmall": 
 			desc = "SOME POWERUPS!"
 			var count = irandom_range(4, 12);

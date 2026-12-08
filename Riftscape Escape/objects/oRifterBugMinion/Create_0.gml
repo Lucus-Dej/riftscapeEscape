@@ -1,0 +1,10 @@
+path_timer = 15;
+path_cooldown = 15;
+pathTarget = noone;
+healNum = 0;
+minionSpeed = 3;
+path = noone;
+crownApplied = false;
+resestTime = 30;
+bloodArray = [];
+timeArray = [];

@@ -19,9 +19,9 @@ if ((enemyHP <= phasePoint1) && phase == 0) {
 	global.grid_cool = false;
 	phase++;
 	shoot_delay -= 40;
-	enemSpeed += 1.2;
+	enemSpeed += 0.2;
 	mazeLaserTotal++; // from 2 to 3
-	mazeLaserExistFrames -= 8; // from 48 to 40
+	mazeLaserExistFrames -= 16; // from 48 to 32
 	
 	mazeBulletExistTime += 30; // from 240 to 270
 	mazeBulletTot += 2; // from 2 to 4
@@ -52,10 +52,10 @@ if ((enemyHP <= phasePoint2) && phase == 1) {
 	global.grid_cool = false;
 	phase++;
 	shoot_delay -= 60;
-	enemSpeed += 1.2;
+	enemSpeed += 0.2;
 	
 	mazeLaserTotal++; // from 3 to 4
-	mazeLaserExistFrames -= 8; // from 40 to 32
+	mazeLaserExistFrames -= 8; // from 32 to 24
 	
 	mazeBulletExistTime += 15; // from 270 to 285
 	mazeBulletTot += 1; // from 4 to 5
@@ -85,7 +85,7 @@ if ((enemyHP <= phasePoint3) && phase == 2) {
 	enemSpeed += 2;
 	
 	mazeLaserTotal++; // from 4 to 5
-	mazeLaserExistFrames -= 12; // from 32 to 20
+	mazeLaserExistFrames -= 12; // from 24 to 12
 	
 	mazeBulletExistTime += 15; // from 285 to 300
 	mazeBulletTot += 1; // from 5 to 6

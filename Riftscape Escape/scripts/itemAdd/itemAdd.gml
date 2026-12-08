@@ -107,6 +107,12 @@ function itemAdd(_item, _addToInventory = true){
 		case oD2:
 		oItemManager.hasD2 = true;
 		break;
+		case oRifterBug:
+		oItemManager.hasRifterBug = true;
+		if (!instance_exists(oRifterBugMinion)) {
+			instance_create_layer(x, y, "Items", oRifterBugMinion);
+		}
+		break;
 		case oWeeklyPaycheck:
 		oItemManager.hasWeeklyPaycheck = true;
 		oItemManager.luckBonus += 8;
@@ -507,6 +513,9 @@ function displayItemFunction(_item){
 		case oGenStone:
 		desc = "???";
 		break;
+		case oRifterBug:
+		desc = "Rifter Bug: Symbiotic Minion That Feeds On Rift Energy";
+		break;
 		case oHammer:
 		desc = "Hammer: More Damage To Cover";
 		break;
@@ -887,6 +896,12 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		case oGenStone:
 		oItemManager.hasGenStone = false;
+		break;
+		case oRifterBug:
+		oItemManager.hasRifterBug = false;
+		if (instance_exists(oRifterBugMinion)) {
+			instance_destroy(oRifterBugMinion)
+		}
 		break;
 		case oHammer:
 		oItemManager.hasHammer = false;

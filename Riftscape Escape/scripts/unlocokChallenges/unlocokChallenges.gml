@@ -1,4 +1,4 @@
-function unlocokChallenges(){
+function unlockChallenges(){
 	var veriArray = [
 	global.meta.challenges.beatKingWithFullCircle, 
 	global.meta.challenges.beatBossWhileInisdeCircle , 

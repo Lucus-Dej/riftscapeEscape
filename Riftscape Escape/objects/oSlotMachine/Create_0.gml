@@ -6,7 +6,7 @@ enum slotRarity {
 	reallyBad,
 }
 reallyGoodArray = ["newItem", "lotsPowerup", "shatterRune", "maxHealthFull"];
-goodArray = ["specialRoomUp", "ranStatUp", "freePage", "freePowerupsSmall", "freeReroll"];
+goodArray = ["specialRoomUp", "ranStatUp", "freePage", "freePowerupsSmall", "freeReroll", "grantReroll"];
 neutralArray = ["dust", "itemForPowerups", "powerupsForItems", "freeCharge", "maxHealthUp"]
 badArray = ["ranStatDown", "xpDown", "dmgLmao"];
 reallyBadArray = ["loseItem", "rune"];

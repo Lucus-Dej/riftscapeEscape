@@ -133,6 +133,12 @@ if (global.meta.challenges.gotItemRareseed) {
 if (global.meta.challenges.gotItemGenStone) {
 	ds_list_add(rareItemList, oGenStone);
 }
+if (global.meta.challenges.gotItemRifterBug) {
+	ds_list_add(rareItemList, oRifterBug);
+} else {
+	rifterBugCheck = true;
+}
+show_debug_message("CURRENT BLOOD CHECK IS: "+string(rifterBugCheck));
 if (global.meta.challenges.gotItemPiggyBank) {
 	ds_list_add(rareItemList, oPiggyBank);
 }
@@ -240,7 +246,7 @@ seedFailed = false;
 seedCombatCheck = false
 
 hasDeal = false;
-
+rifterBugCheck = false;
 piggyBankLuck = 1;
 hasPiggyBank = false;
 hasRadioactiveMaterial = false;
@@ -249,6 +255,7 @@ hasD2 = false;
 hasWeeklyPaycheck = false;
 hasBloodyGem = false;
 hasGenStone = false;
+hasRifterBug = false;
 hasSmallSculpture = false;
 hasBloodVial = false;
 sculptureActive = false;

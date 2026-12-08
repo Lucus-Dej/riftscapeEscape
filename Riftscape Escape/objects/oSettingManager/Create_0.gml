@@ -78,6 +78,8 @@ global.meta = {
 		
 		gotItemRareseed: false,
 		
+		gotItemRifterBug: false,
+		
 		gotItemReflectiveGem: false,
 		
 		gotItemFoolsGold: false,
@@ -122,7 +124,7 @@ global.meta = {
 }
 //resetSave()
 loadGame()
-unlocokChallenges()
+unlockChallenges()
 // challenge checking;
 if (global.meta.levels.unlockedLibrary || 
 	global.meta.levels.unlockedPlains || 
@@ -197,6 +199,16 @@ global.metaChallengeArray = {
 			hint: "Reach Fortitude Beyond Reward",
 			desc: "Gain A Life Stat Of 10",
 		},
+		
+		gotItemRifterBug: {
+			title: "Rifter Bug",
+			spr: sRifterBug,
+			sprIndex: 0,
+			hint: "None For Me",
+			desc: "Slay The Mummy Without Ever Drinking Rifter Blood",
+		},
+		
+		
 		
 		gotItemReflectiveGem: {
 			title: "Reflective Gem",

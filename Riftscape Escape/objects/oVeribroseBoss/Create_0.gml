@@ -1,13 +1,13 @@
 // Inherit the parent event
 event_inherited();
 RoomID = 1;
-enemyHP = 40;
+enemyHP = 400;
 healthTotal =  enemyHP;
 accel = 0;
 spawnPool = 350;
-phasePoint1 =  enemyHP*(4/5);  // up to this point, it is damage dealt via lasers breaking immunity
-phasePoint2 =  enemyHP*(3/5);  // another laser phase, this time with the maze
-phasePoint3 =  enemyHP*(2/5);  // all hell breaks loose
+phasePoint1 =  enemyHP*(9/10);  // up to this point, it is damage dealt via lasers breaking immunity
+phasePoint2 =  enemyHP*(7/10);  // another laser phase, this time with the maze
+phasePoint3 =  enemyHP*(1/2);  // all hell breaks loose
 phase = 0;
 shoot_cooldown = 2;
 shoot_delay = 320;
@@ -52,11 +52,11 @@ mazeBulletTot = 2;
 mazeSlowField = noone;
 mazeSlowExistTime = 120;
 
-unleashedMinionSpawnRate = 800;
+unleashedMinionSpawnRate = 900;
 unleashedMinionArray = [oEnemLibraryPaperGunner, oEnemVerirboseCultist]
-mazeMinionSpawnRate = 300;
+mazeMinionSpawnRate = 500;
 mazeMinionArray = [oEnemLibraryBookGhost, oEnemLibraryExplosivneBook, oEnemLibraryFatedSoul];
-desperateMinionSpawnRate = 240;
+desperateMinionSpawnRate = 360;
 desperateMinionArray = [oEnemLibraryBookGhost, oEnemLibraryExplosivneBook, oEnemLibraryFatedSoul, oEnemLibraryPaperGunner, oEnemVerirboseCultist];
 
 

@@ -22,7 +22,7 @@ function loadGame(){
 		file_text_close(file);
 		
 		show_debug_message(json);
-		unlocokChallenges()
+		unlockChallenges()
 		var saveData = json_parse(json);
 		var names = ["musicAudio", "sfxAudio", "metaProgression", "difficulty", "lifestats"];
 		for (var i = 0; i < array_length(names); i++) {
