@@ -485,13 +485,13 @@ if (thoughtDodgeFireRateBoost > 0) {
 
 
 if (global.difficulty == 1) {
-	overhealthSuperTotal = 608 - global.playerEssence*8
+	overhealthSuperTotal = 208 - global.playerEssence*8;
 	global.lifesteal = (global.playerDamage* 0.4 + max_hp * (0.005 + (global.playerEssence*0.01))*oItemManager.sacDaggerBonus);
 } else if (global.difficulty == 2) {
-	overhealthSuperTotal = 905 - global.playerEssence*5
+	overhealthSuperTotal = 405 - global.playerEssence*5
 	global.lifesteal = (global.playerDamage* 0.35 + max_hp * (0.0020 + (global.playerEssence*0.0055))*oItemManager.sacDaggerBonus);
 } else if (global.difficulty >= 3) {
-	overhealthSuperTotal = 1205 - global.playerEssence*5
+	overhealthSuperTotal = 605 - global.playerEssence*5
 	global.lifesteal = (global.playerDamage* 0.3 + max_hp * (0.0015 + (global.playerEssence*0.0035))*oItemManager.sacDaggerBonus);
 }
 

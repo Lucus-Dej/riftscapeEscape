@@ -1,8 +1,8 @@
-existance = 360;
+existance = 240;
 inactiveDelay = 60;
 fadeTime = inactiveDelay;
 tick = 30;
-dmg = oPlayerManager.max_hp*0.2;
+dmg = oPlayerManager.max_hp*0.15;
 image_blend = c_maroon;
 ranScale = random_range(0.8, 1.8)
 image_xscale = ranScale;

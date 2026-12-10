@@ -2,6 +2,7 @@ event_inherited();
  enemyHP = 3.3;
 bite_cooldown = 75;
 on_cooldown = false;
+isLimb = true;
 bite_timer = bite_cooldown;
 enemSpeed = 2.95;
 baseSpeed = enemSpeed;

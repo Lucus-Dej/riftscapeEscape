@@ -77,8 +77,8 @@ function bossMod(_enem){
 			
 			case oEnemMiniMummy:
 			dmgMult = 2;
-			speedMult = 1.4;
-			hpMult = 4;
+			speedMult = 1.1;
+			hpMult = 3;
 			cooldownMult = 2;
 			image_xscale += 1;
 			image_yscale += 1;

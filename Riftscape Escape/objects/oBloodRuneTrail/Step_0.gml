@@ -12,6 +12,6 @@ if (inactiveDelay <= 0) {
 if (existance < 50) {
 	image_alpha -= 0.02;
 }
-if (existance <= 0) {
+if (image_alpha <= 0) {
 	instance_destroy();
 }

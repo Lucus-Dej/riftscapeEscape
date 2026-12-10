@@ -11,6 +11,9 @@ this one would be a miniboss. boss form perhaps splits into two of each?
 reversed face. fires a bullet behind that accelerates towards player
 
 
+library
+bookworm. a string of pages strung together by a worm exterior. break the shell to damage the inner, fragile worm
+could also add the fire spirit in here
 
 
 abyss

@@ -14,7 +14,7 @@ if (!inOverhealth) {
 }
 if (inOverhealth) {
 	if (overhealthTimer > 100) {
-		overhealthTimer -= 0.25;
+		overhealthTimer -= 0.1;
 	}
 	draw_healthbar(16, 16, 348, 32, overhealthTimer, c_red, c_red, c_navy, 0, true, true);
 	if (oItemManager.hasCrackedEgg) {
@@ -28,7 +28,7 @@ if (inOverhealth) {
 		if (oItemManager.hasPetrifiedHeart) {
 			overhealthTimer-= 2;
 		}
-		overhealthTimer -= 0.075;
+		overhealthTimer -= 0.05;
 	}
 	global.player_health = max_hp;
 	
@@ -75,7 +75,7 @@ if (overHealthOverheated) {
 	overhealthCooldownUI = (overhealthSuperTimer/overhealthSuperTotal)*100;
 	draw_healthbar(16, 48, 300, 32, overhealthCooldownUI, c_yellow, c_black, c_orange, 0, true, true);
 	if (overhealthSuperTimer < 0) {
-		overhealthSuperTimer = overhealthSuperCooldown;
+		overhealthSuperTimer = overhealthSuperTotal;
 		overHealthOverheated = false;
 	}
 }

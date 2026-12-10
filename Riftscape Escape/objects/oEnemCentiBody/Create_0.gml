@@ -11,6 +11,7 @@ contactDamage = 2;
 spawnWeight = 4;
 head = noone;
 path_cooldown = 10;
+isLimb = true;
 follow = noone;
 image_xscale = 0.75;
 image_yscale = 0.75;

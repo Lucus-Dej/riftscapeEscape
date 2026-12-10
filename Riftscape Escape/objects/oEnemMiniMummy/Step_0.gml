@@ -42,7 +42,7 @@ if (path_timer <= 0) {
     path_timer = path_cooldown;
     pathfind(global.Grid, oTruePlayer, enemSpeed, id);
 }
-var l = irandom(shoot_delay*0.5)
+var l = irandom(shoot_delay*0.8)
 if (l == 1) {
 	var sand = instance_create_layer(x, y, "Instances", oMiniMummyQuicksand);
 	sand.image_xscale = 0.1;

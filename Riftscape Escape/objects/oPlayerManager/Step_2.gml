@@ -1,10 +1,16 @@
 
 if (global.playerKilled == true) {
-	if (overhealthTimer < 100) {
+	if (inOverhealth) {
+		if (overhealthTimer < 100) {
 			overhealthTimer += 6+global.playerEssence*0.2;
 		} else {
 			overhealthTimer += 2+global.playerEssence*0.05;
 		}
+	} else {
+		if (overhealthTimer < 25) {
+			overhealthTimer = 25;
+		}
+	}
 	if (hasCircleEssence && initCircle && oTruePlayer.inCircle && instance_exists(oCricleOfFate)) {
 		oCricleOfFate.existance += global.playerEssence*30;
 		if (oCricleOfFate.existance > oCricleOfFate.existanceTot*0.9) {

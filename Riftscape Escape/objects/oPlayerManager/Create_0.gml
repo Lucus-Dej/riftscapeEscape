@@ -80,6 +80,13 @@ overhealthSuperTotal = overhealthSuperCooldown;
 overhealthEffec = 0;
 overhealthCooldownUI = 0;
 overhealthSuperTimer = 2100;
+if (global.difficulty == 1) {
+	overhealthSuperTimer = 208 - global.playerEssence*8
+} else if (global.difficulty == 2) {
+	overhealthSuperTimer = 405 - global.playerEssence*5
+} else if (global.difficulty >= 3) {
+	overhealthSuperTimer = 605 - global.playerEssence*5
+}
 overhealthTimer = 20;
 overhealthCooldown = overhealthTimer;
 overHealthOverheated = false

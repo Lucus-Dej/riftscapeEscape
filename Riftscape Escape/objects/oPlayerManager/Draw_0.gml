@@ -49,3 +49,7 @@ for (var i = 0; i < array_length(global.damageNumbers); i++) {
 
 draw_set_alpha(1);
 draw_set_colour(c_white);
+if (instance_exists(oTruePlayer)) {
+	draw_text(oTruePlayer.x, oTruePlayer.y-32, "UI = "+string((overhealthSuperTimer/overhealthSuperTotal)*100));
+	draw_text(oTruePlayer.x, oTruePlayer.y-64, overhealthSuperTimer)
+}

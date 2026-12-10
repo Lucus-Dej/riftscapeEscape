@@ -93,6 +93,12 @@ if (dragTimer > 0) {
 }
 if (respawnTimer <= 0) {
 	var respawn = instance_nearest(x, y, oEnemStart)
+	with (oEnemStart) {
+		if (RoomID == other.RoomID) {
+			respawn = id;
+		}
+	}
+	
 	if (instance_exists(respawn)) {
 		x = respawn.x;
 		y = respawn.y;

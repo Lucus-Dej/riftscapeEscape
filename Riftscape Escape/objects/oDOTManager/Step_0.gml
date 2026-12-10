@@ -21,7 +21,7 @@ if (array_length(dotArray) > 0) {
 			dot.ticks--;
 			dot.time =0;
 			
-			if (variable_instance_exists(dot.target, "enemyHP")) {
+			if (variable_instance_exists(dot.target, "enemyHP") && !dot.target.sub) {
 				dot.target.flash = 1
 				
 				if (dot.target. enemyHP <= 0) {

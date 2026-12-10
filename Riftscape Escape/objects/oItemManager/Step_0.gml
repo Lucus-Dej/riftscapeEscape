@@ -123,10 +123,10 @@ if (hasSifterEssence) {
 			if (sifterTimer <= 0) {
 				if (oPlayerManager.inOverhealth) {
 					enemyTakeDamage(sifterEssenceDmg*2.5, enem,,,damageType.playerBlood);
-					oPlayerManager.overhealthTimer += 11.5;
+					oPlayerManager.overhealthTimer += 4.5;
 				} else {
 					enemyTakeDamage(sifterEssenceDmg, enem,,,damageType.playerBlood);
-					oPlayerManager.overhealthSuperTimer -= 11.5;
+					oPlayerManager.overhealthSuperTimer -= 4.5;
 					healPlayer(sifterEssenceDmg*6, true)
 				}
 			}

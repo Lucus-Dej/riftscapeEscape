@@ -63,7 +63,7 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 		if (oPlayerManager.lastDamaged != _source) {
 			 if (oItemManager.hasYang && oItemManager.yangDmgBonus < 10) {
 				 oItemManager.yangDmgBonus++;
-				oItemManager.effectiveYangBonus = sqrt(oItemManager.yangDmgBonus * 1.2) * 0.36;
+				oItemManager.effectiveYangBonus = sqrt(oItemManager.yangDmgBonus * 1.2) * 0.39;
 			}
 			if (oItemManager.hasYin) {
 				oItemManager.yinFireRateBonus = 0;
@@ -78,7 +78,6 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 					var skipID = id;
 					with (oEnemy) {
 						var myDist = point_distance(x, y, _source.x, _source.y) 
-						show_debug_message(myDist)
 						if (!sub && id != skipID && myDist <= maxDist) {
 							callDOT(id, _dmg, 12, 12, dotType.poison, _source);
 						}
@@ -122,6 +121,9 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 			_dmg = 0.01;
 		}
 		_source.enemyHP -= _dmg;
+		if (_source.isLimb && instance_exists(_source.head)) {
+			_source.head.enemyHP -= _dmg*_source.head.hostDmgResist;
+		}
 		if (!_source.hasDamaged) {
 			if (_source.enemyHP <= 0 && _source.isBoss && !global.meta.challenges.gotItemWaterdamagedNote) {
 				global.meta.challenges.gotItemWaterdamagedNote = true;
@@ -165,7 +167,8 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 			}
 		}
 	}
-	if (_source.enemyHP <= 0 && !_source.sub && !cancelKill) {
+	// && !_source.sub
+	if (_source.enemyHP <= 0  && !cancelKill) {
 		oPlayerManager.lastKilled = _source;
 		oPlayerManager.lastKilledX = _source.x;
 		oPlayerManager.lastKilledY = _source.y;
@@ -331,7 +334,7 @@ function playerTakeDamage(_dmg, _type = damageType.basic, _source = noone, _igno
 			addDamageNumber(312+irandom_range(-3, 3), 64+irandom_range(-3, 3), _dmg, c_white, , true, oTruePlayer.id);
 		} else if (oPlayerManager.inOverhealth) {
 			addDamageNumber(312+irandom_range(-3, 3), 64+irandom_range(-3, 3), (_dmg*(1-global.playerEssence*0.02)), c_aqua, , true, oTruePlayer.id);
-			oPlayerManager.overhealthTimer -= (_dmg*(1-global.playerEssence*0.02));
+			oPlayerManager.overhealthTimer -= (_dmg*(1-global.playerEssence*0.02+0.02));
 			
 		} else {
 			global.player_health -= _dmg;

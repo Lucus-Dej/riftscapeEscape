@@ -2,7 +2,7 @@ event_inherited();
 shoot_cooldown = irandom_range(10, 110);
 shoot_delay = 160;
 enemyHP = 6.5;
-enemSpeed = 4.2;
+enemSpeed = 2.2;
 baseSpeed = enemSpeed;
 damage = 22.5;
 bullet_speed = 6.5;

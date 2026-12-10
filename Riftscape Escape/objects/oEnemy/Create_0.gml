@@ -28,7 +28,10 @@ tempSlowMult = 1;
 baseSpeed = 0;
 enemSpeed = 0;
 
-
+hasLimbs = false;
+isLimb = false;
+head = noone;
+hostDmgResist = 1; // this num is multiplied for values, so 1 is nothing, 0.5 is half, etc
 perfectParryTimer = 0;
 Manager = noone;
 invincible = false;
