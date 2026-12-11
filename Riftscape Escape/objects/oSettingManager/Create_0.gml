@@ -157,7 +157,7 @@ global.metaChallengeArray = {
 			spr: sItemsPlus,
 			sprIndex: 0,
 			hint: "Consumerism",
-			desc: "Buy Eight Items In One Rune",
+			desc: "Buy Eight Items In One Run",
 		},
 		
 		gotItemGenStone: {

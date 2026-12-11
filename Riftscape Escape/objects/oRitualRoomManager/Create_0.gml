@@ -16,3 +16,4 @@ displayDuration = 0;
 disText = "";
 manager = noone;
 gaveHint = false;
+bossesToSpawn = 1;

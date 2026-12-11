@@ -5,7 +5,7 @@ if (manager == noone) {
 		}
 	}
 }
-if (array_length(spawnArray) >= 3 && !instance_exists(oEnemy) && !finished) {
+if (array_length(spawnArray) >= 6 && !instance_exists(oEnemy) && !finished) {
 	oItemManager.ritualRerollAvailable = true;
 	displayDuration = 240;
 	disText = "Click An Item In Your Inventory To Reroll It";

@@ -29,6 +29,7 @@ if (oPlayerManager.hasVirstRune) {
 		removeFromItemPool(item)
 	}
 }
+runningTime = 0;
 nearWallDist = -1;
 line = instance_create_layer(x, y, "Instances", oLineCameraCheck);
 if (!instance_exists(oFloorManager)) {

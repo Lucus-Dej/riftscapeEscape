@@ -88,6 +88,20 @@ if (hasImageOfYou) {
 if (hasGunpowder) {
 	global.explosionBullet = oBigBoom;
 }
+if (hasStaticSocks && instance_exists(oTruePlayer)) {
+	if (oTruePlayer.runningTime > 30) {
+		var i = irandom_range(1, 26)+global.playerTime*0.6;
+		if (i >= 26) {
+			//var nearEnems = ds_list_create(); 
+			//collision_circle_list(oTruePlayer.x, oTruePlayer.y, 56+global.playerReality*8, oEnemy, false, false, nearEnems, false);
+			//for (var f = 0; f < ds_list_size(nearEnems); f++) {
+			//	var arcTarget = nearEnems[| f];
+				chainLightningAt(global.playerDamage*0.22, oTruePlayer)
+			//}
+			//ds_list_destroy(nearEnems)
+		}
+	}
+}
 if (hasSifterEssence) {
 	sifterEssenceDmg = global.playerEssence/20;
 	if (sifterTimer > 0) sifterTimer--;
@@ -123,10 +137,10 @@ if (hasSifterEssence) {
 			if (sifterTimer <= 0) {
 				if (oPlayerManager.inOverhealth) {
 					enemyTakeDamage(sifterEssenceDmg*2.5, enem,,,damageType.playerBlood);
-					oPlayerManager.overhealthTimer += 4.5;
+					oPlayerManager.overhealthTimer += 1.5;
 				} else {
 					enemyTakeDamage(sifterEssenceDmg, enem,,,damageType.playerBlood);
-					oPlayerManager.overhealthSuperTimer -= 4.5;
+					oPlayerManager.overhealthSuperTimer -= 2.5;
 					healPlayer(sifterEssenceDmg*6, true)
 				}
 			}
@@ -134,6 +148,37 @@ if (hasSifterEssence) {
 	}
 	if (sifterTimer <= 0) {
 		sifterTimer = sifterCooldown;
+	}
+}
+if (hasConRift && instance_exists(oBulletLightningLink)) {
+	with (oBulletLightningLink) {
+		deathCheckTimer--;
+		if (array_length(damageArray) > 0) {
+			for (var i = array_length(damageArray) - 1; i >= 0; i--) {
+				if (damageTimerArray[i] < dmgRefreshTime) {
+					damageTimerArray[i]++;
+				} else {
+					array_delete(damageTimerArray, i, 1);
+					array_delete(damageArray, i, 1);
+				}
+			}
+		}
+		if (deathCheckTimer < 0) {
+			if (instance_exists(host) && instance_exists(connector)) {
+				x = host.x;
+				y = host.y;
+	
+				image_angle = point_direction(x, y, connector.x, connector.y);
+				image_xscale = point_distance(x, y, connector.x, connector.y) / 12;
+				var dist = point_distance(host.x, host.y, connector.x, connector.y)
+				if (dist > 256 && checkDist) {
+					instance_destroy()
+				}
+				deathCheckTimer = deathCheckCooldown;
+			} else {
+				instance_destroy()
+			}
+		}
 	}
 }
 /*

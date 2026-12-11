@@ -13,6 +13,7 @@ if (instance_exists(follow) && !oPlayerManager.inLevelMenu && !oPlayerManager.ha
 
 	camera_apply(minimapCam);
 	if (drawInterval >= 0) {
+		
 		with (oRoomManager) {
 			if ((discovered || hinted || oItemManager.hasGenStone)) {
 				
@@ -42,7 +43,19 @@ if (instance_exists(follow) && !oPlayerManager.inLevelMenu && !oPlayerManager.ha
 						draw_sprite_ext(sMinimapDoor, 0, xPos, yPos, 1, 1, 0, c_white, 1);
 					}
 				}
-				
+				with (oSlotRoomFlag) {
+					if (RoomID == other.RoomID) {
+						draw_sprite_ext(sSlotMachine, 0, x, y, 8, 8, 0, c_white, 1);
+					}
+		
+				}
+				with (oShopRoomFlag) {
+					if (RoomID == other.RoomID) {
+						show_debug_message("I AM DRAWING THE SHOP SPAWNER")
+						draw_sprite_ext(sShopItemSpawner, 0, x, y, 8, 8, 0, c_white, 1);
+					}
+		
+				}
 				with (oItems) {
 					if (RoomID == other.RoomID) {
 						draw_sprite_ext(sMinimapItem, 0, x, y, 3, 3, 0, c_white, 1);
@@ -82,6 +95,7 @@ if (instance_exists(follow) && !oPlayerManager.inLevelMenu && !oPlayerManager.ha
 			}
 		
 		}
+		
 		with (oRitualRoomManager) {
 			if (RoomID == -1) {
 				draw_sprite_ext(sRitualMinimap, 0, x, y, 8*other.scale, 8*other.scale, 0, c_white, 1);

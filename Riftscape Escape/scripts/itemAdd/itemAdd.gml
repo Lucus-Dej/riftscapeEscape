@@ -85,6 +85,9 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		
 		// rares
+		case oBottledLightning:
+		oItemManager.hasBottledLightning = true;
+		break;
 		case oPiggyBank:
 		oItemManager.hasPiggyBank = true;
 		break;
@@ -186,6 +189,9 @@ function itemAdd(_item, _addToInventory = true){
 		oItemManager.hasCrystalIce = true;
 		break;
 		
+		case oStaticSocks:
+		oItemManager.hasStaticSocks = true;
+		break;
 		case oElementalVortex:
 		oItemManager.hasElementalVortex = true;
 		break;
@@ -473,6 +479,9 @@ function displayItemFunction(_item){
 		break;
 		
 		// rares
+		case oBottledLightning:
+		desc = "Bottled Lightning: Killing Enemies With Lightning Damage Attracts Lightning";
+		break;
 		case oItemsPlus:
 		desc = "Items Plus: 'More Shops. Better Prices'. Subscription Price: 0.2";
 		break;
@@ -537,6 +546,9 @@ function displayItemFunction(_item){
 		
 
 		// powerful
+		case oStaticSocks:
+		desc = "Static Socks: While Moving, Gain A Small Chance To Arc Lightning Nearby";
+		break;
 		case oPortalBook:
 		desc = "Thinking With Portals: Activate To Spawn A Small Portal Bullets Can Travel Through";
 		break;
@@ -852,6 +864,9 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		
 		// rares
+		case oBottledLightning:
+		oItemManager.hasBottledLightning = false;
+		break;
 		case oPiggyBank:
 		oItemManager.hasPiggyBank = false;
 		if (_removeFromInventory) {
@@ -1014,6 +1029,9 @@ function itemRemove(_item, _removeFromInventory = true){
 		oPlayerManager.staticItemDmgPercent -= 1.8;
 		oPlayerManager.statBulletDebuff += 18;
 		oPlayerManager.fireRateCap += 4;
+		break;
+		case oStaticSocks:
+		oItemManager.hasStaticSocks = false;
 		break;
 		case oGunpowder:
 		oItemManager.hasGunpowder = false;

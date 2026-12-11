@@ -9,7 +9,6 @@ if (cooldown > 0) {
 		cooldown--;
 	}
 } else {
-	image_angle = dir-90;
 	if (global.difficulty == 1) {
 		dir += 0.2;
 	} else if (global.difficulty == 2) {

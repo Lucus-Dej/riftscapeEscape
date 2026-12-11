@@ -1,7 +1,7 @@
 event_inherited();
 if (!active) exit;
-var dir = point_direction(x, y, target.x, target.y);
-image_angle = dir-90;
+dir = point_direction(x, y, target.x, target.y);
+
 if (cooldown > 0) {
 	cooldown--;
 	if (cooldown == 12) {

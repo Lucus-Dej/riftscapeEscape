@@ -96,7 +96,12 @@ if (oPlayerManager.hasFirstPRune) {
 }
 
 
-currentSpeed = point_distance(0, 0, hsp, vsp);
+currentSpeed = point_distance(x, y, xprevious, yprevious);
+if (currentSpeed > 0) {
+	runningTime++;
+} else {
+	runningTime = 0;
+}
 
 if (global.bullet_cooldown > 0) {
     global.bullet_cooldown--;

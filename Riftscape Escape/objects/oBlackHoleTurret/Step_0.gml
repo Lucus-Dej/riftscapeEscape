@@ -3,7 +3,7 @@ image_angle += rotation;
 var playerDist = point_distance(oTruePlayer.x, oTruePlayer.y, x, y);
 var blackHoleCheck = collision_line(x, y,oTruePlayer.x, oTruePlayer.y, oWalls, false, true);
 if (blackHoleCheck == noone)
-if (instance_exists(oTruePlayer) && playerDist < 128+16*pull*2 && playerDist > 48) {
+if (instance_exists(oTruePlayer) && playerDist < 128+16*pull*2 && playerDist > 64) {
 	var pdir = point_direction(oTruePlayer.x, oTruePlayer.y, x, y);
 	oTruePlayer.x += lengthdir_x(pull*0.8, pdir);
 	oTruePlayer.y += lengthdir_y(pull*0.8, pdir);

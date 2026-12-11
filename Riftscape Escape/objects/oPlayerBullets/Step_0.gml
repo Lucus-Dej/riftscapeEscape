@@ -1,6 +1,13 @@
-var pbCount = instance_number(oPlayerBullets);
-if (pbCount > 99) {
-	existance -= 0.1*pbCount;
+//var pbCount = instance_number(oPlayerBullets);
+//if (pbCount > 99) {
+//	existance -= 0.1*pbCount;
+//}
+existance--;
+if (oPlayerManager.hasBulletRangeRune) {
+	existance--;
+}
+if (existance <= 0) {
+	instance_destroy();
 }
 if (tempGhostTimer > 0) {
 	tempGhostTimer--;
@@ -10,41 +17,44 @@ if (oItemManager.hasConRift) {
 		linkTimer--;
 	} else {
 		linkTimer = linkCooldown;
-		ds_list_clear(nearbyBullets);
-		collision_circle_list(x, y, 128, oPlayerBullets, false, true, nearbyBullets, true);
-		for (var i = 0; i < ds_list_size(nearbyBullets); i++) {
-			var b = nearbyBullets[| i];
-			var makeLink = true;
-			var len = array_length(links);
-			for (var j = 0; j < len; j++) {
-				var l = links[j];
+		if (nearbyBullets != -1) {
+			ds_list_clear(nearbyBullets);
+			collision_circle_list(x, y, 128, oPlayerBullets, false, true, nearbyBullets, true);
+			for (var i = 0; i < ds_list_size(nearbyBullets); i++) {
+				var b = nearbyBullets[| i];
+				var makeLink = true;
+				var len = array_length(links);
+				for (var j = 0; j < len; j++) {
+					var l = links[j];
 				
-				if (!instance_exists(l)) {
-					continue;
+					if (!instance_exists(l) || j > maxLinks) {
+						continue;
+					}
+				
+					if (l.host == b || l.connector == b) {
+						makeLink = false;
+						break;
+					}
 				}
-				
-				if (l.host == b || l.connector == b) {
+				//with (oBulletLightningLink) {
+				//	if ((connector == other.id && host == b.id) || (host == other.id && connector == b.id)) {
+				//		makeLink = false;
+				//	}
+				//}
+				if (array_length(links) > maxLinks) {
 					makeLink = false;
-					break;
 				}
-			}
-			//with (oBulletLightningLink) {
-			//	if ((connector == other.id && host == b.id) || (host == other.id && connector == b.id)) {
-			//		makeLink = false;
-			//	}
-			//}
-			if (array_length(links) > maxLinks) {
-				makeLink = false;
-			}
-			if (makeLink) {
-				//other.connected = true;
-				var link = instance_create_layer(x, y, "Instances", oBulletLightningLink);
-				array_push(links, link)
-				array_push(b.links, link)
-				link.host = id;
-				link.connector = b;
+				if (makeLink) {
+					//other.connected = true;
+					var link = instance_create_layer(x, y, "Instances", oBulletLightningLink);
+					array_push(links, link)
+					array_push(b.links, link)
+					link.host = id;
+					link.connector = b;
+				}
 			}
 		}
+		
 	}
 }
 if (!firedFromTurret && !turretApplied && isTurret) {
@@ -56,13 +66,7 @@ if (!firedFromTurret && !turretApplied && isTurret) {
 	decayRate *= 1.2;
 	turretApplied = true;
 }
-existance--;
-if (oPlayerManager.hasBulletRangeRune) {
-	existance--;
-}
-if (existance <= 0) {
-	instance_destroy();
-}
+
 if (oItemManager.hasWeightlessHourglass) {
 	
 	if (speed > 0) {
@@ -77,41 +81,27 @@ if (oItemManager.hasWeightlessHourglass) {
 	} 
 }
 if (isTurret && !firedFromTurret && turretApplied) {
-		turretDelay--;
+	turretDelay--;			
+	if (turretDelay <= 0) {
+		turretDelay = turretCooldown;
 		var tar = instance_nearest(x, y, oEnemy);
 		if (instance_exists(tar)) {
 			var tarDir = point_direction(x, y, tar.x, tar.y)
 			var line = collision_line(x, y, tar.x, tar.y, oBulletBlocker, false, false)
-			
-			if (turretDelay <= 0 && instance_exists(oEnemy) && line == noone) {
-				var f = bulletFire(x, y, tarDir, global.bullet_speed*0.7, damage*0.3, object_index, self);
-				f.bounceNum = bounceNum;
-				f.canBounce = false;
-				f.ignoreWall = ignoreWall;
-				f.canSpread = canSpread;
-				f.image_blend = image_blend;
-				f.turretApplied = turretApplied;
-				f.critShot = critShot;
-				array_copy(f.damageArray, 0, damageArray, 0, array_length(damageArray))
-				array_copy(f.damageTimerArray, 0, damageTimerArray, 0, array_length(damageTimerArray))
-				turretDelay = turretCooldown;
-			}
+			var f = bulletFire(x, y, tarDir, global.bullet_speed*0.7, damage*0.3, object_index, self);
+			f.bounceNum = bounceNum;
+			f.canBounce = false;
+			f.ignoreWall = ignoreWall;
+			f.canSpread = canSpread;
+			f.image_blend = image_blend;
+			f.turretApplied = turretApplied;
+			f.critShot = critShot;
+			array_copy(f.damageArray, 0, damageArray, 0, array_length(damageArray))
+			array_copy(f.damageTimerArray, 0, damageTimerArray, 0, array_length(damageTimerArray))
 		}
-		
-		
-	}
-/*if (!is_real(x) || !is_real(y)) {
-    show_debug_message("oBullet position corrupted");
-    instance_destroy();
-    exit;
+	}	
 }
 
-
-if (!is_real(speed) || !is_real(direction)) {
-    show_debug_message("oBullet movement corrupted");
-    instance_destroy();
-    exit;
-}*/
 if (canOrbit && instance_exists(orbitCenter)) {
 
     orbitAngle += orbitSpeed;

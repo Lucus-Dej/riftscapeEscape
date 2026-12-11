@@ -131,6 +131,7 @@ if (!array_contains(damageArray, other.id)) {
 			
 			default:
 			enemyTakeDamage(damage, hit);
+			chainLightningAt(damage, hit);
 			break;
 		}
 		

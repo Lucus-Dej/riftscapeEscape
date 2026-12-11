@@ -9,6 +9,7 @@ target = oTruePlayer;
 active = false;
 Manager = noone
 searchManager = true;
+dir = 0;
 searchPlayer();
 enum TURRET_TYPE {
 	BLACKHOLE, FIRE, BULLET, NULL

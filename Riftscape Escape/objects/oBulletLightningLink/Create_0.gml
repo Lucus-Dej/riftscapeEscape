@@ -6,3 +6,5 @@ dmgRefreshTime = 12;
 damageArray = [];
 damageTimerArray = [];
 evil = false;
+deathCheckTimer = 6;
+deathCheckCooldown = 3;

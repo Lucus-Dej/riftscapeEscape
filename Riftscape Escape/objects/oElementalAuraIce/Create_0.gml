@@ -1,8 +1,5 @@
 event_inherited();
 
-existenceTot = 600;
-existence = existenceTot;
-existOnKill = 45;
 dmgType = damageType.dotIce;
 dmg = 0.02;
 ticks = 8;

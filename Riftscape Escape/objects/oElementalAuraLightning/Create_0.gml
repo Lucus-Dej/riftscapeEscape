@@ -1,8 +1,8 @@
 event_inherited();
-
-existenceTot = 540;
-existence = existenceTot;
-existOnKill = 60;
-baseScale = 12;
+dmg = 0.03;
+ticks = 12;
+tickDelay = 12;
+dmgType = damageType.dotLightning;
+baseScale = 8;
 image_xscale = baseScale;
 image_yscale = baseScale;

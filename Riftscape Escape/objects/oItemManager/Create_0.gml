@@ -58,6 +58,7 @@ randomise();
 // rare passive
 hasRifterBloodSample = false;
 hasPropheticRune = false;
+hasBottledLightning = false;
 hasAntidote = false;
 hasOilBarrel = false;
 hasIceSoup = false;
@@ -102,12 +103,12 @@ ds_list_add(runeItemList, oBloodCharm, oPoisonCharm, oIceCharm, oLightningCharm,
 
 ds_list_add(simpleItemList, oBloodySkull, oPottedPlant, oDeformedBrain,oTornPainting,oBurntBook,oBlueprint);
 
-ds_list_add(commonItemList, oRadioactiveMaterial,
+ds_list_add(commonItemList, oRadioactiveMaterial, oBottledLightning,
 	oPropheticRune, oD2, oSmallSculpture, oBrokenBoomerang)
 ds_list_add(rareItemList, oRifterBloodSample, oPlasmaOrb, 
 	oAntidote, oWeightlessHourglass, oOilBarrel, oHarvestBook, oBloodyGem, 
 	oCrackedEgg, oBlackHoleCharge, oBrokenBloodVial, oImageOfYou, oDirtyMirror, oCriminalRecord);
-ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oDoubleOrNothing,
+ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oDoubleOrNothing, oStaticSocks,
 	oDeathBook, oMagnet, oBrainInAJar, oActionFigure, oWhisperingCrystal, oBrokenSnowglobe, oMirrorShard);
 ds_list_add(mythicItemList, oCondensedRift, oPetrifiedHeart, oMolotov,  oTesseract, 
 oElectricKite, oGunpowder, oMetalOrb);
@@ -296,6 +297,7 @@ hasYang = false;
 hasConRift = false;
 hasMolotov = false;
 hasDoubleOrNothing = false;
+hasStaticSocks = false;
 hasWeightlessHourglass = false;
 hasCrackedEgg = false;
 hasActionFigure = false;

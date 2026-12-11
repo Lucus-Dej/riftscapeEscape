@@ -10,15 +10,15 @@ if (cooldown > 0) {
 	}
 } else {
 		for (var i = 0; i < 4; i++) {
-			var dir = 90*i+image_angle;
+			var dir2 = dir + 90*i+image_angle;
 			if (i == 0) {
-				bulletFire(x, y, dir, 8, 15, oBadBullet, id);
+				bulletFire(x, y, dir2, 8, 15, oBadBullet, id);
 			} else {
-				bulletFire(x, y, dir, 8, 15, oBadBullet, id, true);
+				bulletFire(x, y, dir2, 8, 15, oBadBullet, id, true);
 			}
 			
 		}
-		image_angle += 45;
+		dir += 45;
 		cooldown = delay;
 	
 }

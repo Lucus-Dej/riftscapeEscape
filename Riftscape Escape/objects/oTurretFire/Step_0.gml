@@ -6,7 +6,6 @@ if (cooldown > 0) {
 		flash = 1;
 	}
 } else {
-	image_angle = dir-90;
 	if (global.difficulty == 1) {
 		dir += 0.5;
 	} else if (global.difficulty == 2) {

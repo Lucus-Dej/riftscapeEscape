@@ -9,7 +9,6 @@ if (cooldown > 0) {
 		cooldown--;
 	}
 } else {
-	image_angle = dir-90;
 	if (oPlayerManager.hasTrapRune) {
 		dir += 0.8;
 	}

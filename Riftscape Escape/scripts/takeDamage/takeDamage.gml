@@ -120,7 +120,18 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 		if (_dmg < 0.01) {
 			_dmg = 0.01;
 		}
+		
+		
 		_source.enemyHP -= _dmg;
+		
+		if (_type == damageType.dotLightning || _type ==  damageType.playerLightning) {
+			var arcLightning = false;
+			var i = irandom_range(1, 8)+global.playerTime*0.3;
+			if (i > 8 || _type ==  damageType.playerLightning) {
+				chainLightningAt(_dmg, _source);
+			}
+		}
+		
 		if (_source.isLimb && instance_exists(_source.head)) {
 			_source.head.enemyHP -= _dmg*_source.head.hostDmgResist;
 		}
@@ -190,7 +201,7 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 		if (oPlayerManager.hasEssenceHusk && (instance_exists(oHuskLife) || instance_exists(oMindHusk))) {
 			instance_create_layer(oPlayerManager.lastKilledX, oPlayerManager.lastKilledY, "Instances", oHuskInvisPickup)
 		}
-		if (_type == damageType.dotLightning || _type == damageType.playerLightning) {
+		if ((_type == damageType.dotLightning || _type == damageType.playerLightning) && oItemManager.hasBottledLightning) {
 			instance_create_layer(oPlayerManager.lastKilledX, oPlayerManager.lastKilledY, "Instances", oLightningCircle)
 		}
 	

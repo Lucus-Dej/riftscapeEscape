@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sRifterBug",
-    "path":"sprites/sRifterBug/sRifterBug.yy",
+    "name":"sItemShopRifterBug",
+    "path":"sprites/sItemShopRifterBug/sItemShopRifterBug.yy",
   },
   "spriteMaskId":null,
   "visible":true,

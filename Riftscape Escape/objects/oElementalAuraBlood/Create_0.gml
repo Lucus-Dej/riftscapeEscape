@@ -1,8 +1,5 @@
 event_inherited();
 
-existenceTot = 480;
-existence = existenceTot;
-existOnKill = 40;
 dmgType = damageType.dotBlood;
 dmg = 0.08;
 ticks = 8;

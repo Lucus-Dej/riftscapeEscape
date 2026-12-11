@@ -11,7 +11,7 @@ damageTimerArray = [];
 links = [];
 maxLinks = 6;
 linkTimer = 0;
-linkCooldown = 4;
+linkCooldown = 12;
 makeTime = global.gameSteps;
 connecter = noone;
 connected = false;
@@ -75,8 +75,8 @@ speedBonus = 0;
 primedForOil = false;
 primedForLightning = false;
 if (oItemManager.hasLightningCharm) {
-	var lightningCheck = irandom_range(1, 10) + global.playerTime*0.75;
-	if (lightningCheck >= 10) {
+	var lightningCheck = irandom_range(1, 16) + global.playerTime*0.4;
+	if (lightningCheck >= 16) {
 		primedForLightning = true;
 	}
 }
@@ -126,7 +126,7 @@ if (oItemManager.hasBrokenBoomerang) {
 if (oItemManager.hasMagnet || global.playerCanFly) {
 	flying = true
 }
-var pbCount = instance_number(oPlayerBullets);
+/*var pbCount = instance_number(oPlayerBullets);
 if (pbCount > 999) {
-	existance = 4;
+	//existance = 4;
 }

@@ -1,6 +1,6 @@
-existenceTot = 0;
-existence = 0;
-existOnKill = 0;
+existenceTot = 300;
+existence = 300;
+existOnKill = 40;
 dmgType = damageType.basic;
 dmg = 0;
 ticks = 0;
