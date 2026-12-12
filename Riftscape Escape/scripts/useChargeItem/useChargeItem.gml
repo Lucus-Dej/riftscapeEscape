@@ -151,21 +151,37 @@ function useChargeItem(){
 			break;
 		
 			case oFoolsGold:
-			var foolsItem = rollItem(false, itemSearchType.foolsGold);
+			if (oItemManager.foolsGoldItem != noone) {
+				itemRemove(oItemManager.foolsGoldItem);
+			}
+			var foolsItem = rollItem(true, itemSearchType.foolsGold);
 			itemAdd(foolsItem);
 			oItemManager.foolsGoldItem = foolsItem;
 			oItemManager.foolsGoldTimer = 1;
+			show_debug_message(oItemManager.foolsGoldItem)
 			global.chargeItem = noone;
 			break;
 			
 			case oFoolsGoldPage:
-			var foolsItem1 = rollItem(false, itemSearchType.foolsGold);
+			if (oItemManager.foolsGoldItem != noone) {
+				itemRemove(oItemManager.foolsGoldItem);
+			}
+			var foolsItem1 = rollItem(true, itemSearchType.foolsGold);
 			itemAdd(foolsItem1);
 			oItemManager.foolsGoldItem = foolsItem1;
 			oItemManager.foolsGoldTimer = 1;
+			show_debug_message(oItemManager.foolsGoldItem)
 			global.chargeItem = noone;
 			break;
-		
+			
+			case oPocketCasino:
+			doSlotEffect(oTruePlayer)
+			break;
+			case oPocketCasinoPage:
+			doSlotEffect(oTruePlayer)
+			global.chargeItem = noone;
+			break;
+			
 			case oPortalBook:
 			var num = instance_number(oPortalBookPortal)
 			if (!instance_exists(oItemManager.portalbook.portal1)) {

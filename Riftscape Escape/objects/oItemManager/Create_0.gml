@@ -12,6 +12,15 @@ enum itemSearchType {
 	random,
 	basic,
 }
+
+enum slotRarity {
+	reallyGood,
+	good,
+	neutral,
+	bad,
+	reallyBad,
+}
+
 doBrain = false;
 bossSearch = false;
 brainNum = -99999;
@@ -95,20 +104,20 @@ raritySpriteList = [];
 flash = 0;
 shouldFlash = true;
 flashRate = 0.05;
-pageArray = [oFreedomPage, oDeathPage, oBlackHolePage, oHarvestPage, oDreamsPage, oCriminalRecordPage]
+pageArray = [oFreedomPage, oDeathPage, oBlackHolePage, oHarvestPage, oDreamsPage, oCriminalRecordPage, oPocketCasinoPage]
 
 ds_list_add(runeItemList, oBloodCharm, oPoisonCharm, oIceCharm, oLightningCharm, oFireCharm, 
-	oHeartPendent, oLaserPointer, oUnstableEnergy, oDirectorsNote, oSlotCoin,
+	oHeartPendent, oLaserPointer, oUnstableEnergy, oDirectorsNote, oDoubleOrNothing, oSlotCoin,
 	oRuneCoin, oArenaCoin, oPurificationCoin, oShopCoin, oRitualCoin, oConfluxCoin, oBloodTransfusion);
 
 ds_list_add(simpleItemList, oBloodySkull, oPottedPlant, oDeformedBrain,oTornPainting,oBurntBook,oBlueprint);
 
-ds_list_add(commonItemList, oRadioactiveMaterial, oBottledLightning,
+ds_list_add(commonItemList, oRadioactiveMaterial, oBottledLightning, oPocketCasino,
 	oPropheticRune, oD2, oSmallSculpture, oBrokenBoomerang)
 ds_list_add(rareItemList, oRifterBloodSample, oPlasmaOrb, 
 	oAntidote, oWeightlessHourglass, oOilBarrel, oHarvestBook, oBloodyGem, 
 	oCrackedEgg, oBlackHoleCharge, oBrokenBloodVial, oImageOfYou, oDirtyMirror, oCriminalRecord);
-ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oDoubleOrNothing, oStaticSocks,
+ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oStaticSocks,
 	oDeathBook, oMagnet, oBrainInAJar, oActionFigure, oWhisperingCrystal, oBrokenSnowglobe, oMirrorShard);
 ds_list_add(mythicItemList, oCondensedRift, oPetrifiedHeart, oMolotov,  oTesseract, 
 oElectricKite, oGunpowder, oMetalOrb);
@@ -162,6 +171,9 @@ if (global.meta.challenges.gotItemWaterdamagedNote) {
 }
 if (global.meta.challenges.gotItemTetheredSoul) {
 	ds_list_add(powerfulItemList, oTetheredSoulPickup);
+}
+if (global.meta.challenges.gotItemGoldCoin) {
+	ds_list_add(mythicItemList, oGoldCoin);
 }
 if (global.meta.challenges.gotItemSacDagger) {
 	ds_list_add(mythicItemList, oSacDagger);
@@ -315,6 +327,7 @@ effectiveYinBonus = 0;
 effectiveYangBonus = 0;
 yangDmgBonus = 0;
 
+hasGoldCoin = false;
 foolsGoldItem = noone;
 foolsGoldTimer = 1;
 hasSingularity = false;

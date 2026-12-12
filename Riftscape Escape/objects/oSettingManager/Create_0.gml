@@ -66,6 +66,8 @@ global.meta = {
 		
 		
 		// item unlocks
+		gotItemGoldCoin: false,
+		
 		gotItemItemsPlus: false,
 		
 		gotItemGenStone: false,
@@ -152,6 +154,14 @@ global.enemBulletCount = 0;
 
 global.metaChallengeArray = {	
 	challenges: {
+		gotItemGoldCoin: {
+			title: "Gold Coin",
+			spr: sGoldCoin,
+			sprIndex: 0,
+			hint: "Gambler's Hubris",
+			desc: "Die To The Slots",
+		}, 
+		
 		gotItemItemsPlus: {
 			title: "Items Plus",
 			spr: sItemsPlus,

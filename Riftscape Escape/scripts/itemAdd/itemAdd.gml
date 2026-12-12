@@ -285,6 +285,14 @@ function itemAdd(_item, _addToInventory = true){
 		
 		
 		// mythics
+		case oGoldCoin: 
+		oItemManager.hasGoldCoin = true;
+		if (oItemManager.luckBonus < 12) {
+			oItemManager.luckBonus = 12
+		} else {
+			oItemManager.luckBonus += 12;
+		}
+		break;
 		case oLaserPointer:
 		oItemManager.hasLaserPointer = true;
 		oPlayerManager.staticItemDmgPercent += 0.2;
@@ -669,6 +677,9 @@ function displayItemFunction(_item){
 		
 		
 		// mythics
+		case oGoldCoin: 
+		desc = "Gold Coin: Considerably Raises Luck + Better Slot Luck";
+		break;
 		case oLaserPointer:
 		desc = "Laser Pointer: Bullets Follow Your Mouse + Mild Damage Down";
 		break;
@@ -754,6 +765,13 @@ function displayItemFunction(_item){
 		break;
 		case oUnstableEnergy:
 		desc = "Unstable Energy: Bullets Split On Hit";
+		break;
+		
+		case oPocketCasino:
+		desc = "Pocket Casino: Trigger A Random Slot Machine Effect";
+		break;
+		case oPocketCasinoPage:
+		desc = "Pocket Casino: Trigger A Random Slot Machine Effect";
 		break;
 		case oBlackHoleCharge:
 		desc = "Black Hole's For Dummies: Summon A Protective Blackhole";
@@ -1073,6 +1091,10 @@ function itemRemove(_item, _removeFromInventory = true){
 		
 		
 		// mythics
+		case oGoldCoin: 
+		oItemManager.hasGoldCoin = false;
+		oItemManager.luckBonus -= 12;
+		break;
 		case oBloodCharm:
 		oItemManager.hasBloodCharm = false;
 		break;

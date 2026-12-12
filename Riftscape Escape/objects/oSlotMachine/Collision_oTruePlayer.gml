@@ -1,4 +1,4 @@
-if (keyboard_check_pressed(vk_space) && !exploded && collisionTimer <= 0) {
+/*if (keyboard_check_pressed(vk_space) && !exploded && collisionTimer <= 0) {
 	var i = irandom_range(1, 100);
 	if (i < reallyBadCount) {
 		rarity = slotRarity.reallyBad;

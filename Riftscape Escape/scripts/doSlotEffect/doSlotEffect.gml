@@ -1,17 +1,72 @@
-function doSlotEffect(_num){
+function doSlotEffect(_caller){
+	var reallyGoodArray = ["newItem", "lotsPowerup", "shatterRune", "maxHealthFull"];
+	var goodArray = ["specialRoomUp", "ranStatUp", "freePage", "freePowerupsSmall", "freeReroll", "grantReroll"];
+	var neutralArray = ["dust", "itemForPowerups", "powerupsForItems", "freeCharge", "maxHealthUp"]
+	var badArray = ["ranStatDown", "xpDown", "dmgLmao"];
+	var reallyBadArray = ["loseItem", "rune"];
+	
+	var reallyGoodCount = 100;
+	var goodCount = 95;
+	var neutralCount = 80;
+	var badCount = 20;
+	var reallyBadCount = 6;
+	var rarity = slotRarity.neutral;
+	
+	var rarityArray = ["test"];
+
+	var i = irandom_range(1, 100);
+	if (oItemManager.hasGoldCoin) {
+		i += 5+global.playerTime;
+	}
+		if (i < reallyBadCount) {
+			rarity = slotRarity.reallyBad;
+		} else if (i < badCount){
+			rarity = slotRarity.bad;
+		} else if (i < neutralCount){
+			rarity = slotRarity.neutral;
+		} else if (i < goodCount){
+			rarity = slotRarity.good;
+		} else {
+			rarity = slotRarity.reallyGood;
+		} 
+		switch (rarity) {
+			case 0: // really good
+			cloneEffectArray(reallyGoodArray, rarityArray);
+			break
+		
+			case 1: // good
+			cloneEffectArray(goodArray, rarityArray);
+			break
+		
+			case 2: // neutral
+			cloneEffectArray(neutralArray, rarityArray);
+			break
+		
+			case 3: // bad
+			cloneEffectArray(badArray, rarityArray);
+			break
+		
+			case 4:  // really bad
+			cloneEffectArray(reallyBadArray, rarityArray);
+			break
+		}
+	
 	var e = irandom(array_length(rarityArray)-1);
 	var effect = rarityArray[e];
 	var desc = "NOTHING HAPPENS!";
 	show_debug_message(effect);
-	switch (_num) {
+	
+	switch (rarity) {
 		// really good
 		case 0: 
 		switch (effect) {
 			case "newItem": 
 			desc = "FREE ITEM!"
 			var item = rollItem(true, itemSearchType.random);
-			with (instance_nearest(x, y, oSlotMachine)) {
-				instance_create_layer(x, y+64, "Items", item);
+			if (_caller.object_index == oTruePlayer) {
+				instance_create_layer(_caller.x, _caller.y, "Items", item);
+			} else {
+				instance_create_layer(_caller.x, _caller.y+96, "Items", item);
 			}
 			break;
 			case "maxHealthFull":
@@ -28,7 +83,7 @@ function doSlotEffect(_num){
 			desc = "POWERUPS FOR EVERYONE!"
 			var count = irandom_range(22, 28);
 			for (var i = 0; i < count; i++) {
-				rollConsumable(instance_nearest(x, y, oSlotMachine), irandom_range(-128, 128), irandom_range(-128, 128));
+				rollConsumable(_caller, irandom_range(-128, 128), irandom_range(-128, 128));
 			}
 			break;
 		}
@@ -81,7 +136,11 @@ function doSlotEffect(_num){
 				var i = irandom(array_length(oItemManager.pageArray)-1);
 				var page = oItemManager.pageArray[i];
 				desc = "FREE PAGE!"
-				instance_create_layer(x, y+64, "Items", page);
+				if (_caller.object_index == oTruePlayer) {
+					instance_create_layer(_caller.x, _caller.y, "Items", page);
+				} else {
+					instance_create_layer(_caller.x, _caller.y+96, "Items", page);
+				}
 			}
 		
 			break;
@@ -95,7 +154,7 @@ function doSlotEffect(_num){
 			desc = "SOME POWERUPS!"
 			var count = irandom_range(4, 12);
 			for (var i = 0; i < count; i++) {
-				rollConsumable(instance_nearest(x, y, oSlotMachine), irandom_range(-128, 128), irandom_range(-128, 128));
+				rollConsumable(_caller, irandom_range(-128, 128), irandom_range(-128, 128));
 			}
 			break;
 
@@ -107,7 +166,11 @@ function doSlotEffect(_num){
 		switch (effect) {
 			case "dust":
 			with (instance_nearest(x, y, oSlotMachine)) {
-				instance_create_layer(x, y+64, "Items", oDust);
+				if (_caller.object_index == oTruePlayer) {
+					instance_create_layer(_caller.x, _caller.y, "Items", oDust);
+				} else {
+					instance_create_layer(_caller.x, _caller.y+96, "Items", oDust);
+				}
 			}
 			desc = "DUST! WHAT DOES IT DO?"
 			break;
@@ -123,7 +186,7 @@ function doSlotEffect(_num){
 				
 					var count = irandom_range(r*4+6, r*8+8);
 					for (var f = 0; f < count; f++) {
-						rollConsumable(instance_nearest(x, y, oSlotMachine), irandom_range(-128, 128), irandom_range(-128, 128));
+						rollConsumable(_caller, irandom_range(-128, 128), irandom_range(-128, 128));
 	
 					}
 				}
@@ -140,8 +203,12 @@ function doSlotEffect(_num){
 					oPlayerManager.xpMult -= r*0.04;
 				}
 				
-				oItemManager.luckBonus -= r*0.75;
-				instance_create_layer(x, y-64, "Items", newItem)
+				oItemManager.luckBonus -= r*0.6;
+				if (_caller.object_index == oTruePlayer) {
+					instance_create_layer(_caller.x, _caller.y, "Items", newItem);
+				} else {
+					instance_create_layer(_caller.x, _caller.y-96, "Items", newItem);
+				}
 			}
 			break;
 		
@@ -155,6 +222,7 @@ function doSlotEffect(_num){
 			if (global.healthPenalty > 1) {
 				global.healthPenalty = 1;
 			}
+			desc = "SMALL RECOVERY!";
 			break;
 		}
 		break;
@@ -203,6 +271,10 @@ function doSlotEffect(_num){
 			case "dmgLmao":
 			desc = "THAT'S GOTTA HURT!"
 			playerTakeDamage(35, damageType.basic, id, true);
+			if (global.player_health <= 0 && !global.meta.challenges.gotItemGoldCoin) {
+				global.meta.challenges.gotItemGoldCoin = true;
+				showChallenge("gotItemGoldCoin")
+			}
 			break;
 		}
 		break;
@@ -236,6 +308,12 @@ function doSlotEffect(_num){
 		}
 		break;
 	}
-	
+	oPlayerManager.runeTxt = desc;
+	oPlayerManager.displayRuneDuration = 60;
 	return desc;
+}
+
+function cloneEffectArray (_sourceArray, _originArray) {
+	array_delete(_originArray, 0, array_length(_originArray))
+	array_copy(_originArray, 0, _sourceArray, 0, array_length(_sourceArray))
 }
