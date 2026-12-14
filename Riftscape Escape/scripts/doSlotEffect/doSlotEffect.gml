@@ -14,17 +14,20 @@ function doSlotEffect(_caller){
 	
 	var rarityArray = ["test"];
 
-	var i = irandom_range(1, 100);
+	var e = irandom_range(1, 100);
 	if (oItemManager.hasGoldCoin) {
-		i += 5+global.playerTime;
+		e += 5;
 	}
-		if (i < reallyBadCount) {
+	if (global.meta.roomLvl.slots >= 3) {
+		e += 2.5;
+	}
+		if (e < reallyBadCount) {
 			rarity = slotRarity.reallyBad;
-		} else if (i < badCount){
+		} else if (e < badCount){
 			rarity = slotRarity.bad;
-		} else if (i < neutralCount){
+		} else if (e < neutralCount){
 			rarity = slotRarity.neutral;
-		} else if (i < goodCount){
+		} else if (e < goodCount){
 			rarity = slotRarity.good;
 		} else {
 			rarity = slotRarity.reallyGood;
@@ -51,8 +54,8 @@ function doSlotEffect(_caller){
 			break
 		}
 	
-	var e = irandom(array_length(rarityArray)-1);
-	var effect = rarityArray[e];
+	var c = irandom(array_length(rarityArray)-1);
+	var effect = rarityArray[c];
 	var desc = "NOTHING HAPPENS!";
 	show_debug_message(effect);
 	
@@ -93,7 +96,7 @@ function doSlotEffect(_caller){
 		switch (effect) {
 			case "specialRoomUp": 
 			if (instance_exists(oFloorManager)) {
-				oFloorManager.specialRoomBonus += 3;
+				global.specialRoomBonus.allRooms += 3;
 				desc = "MORE SPECIAL ROOMS!"
 			}
 			

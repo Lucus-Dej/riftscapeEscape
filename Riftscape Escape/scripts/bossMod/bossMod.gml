@@ -6,64 +6,64 @@ function bossMod(_enem){
 			speedMult = 3;
 			hpMult = 2;
 			cooldownMult = 2.5;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemCavesSludger:
 			dmgMult = 2;
 			speedMult = 2.2;
 			hpMult = 1.2;
 			cooldownMult = 1.25;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemSpider:
 			dmgMult = 1.3;
 			speedMult = 3;
 			hpMult = 2;
 			cooldownMult = 1.2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemExplosiveSpider:
 			dmgMult = 1.3;
 			speedMult = 1.3;
 			hpMult = 3;
 			cooldownMult = 2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemCaveSpider:
 			dmgMult = 1.3;
 			speedMult = 2;
 			hpMult = 2;
 			cooldownMult = 1.2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemDesertSanke:
 			dmgMult = 1.3;
 			speedMult = 2
 			hpMult = 2;
 			cooldownMult = 1.2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemDesertBiter:
 			dmgMult = 1.3;
 			speedMult = 2
 			hpMult = 3;
 			cooldownMult = 2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemDesertWasp:
 			dmgMult = 1.1;
 			speedMult = 2
 			hpMult = 2;
 			cooldownMult = 2.5;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oCavesStoneGolem:
@@ -71,8 +71,8 @@ function bossMod(_enem){
 			speedMult = 1.2;
 			hpMult = 5.5;
 			rageBreak *= hpMult*0.6;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oEnemMiniMummy:
@@ -80,8 +80,8 @@ function bossMod(_enem){
 			speedMult = 1.1;
 			hpMult = 3;
 			cooldownMult = 2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oWastelandFireSpirit:
@@ -89,16 +89,16 @@ function bossMod(_enem){
 			cooldownMult = 3;
 			speedMult = 1.5;
 			dmgMult =  1.5;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oWaspHive:
 			speedMult = 2;
 			hpMult = 2;
 			phasePoint1 *= hpMult;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			
 			break;
 			
@@ -107,8 +107,8 @@ function bossMod(_enem){
 			speedMult = 1.7;
 			hpMult = 4.1;
 			count *= 2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oEnemSnakeJoke:
@@ -118,8 +118,8 @@ function bossMod(_enem){
 			speedMult = 1.1;
 			hpMult = 4;
 			bodyCount *= 12;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oEnemBigBat:
@@ -127,8 +127,8 @@ function bossMod(_enem){
 			speedMult = 2.5;
 			hpMult = 4;
 			cooldownMult = 4;
-			image_xscale += 2;
-			image_yscale += 2;
+			baseXscale += 2;
+			baseYscale += 2;
 			break;
 			
 			case oWastelandBurner:
@@ -140,8 +140,8 @@ function bossMod(_enem){
 			dmgMult = 1.2;
 			hpMult = 5;
 			cooldownMult = 3;
-			image_xscale += 1.5;
-			image_yscale += 1.5
+			baseXscale += 1.5;
+			baseYscale += 1.5
 			break;
 			
 			case oEnemSandSniper:
@@ -149,13 +149,13 @@ function bossMod(_enem){
 			speedMult = 1.4;
 			hpMult = 5;
 			cooldownMult = 3;
-			image_xscale += 1.5;
-			image_yscale += 1.5;
+			baseXscale += 1.5;
+			baseYscale += 1.5;
 			break;
 			
 			case oEnemBig:
-			image_xscale += 2;
-			image_yscale += 2;
+			baseXscale += 2;
+			baseYscale += 2;
 			dmgMult = 1;
 			speedMult = 1.1;
 			hpMult = 4.5;
@@ -166,8 +166,8 @@ function bossMod(_enem){
 			hpMult = 1.6;
 			dmgMult = 2.5;
 			phasePoint1 *= hpMult;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oBoss:
@@ -175,8 +175,8 @@ function bossMod(_enem){
 			dmgMult = 1.2;
 			cooldownMult = 2;
 			phasePoint1 *= hpMult;
-			image_xscale += 2;
-			image_yscale += 2;
+			baseXscale += 2;
+			baseYscale += 2;
 			break;
 			
 			case oBoss2:
@@ -184,8 +184,8 @@ function bossMod(_enem){
 			dmgMult = 1.2;
 			cooldownMult = 1.4;
 			phasePoint1 *= hpMult;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oBoss3:
@@ -200,8 +200,8 @@ function bossMod(_enem){
 			dmgMult = 1.5;
 			cooldownMult = 4;
 			phasePoint1 *= hpMult;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oMiniBoss:
@@ -209,8 +209,8 @@ function bossMod(_enem){
 			dmgMult = 1.3;
 			cooldownMult = 3.6;
 			speedMult = 1.3;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oMiniBoss2:
@@ -218,8 +218,8 @@ function bossMod(_enem){
 			dmgMult = 1.3;
 			cooldownMult = 2;
 			speedMult = 1.2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oMiniBoss3:
@@ -227,16 +227,16 @@ function bossMod(_enem){
 			dmgMult = 1.5;
 			cooldownMult = 1.4;
 			phasePoint1 *= hpMult;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oRifterTank:
 			hpMult = 2.5;
 			dmgMult = 1.2;
 			cooldownMult = 5;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oMummy:
@@ -250,46 +250,46 @@ function bossMod(_enem){
 			hpMult *= 1.25;
 			phasePoint1 *= hpMult;
 			phasePoint2 *= hpMult;
-			image_xscale += 0.5;
-			image_yscale += 0.5;
+			baseXscale += 0.5;
+			baseYscale += 0.5;
 			break;
 			
 			case oPlainsShooter:
 			dmgMult = 1.5;
-			image_xscale += 0.5;
-			image_yscale += 0.5;
+			baseXscale += 0.5;
+			baseYscale += 0.5;
 			break;
 			
 			case oRifterSlammer:
 			hpMult = 2.5;
 			dmgMult = 1.3;
 			cooldownMult = 2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oRifterSpitter:
 			hpMult = 2.5;
 			dmgMult = 1.3;
 			cooldownMult = 4;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oRifterSniper:
 			hpMult = 2;
 			dmgMult = 1.3;
 			cooldownMult = 1.3;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oEnemRifterSpider:
 			hpMult = 2;
 			dmgMult = 1.3;
 			speedMult = 2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oRifterDrone:
@@ -297,24 +297,24 @@ function bossMod(_enem){
 			dmgMult = 2;
 			speedMult = 2;
 			cooldownMult = 1.5;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemLibraryBookGhost:
 			hpMult = 5;
 			dmgMult = 2;
 			speedMult = 2;
 			cooldownMult = 1.5;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			case oEnemLibraryFatedSoul:
 			hpMult = 3;
 			dmgMult = 2;
 			speedMult = 4;
 			cooldownMult = 1.2;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
 			case oEnemVerirboseCultist:
@@ -322,10 +322,44 @@ function bossMod(_enem){
 			dmgMult = 2;
 			speedMult = 1.5;
 			cooldownMult = 1.3;
-			image_xscale += 1;
-			image_yscale += 1;
+			baseXscale += 1;
+			baseYscale += 1;
 			break;
 			
+			case oPlainsFly:
+			hpMult = 2;
+			speedMult = 1.2;
+			cooldownMult = 1.3;
+			baseXscale += 1;
+			baseYscale += 1;
+			break;
+			
+			case oTinyPlainsFly:
+			speedMult = 2;
+			cooldownMult = 2;
+			break;
+			
+			case oTorzling:
+			speedMult = 1.2;
+			hpMult = 3;
+			baseXscale += 1;
+			baseYscale += 1;
+			break;
+			
+			case oEnemPlainsCrawler:
+			hpMult = 2;
+			dmgMult = 2;
+			baseXscale += 1;
+			baseYscale += 1;
+			break;
+			
+			case oEnemPlainsFloralTrap:
+			hpMult = 1.5;
+			dmgMult = 1.2;
+			baseXscale += 1;
+			baseYscale += 1;
+			maxScaleBonus += 3;
+			break;
 			
 			case oRifterKing:
 			break;

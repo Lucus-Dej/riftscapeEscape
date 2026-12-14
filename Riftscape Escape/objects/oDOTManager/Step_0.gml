@@ -65,7 +65,7 @@ if (array_length(dotArray) > 0) {
 							}
 						}
 					if (dot.source == oSword) {
-						enemyTakeDamage(dot.damage, dot.target, true, , damageType.sword)
+						enemyTakeDamage(dot.damage, dot.target, true, , damageType.sword,oSwordLife)
 					} else if (dot.source == oDodgeImpact) {
 						enemyTakeDamage(dot.damage, dot.target, true, , damageType.dodge)
 					} else {

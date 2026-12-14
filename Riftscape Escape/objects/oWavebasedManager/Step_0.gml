@@ -37,6 +37,7 @@ if (state == waveState.spawning) {
 		global.Grid = mp_grid_create(claimX,claimY, (claimX2 - claimX)/ 32, (claimY2-claimY)/32, 32, 32);
 		mp_grid_add_instances(global.Grid, oSuperwalls, true);
 		mp_grid_add_instances(global.Grid, oIndestructable, true);
+		other.gendFlyGrid = true;
 	}
 	enemiesLeft = instance_number(oEnemy)-instance_number(oSubEnemy);
 	enemString = "Enemies Left: "+string(enemiesLeft);

@@ -16,16 +16,24 @@ if (keyboard_check_pressed(vk_space) && object_index != oDullRune) {
 	//array_delete(oPlayerManager.validRuneArray, host.runeIndex, 1);
 	oItemManager.dustCount++;
 	enableRune(object_index);
+	if (global.meta.roomLvl.rune > 0) {
+		oPlayerManager.xpMult += 0.05;
+	}
 	with (oRuneSpawner) {
 		if (instance_exists(rune) && realRune && id != other.host) {
 			array_push(oPlayerManager.validRuneArray, rune.object_index);
 		}
 	}
 	with (oRune) {
-		instance_destroy();
+		runeLives--;
+		if (runeLives <= 0) {
+			instance_destroy();
+		}
 	}
+	instance_destroy();
 	with (instance_nearest(x, y, oItemFlag)) {
 		var newItem = rollItem(false, itemSearchType.rune);
-		spawnItem(newItem, id, -1);
+		var itm = spawnItem(newItem, id, -1);
+		itm.runeSourced = true;
 	}
 }

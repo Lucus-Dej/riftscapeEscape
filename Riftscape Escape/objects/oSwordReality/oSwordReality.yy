@@ -39,8 +39,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sSword",
-    "path":"sprites/sSword/sSword.yy",
+    "name":"sSword360v2",
+    "path":"sprites/sSword360v2/sSword360v2.yy",
   },
   "spriteMaskId":null,
   "visible":true,

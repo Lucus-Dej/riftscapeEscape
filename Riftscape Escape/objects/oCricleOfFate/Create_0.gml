@@ -8,3 +8,5 @@ fireCharmStartingAng = 0;
 if (oPlayerManager.hasCircleLife) {
 	sprite_index = sCircleLife;
 }
+fireUpgradeCooldown = 3;
+fireUpdradeTimer = fireUpgradeCooldown;

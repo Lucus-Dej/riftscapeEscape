@@ -1,4 +1,4 @@
-if (oPlayerManager.hasLifeHusk) {
+if (oPlayerManager.hasLifeHusk && !kys) { // :)
 	instance_create_layer(tpSpotX, tpSpotY, "Instances", oHuskLife);
 	
 }

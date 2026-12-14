@@ -56,7 +56,7 @@ if (inOverhealth) {
 	//overheatBar = draw_healthbar(16, 16, 348, 32, 100, c_blue, c_black, c_red, 0, true, true);
 //}
 if (dodgeLifeBonus > 0) {
-	draw_healthbar(16, 16, 348, 32, (dodgeLifeBonus/dodgeLifeHP)*100, c_black, c_green, c_green, 0, true, true);
+	draw_healthbar(16, 16, 348, 32, (dodgeLifeBonus/hpSoftCap)*100, c_black, c_green, c_green, 0, true, true);
 }
 
 if (overHealthOverheated) {
@@ -246,6 +246,31 @@ if (array_length(activeRuneArray) > 0) {
 		}
 		displayRuneDuration = 60;
 		if (canDestroyRune && mouse_check_button(mb_left) && hoveredItem != oConquestRune) {
+			if (global.meta.roomLvl.pure >= 0) {
+				if (keyboard_check(vk_alt)) {
+					// :)
+				} else {
+					var runeIndex = -1;
+					if (array_length(oPlayerManager.validRuneArray) > 0) {
+						runeIndex = irandom(array_length(oPlayerManager.validRuneArray)-1);
+						var tempRune = oPlayerManager.validRuneArray[runeIndex];
+						array_delete(oPlayerManager.validRuneArray, runeIndex, 1);
+						array_push(oPlayerManager.activeRuneArray, tempRune);
+						enableRune(tempRune);
+						oItemManager.dustCount++;
+					}
+				}
+			} else {
+				var runeIndex = -1;
+				if (array_length(oPlayerManager.validRuneArray) > 0) {
+					runeIndex = irandom(array_length(oPlayerManager.validRuneArray)-1);
+					var tempRune = oPlayerManager.validRuneArray[runeIndex];
+					array_delete(oPlayerManager.validRuneArray, runeIndex, 1);
+					array_push(oPlayerManager.activeRuneArray, tempRune);
+					enableRune(tempRune);
+					oItemManager.dustCount++;
+				}
+			}
 			audio_play_sound(aShatter, 1, false, global.sfxAudio)
 			var l = array_get_index(activeRuneArray, hoveredItem);
 			array_delete(activeRuneArray, l, 1)

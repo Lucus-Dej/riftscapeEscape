@@ -2,14 +2,14 @@ event_inherited()
 targetList = ds_list_create()
 minionSpeed = 65;
 follow = oTruePlayer;
-bulletCoolDown = global.bullet_delay;
+bulletCoolDown = global.bullet_delay*0.5;
 minionCrownSpeedBonus = 0;
 minionCrownDmgBonus = 0;
-minionChaseSpeed = global.playerReality*0.4 + 3.5;
+minionChaseSpeed = global.playerReality*0.4 + 6;
 minionRealitySpeedBonus = 0;
 bulletDelay = bulletCoolDown;
 accelSpeed = 0;
-rot = 1 + global.playerReality;
+rot = 3 + global.playerReality;
 xTo = x;
 yto = y
 target = noone;
@@ -19,7 +19,7 @@ damageArray = [];
 damageTimerArray = [];
 dmgRefreshTime = 40;
 primed = false;
-baseDmg = 0.6;
+baseDmg = global.playerDamage;
 damage = baseDmg;
 
 mode = fateMinionMode.idle;

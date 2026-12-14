@@ -17,6 +17,7 @@ chaseSpeed = 5 + global.playerEssence*0.3 + global.playerReality*0.6;
 baseChaseSpeed = chaseSpeed;
 baseRot = 6 + global.playerEssence*0.5;
 rot = baseRot;
+ang = 0;
 accelSpeed = 0;
 enum SWORDMODE {
 	attacking,

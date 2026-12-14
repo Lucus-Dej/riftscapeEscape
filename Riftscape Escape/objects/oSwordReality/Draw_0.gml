@@ -15,7 +15,7 @@ if (oPlayerManager.hasFirstPRune) {
 
 	matrix_set(matrix_world, matrix_build_identity());
 } else {
-	draw_self();
+	//draw_self();
 }
-
+draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, ang, c_white, 1)
 shader_reset();

@@ -1,5 +1,5 @@
 if (oPlayerManager.hasSwordTime) {
-	bulletFire(x, y, point_direction(x, y, mouse_x, mouse_y), other.speed*2, other.damage*0.65, global.chosenBullet, oTruePlayer);
+	bulletFire(x, y, point_direction(x, y, mouse_x, mouse_y), other.speed*2.5, other.damage*0.7, global.chosenBullet, oTruePlayer);
 	instance_destroy(other);
 	
 } else {

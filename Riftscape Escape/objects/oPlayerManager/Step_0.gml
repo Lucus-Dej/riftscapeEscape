@@ -1,10 +1,15 @@
 if (canDestroyRune) {
-	flash += flashRate;
-	if (flash >= 1 || flash < 0) {
+	tempFlash += flashRate;
+	if (tempFlash >= 1 || tempFlash < 0) {
 		flashRate *= -1;
 	}
+	if (keyboard_check(vk_alt) && global.meta.roomLvl.pure > 0) {
+		flash = tempFlash*-1;
+	} else {
+		flash = tempFlash;
+	}
 } else {
-	flash = 0;
+	tempFlash = 0;
 }
 // xp stuff
 xpUI = (xpTotal/xpProgress)*100;

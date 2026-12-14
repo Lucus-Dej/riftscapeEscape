@@ -1,4 +1,11 @@
 if (oPlayerManager.hasWarRune) {
+	
+	if (shootTimer > 0) {
+		shootTimer--;
+	} else {
+		bulletFireAt(x, y, oTruePlayer, 6, 20, oBadBullet, id);
+		shootTimer = shootCooldown;
+	}
 	if (linkTimer > 0) {
 		linkTimer--;
 	} else {

@@ -19,11 +19,20 @@ if (instance_exists(oTruePlayer)) {
 		doSlotEffect(id);
 		var t = irandom_range(1, 100);
 		if (failChance > t) {
-			exploded = true;
-			sprite_index = sSlotMachineExploded;
-			doSlotEffect(id);
+				audio_play_sound_at(aPlayerBoom, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
+			if (global.meta.roomLvl.slots >= 2 && !savedFromExplosion) {
+				savedFromExplosion = true;
+				failChance = 50;
+			} else {
+				exploded = true;
+				sprite_index = sSlotMachineExploded;
+				global.lifestats.slotsProgressed++;
+				checkRoomLevelProg("slots");
+				doSlotEffect(id);
+			}
+			
 		} else {
-			failChance += 2.5;
+			failChance += 10;
 		}
 	}
 }

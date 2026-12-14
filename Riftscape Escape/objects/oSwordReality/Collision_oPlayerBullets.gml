@@ -6,5 +6,12 @@ if (!other.parried) {
 	parryBullet.direction = point_direction(x, y, mouse_x, mouse_y);
 	parryBullet.speed = other.speed*2;
 	parryBullet.damage = global.playerDamage + global.playerDamage;
+	if (oItemManager.hasPoisonCharm) {
+		parryBullet.checkDot = true;
+		parryBullet.dotDmg = damage*0.05;
+		parryBullet.dotTicks = 6 + global.playerEssence*0.5;
+		parryBullet.dotDelay = 12;
+		parryBullet.dotElement = dotType.poison;
+	}
 	instance_destroy(other);
 }

@@ -74,7 +74,24 @@ function useChargeItem(){
 			global.chargeItem = noone;
 			break;
 			
-		
+			case oConductivityDummies:
+			with (oEnemy) {
+				if (!sub) {
+					instance_create_layer(x, y, "Instances", oLightningBolt);
+				}
+			}
+			break;
+			
+			case oConductivityDummiesPage:
+			with (oEnemy) {
+				var l = irandom_range(1, 2)
+				if (!sub && l == 2) {
+					instance_create_layer(x, y, "Instances", oLightningBolt);
+				}
+			}
+			global.chargeItem = noone;
+			break;
+			
 			case oThePathForward:
 			//dropID = instance_create_layer(x, y, "Instances", oItemFlag);
 			var newItem = rollItem(true,,,10);
@@ -159,7 +176,6 @@ function useChargeItem(){
 			oItemManager.foolsGoldItem = foolsItem;
 			oItemManager.foolsGoldTimer = 1;
 			show_debug_message(oItemManager.foolsGoldItem)
-			global.chargeItem = noone;
 			break;
 			
 			case oFoolsGoldPage:

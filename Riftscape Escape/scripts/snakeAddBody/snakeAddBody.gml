@@ -3,8 +3,10 @@ function snakeAddBody() {
 	body. enemyHP =  enemyHP;
 	body.xp = 0;
 	body.head = id;
-	body.image_xscale = image_xscale;
-	body.image_yscale = image_yscale;
+	body.baseXscale = baseXscale;
+		body.xScaleBonus = xScaleBonus;
+		body.yScaleBonus = yScaleBonus;
+		body.baseYscale = baseYscale;
 
 	if (isBoss) {
 		body. enemyHP *= hpMult;

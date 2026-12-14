@@ -4,7 +4,7 @@ if (contactIframe <= 0 && !other.immuneToContactDmg) {
 		audio_play_sound_at(aBite, x, y, 1, 1, 1, 1, false, 1, global.sfxAudio);
 	}
 	
-	if (object_index == oTorzling) {
+	if (object_index == oTorzling && instance_exists(oTorzolBoss)) {
 		other.torzPower+=2;
 	}
 	

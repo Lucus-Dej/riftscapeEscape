@@ -10,8 +10,8 @@ baseSpeed = enemSpeed;
 damage = 12;
 bullet_speed = 5.5;
 searchPlayer();
-image_xscale = 1.5;
-image_yscale = 1.5;
+baseXscale = 1.5;
+baseYscale = 1.5;
 if (global.difficulty >= 4) {
 	damage = 18;
 	shoot_delay = 15;

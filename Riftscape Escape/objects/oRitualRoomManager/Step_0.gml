@@ -8,7 +8,7 @@ if (manager == noone) {
 if (array_length(spawnArray) >= 6 && !instance_exists(oEnemy) && !finished) {
 	oItemManager.ritualRerollAvailable = true;
 	displayDuration = 240;
-	disText = "Click An Item In Your Inventory To Reroll It";
+	disText = "Wonderful. Interact with a talisman to channel my boon.";
 	finished = true;
 	unpowerDoor(RoomID);
 	endOfCombatCheck()
@@ -20,8 +20,6 @@ if (array_length(spawnArray) >= 6 && !instance_exists(oEnemy) && !finished) {
 	}
 }
 if (instance_exists(oTruePlayer) && distance_to_object(oTruePlayer) < 320 && !gaveHint) {
-	displayDuration = 240;
-	disText = "Ritual Room: Defeat All Bosses To Reroll An Item Of Your Choice";
 	gaveHint = true;
 	with (manager) {
 		event_user(2);

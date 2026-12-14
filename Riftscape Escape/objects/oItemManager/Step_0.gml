@@ -1,14 +1,16 @@
 if ( keyboard_check_pressed(vk_control)) {
 	useChargeItem();
 }
-//if (ritualRerollAvailable) {
-	flash += flashRate;
-	if (flash >= 1 || flash < 0) {
-		flashRate *= -1;
-	}
-//} else {
-//	flash = 0;
-//}
+
+tempFlash += flashRate;
+if (tempFlash >= 1 || tempFlash < 0) {
+	flashRate *= -1;
+}
+if (keyboard_check(vk_alt) && global.meta.roomLvl.ritual >= 2) {
+	flash = tempFlash;
+} else {
+	flash = tempFlash*-1;
+}
 if (searchItem == true) {
 	if (bossSearch) {
 		show_debug_message("BOSS ITEM SEARCH")

@@ -1,4 +1,4 @@
-function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type = damageType.basic) {
+function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type = damageType.basic, _bullet = global.chosenBullet) {
 	if (_source.invincible) {
 		return;
 	}
@@ -222,6 +222,10 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 			}
 		} else {
 			oItemManager.elementalAuraPoints += oItemManager.elementalAuraPointsOnKill;
+		}
+		if (oItemManager.hasActionFigure) {
+			var figure = instance_create_layer(oPlayerManager.lastKilledX, oPlayerManager.lastKilledY, "Instances", oActionFigureAttack);
+			figure.bullet = _bullet;
 		}
 		if (oItemManager.hasBloodCharm) {
 			

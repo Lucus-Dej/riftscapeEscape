@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"enhancedArenaConsumableRoll",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"enhancedArenaConsumableRoll",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

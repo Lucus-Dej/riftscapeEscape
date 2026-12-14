@@ -20,19 +20,11 @@ lightObjArray[4] = (oStartRoomWave);
 lightObjArray[5] = (oRitualRoomSpawner);
 lightObjArray[6] = (oXPVault);
 
-smallLightArray[0] = (oTruePlayer);
-smallLightArray[1] = (oPlayerAbilities);
-smallLightArray[2] = (oEnemy);
-smallLightArray[3] = (oItems);
-smallLightArray[4] = (oRifterTorch);
-smallLightArray[5] = (oPowerUpConflux);
-smallLightArray[6] = (oGoNext);
-smallLightArray[7] = (oGoNextEvil);
 
-tinyLightArray[0] = (oEnemyBullets);
-tinyLightArray[1] = (oPlayerBullets);
-tinyLightArray[2] = (oLilFurnace);
-tinyLightArray[3] = (oLilFurnaceMinion);
+smallLightArray = [oTruePlayer, oPlayerAbilities, oEnemy, oItems, oRifterTorch, oPowerUpConflux, 
+	oGoNext, oGoNextEvil, oNPC];
+tinyLightArray = [oEnemyBullets, oPlayerBullets, oLilFurnaceMinion, oTipJar]
+
 
 lightExclusionArray[0] = (oUnlitEnemy);
 lightExclusionArray[1] = (oUpgradeTokenFollow);

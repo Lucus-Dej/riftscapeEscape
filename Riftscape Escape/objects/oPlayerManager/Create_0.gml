@@ -4,6 +4,7 @@ show_debug_message(irandom(100));
 show_debug_message(irandom(100));
 
 flash = 0;
+tempFlash = 0;
 flashRate = 0.05;
 global.playerFate = 1; //damage
 global.playerReality = 1; //speed
@@ -221,6 +222,7 @@ canPierce = false;
 inOverhealth = false;
 global.player_health = 100;
 canDestroyRune = false;
+
 //item specific things
 boomerangDmg = 0;
 directorsDebuff = 1;
@@ -289,3 +291,16 @@ bloodRuneTimer = 0;
 
 
 hpSoftCap = max_hp;
+
+global.specialRoomBonus = {
+	allRooms: 0,
+
+	rune: 0,
+	pure: 0,
+	ritual: 0,
+	arena: 0,
+	shop: 0,
+	slots: 0,
+
+	conflux: 0,
+}

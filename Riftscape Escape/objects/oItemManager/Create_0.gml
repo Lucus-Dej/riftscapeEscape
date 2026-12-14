@@ -102,9 +102,11 @@ itemList = [];
 rarityList = [];
 raritySpriteList = [];
 flash = 0;
+tempFlash = 0;
 shouldFlash = true;
 flashRate = 0.05;
-pageArray = [oFreedomPage, oDeathPage, oBlackHolePage, oHarvestPage, oDreamsPage, oCriminalRecordPage, oPocketCasinoPage]
+pageArray = [oFreedomPage, oDeathPage, oBlackHolePage, oHarvestPage, oDreamsPage, 
+	oCriminalRecordPage, oPocketCasinoPage, oConductivityDummiesPage]
 
 ds_list_add(runeItemList, oBloodCharm, oPoisonCharm, oIceCharm, oLightningCharm, oFireCharm, 
 	oHeartPendent, oLaserPointer, oUnstableEnergy, oDirectorsNote, oDoubleOrNothing, oSlotCoin,
@@ -112,15 +114,15 @@ ds_list_add(runeItemList, oBloodCharm, oPoisonCharm, oIceCharm, oLightningCharm,
 
 ds_list_add(simpleItemList, oBloodySkull, oPottedPlant, oDeformedBrain,oTornPainting,oBurntBook,oBlueprint);
 
-ds_list_add(commonItemList, oRadioactiveMaterial, oBottledLightning, oPocketCasino,
+ds_list_add(commonItemList, oRadioactiveMaterial, oBottledLightning, oPocketCasino, oHarvestBook,
 	oPropheticRune, oD2, oSmallSculpture, oBrokenBoomerang)
 ds_list_add(rareItemList, oRifterBloodSample, oPlasmaOrb, 
-	oAntidote, oWeightlessHourglass, oOilBarrel, oHarvestBook, oBloodyGem, 
+	oAntidote, oWeightlessHourglass, oOilBarrel, oConductivityDummies,
 	oCrackedEgg, oBlackHoleCharge, oBrokenBloodVial, oImageOfYou, oDirtyMirror, oCriminalRecord);
 ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oStaticSocks,
-	oDeathBook, oMagnet, oBrainInAJar, oActionFigure, oWhisperingCrystal, oBrokenSnowglobe, oMirrorShard);
-ds_list_add(mythicItemList, oCondensedRift, oPetrifiedHeart, oMolotov,  oTesseract, 
-oElectricKite, oGunpowder, oMetalOrb);
+	oDeathBook, oMagnet, oBrainInAJar, oWhisperingCrystal, oBrokenSnowglobe, oMirrorShard);
+ds_list_add(mythicItemList, oCondensedRift, oPetrifiedHeart, oMolotov,  oTesseract, oBloodyGem, 
+oElectricKite, oGunpowder, oMetalOrb, oActionFigure);
 ds_list_add(ultraItemList, oDreamsBook, oHauntedGravestone, oElectricDartGun, oPoorFingerPainting);
 
 //item unlocks

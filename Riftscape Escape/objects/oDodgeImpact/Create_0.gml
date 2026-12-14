@@ -2,9 +2,7 @@ audio_play_sound_at(aPortalOpen, x, y, 0, 0, 0, 0, 0, 2, global.sfxAudio);
 if (oPlayerManager.hasDodgeLife) {
 	sprite_index = sPoisDodgeImpact;
 }
-if (oItemManager.hasLightningCharm) {
-	instance_create_layer(x, y, "Items", oLightningCircle);
-}
+
 if (oPlayerManager.hasDodgeFate) {
 	with (oEnemy) {
 		if (point_distance(x, y, other.x, other.y) <= 256) {
@@ -18,6 +16,10 @@ if (oPlayerManager.hasDodgeFate) {
 damagedList = ds_map_create();
 followPlayer = false;
 damage = global.playerDamage + sqrt(global.playerReality) * 0.65;
+if (oItemManager.hasLightningCharm) {
+	instance_create_layer(x, y, "Items", oLightningCircle);
+	chainLightningAt(damage, id, , false)
+}
 existence = global.playerReality*6;
 exisTotal = existence;
 /*if (oPlayerManager.hasSwordLife) {

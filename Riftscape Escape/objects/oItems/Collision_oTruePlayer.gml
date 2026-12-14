@@ -6,12 +6,14 @@ if (!randomItem) {
 
 
 if (keyboard_check_pressed(vk_space)) {
+	
 	if (shopItem) {
-		if ((!oItemManager.hasBloodTranfusion && oItemManager.luckBonus + oItemManager.reflectiveGemLuckBonus > 0)
+		if ((oItemManager.flagNextShopItemFree) 
+		|| (!oItemManager.hasBloodTranfusion && oItemManager.luckBonus + oItemManager.reflectiveGemLuckBonus > 0)
 		|| (oItemManager.hasBloodTranfusion && global.healthPenalty > 0.1)) {
 			grabed = true;
-			removeFromItemPool(object_index)
 			instance_destroy();
+			removeFromItemPool(object_index)
 			oItemManager.itemsBought++;
 			if (oItemManager.itemsBought >= 8 && !global.meta.challenges.gotItemItemsPlus) {
 				showChallenge("gotItemItemsPlus");

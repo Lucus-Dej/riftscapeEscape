@@ -1,4 +1,4 @@
 // Inherit the parent event
 event_inherited();
 
-charges = 1;
+charges = 16;

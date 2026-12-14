@@ -160,13 +160,14 @@ if (floorState == genState.complete ) {
 	}
 	
 	var ritualIndex = -1;
-	var ritualCheck = irandom_range(1, 100) + global.playerTime*0.4+specialRoomBonus;
+	var ritualCheck = irandom_range(1, 100) + global.playerTime*0.4+global.specialRoomBonus.allRooms+global.specialRoomBonus.ritual;
 	if (global.difficulty == 4) {
 		ritualCheck += 10;
 	}
 	if (oItemManager.hasRitualCoin) {
 		ritualCheck += 30;
 	}
+	show_debug_message("Ritual index is: "+string(ritualCheck))
 	if (ritualCheck >= 85 || evilRoomFlag) {
 		var ritualFlag = false;
 		ritualIndex = irandom(array_length(bossDoorArray)-1);
@@ -209,7 +210,7 @@ if (floorState == genState.complete ) {
 	}
 	
 	var arenaIndex = -1;
-	var arenaCheck = irandom_range(1, 100) + global.playerTime*0.4+specialRoomBonus;
+	var arenaCheck = irandom_range(1, 100) + global.playerTime*0.4+global.specialRoomBonus.allRooms+global.specialRoomBonus.arena;
 	if (global.difficulty == 4) {
 		arenaCheck += 10;
 	}
@@ -261,7 +262,7 @@ if (floorState == genState.complete ) {
 		
 	
 	var runeIndex = 0;
-	var runeCheck = irandom_range(1, 100) + global.playerTime*0.75 + oItemManager.dustCount+specialRoomBonus;
+	var runeCheck = irandom_range(1, 100) + global.playerTime*0.75 + oItemManager.dustCount+global.specialRoomBonus.allRooms+global.specialRoomBonus.rune;
 	if (global.difficulty == 4) {
 		runeCheck += 10;
 	}
@@ -311,7 +312,7 @@ if (floorState == genState.complete ) {
 	
 	
 	var confluxIndex = 0;
-	var confluxCheck = irandom_range(1, 100) + global.playerTime*0.4 + global.playerFate*0.2+specialRoomBonus;
+	var confluxCheck = irandom_range(1, 100) + global.playerTime*0.4 + global.playerFate*0.2+global.specialRoomBonus.allRooms+global.specialRoomBonus.conflux;
 	if (global.difficulty == 4) {
 		confluxCheck += 10;
 	}
@@ -359,7 +360,7 @@ if (floorState == genState.complete ) {
 		}
 	}
 	var pureIndex = 0;
-	var pureCheck = irandom_range(1, 100) + global.playerTime*0.6+specialRoomBonus;
+	var pureCheck = irandom_range(1, 100) + global.playerTime*0.6+global.specialRoomBonus.allRooms+global.specialRoomBonus.pure;
 	if (global.difficulty == 4) {
 		pureCheck += 10;
 	}
@@ -407,7 +408,7 @@ if (floorState == genState.complete ) {
 		}
 	}
 	var shopIndex = 0;
-	var shopCheck = irandom_range(1, 100) + global.playerTime*0.8+specialRoomBonus;
+	var shopCheck = irandom_range(1, 100) + global.playerTime*0.8+global.specialRoomBonus.allRooms+global.specialRoomBonus.shop;
 	var luck = oItemManager.luckBonus+ oItemManager.reflectiveGemLuckBonus + global.playerTime;
 	if (global.difficulty == 4) {
 		shopCheck += 10;
@@ -464,7 +465,7 @@ if (floorState == genState.complete ) {
 	}
 	
 	var slotIndex = 0;
-	var slotCheck = irandom_range(1, 100) + global.playerTime*0.8+specialRoomBonus;
+	var slotCheck = irandom_range(1, 100) + global.playerTime*0.8+global.specialRoomBonus.allRooms+global.specialRoomBonus.slots;
 	if (global.difficulty == 4) {
 		slotCheck += 10;
 	}
@@ -583,6 +584,7 @@ if (floorState == genState.complete ) {
 	}
 	with (oFlexWall) {
 		setTile();
+		
 	}
 }
 //show_debug_message(floor)

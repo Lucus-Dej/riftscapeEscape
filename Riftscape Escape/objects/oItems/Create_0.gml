@@ -1,7 +1,7 @@
 shopItem = false;
 
 grabed = false;
-
+runeSourced = false;
 if (randomItem) {
 	idleTime = irandom(6);
 } else {

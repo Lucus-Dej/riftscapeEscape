@@ -32,7 +32,7 @@ if (ds_list_size(bulletCheck) > 0) {
 				image_yscale += 0.01;
 			}
 			bulletCount++;
-			hp -= bullet.damage;
+			hp --;
 			ds_list_delete(bulletCheck, i)
 			instance_destroy(bullet)
 			if (hp <= 0) {

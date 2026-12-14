@@ -1,4 +1,4 @@
-if (ds_exists(targetList, ds_type_map)) {
-    ds_map_destroy(targetList);
+if (ds_exists(targetList, ds_type_list)) {
+    ds_list_destroy(targetList);
     targetList = -1;
 }

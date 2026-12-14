@@ -1,3 +1,14 @@
+if (oItemManager.hasBloodCharm) {
+	for (var r = 0; r < 12; r++) {
+		var spill = instance_create_layer(x+random_range(-128, 128), y+random_range(-128, 128), "Items", oBloodSpill)
+		spill.dmg = damage*0.05;
+		var scale = random_range(0.5, 2);
+		scale = (image_xscale*0.5)*scale;
+		spill.image_xscale = scale;
+		spill.image_yscale = scale;
+	
+	}
+}
 if (oItemManager.hasIceCharm) {
 	var startAng = 0;
 	var inc = 60;

@@ -10,8 +10,10 @@ if (count > 0) {
 		var spawnIndex = irandom(array_length(spiderArray)-1)
 		var spawn = instance_create_layer(x, y, "Instances", spiderArray[spawnIndex])
 		spawn.xp = 0;
-		spawn.image_xscale = 0.5;
-		spawn.image_yscale = 0.5;
+		spawn.baseXscale = 0.5;
+		spawn.xScaleBonus = xScaleBonus;
+		spawn.yScaleBonus = yScaleBonus;
+		spawn.baseYscale = 0.5;
 		spawn. enemyHP *= 0.2;
 		spawn.damage = damage*0.8;
 		spawn.shoot_delay /= 2;

@@ -23,13 +23,13 @@ if (ds_list_size(bulletCheck) > 0) {
 			if (instance_exists(host)) {
 				if (host.bulletCount < 24)
 				host.bulletCount ++;
-				if (host.image_yscale < 3) {
+				if (host.xScaleBonus < 3) {
 					host.rotation +=0.5;
-					host.image_xscale+= 0.1;
-					host.image_yscale += 0.1;
+					host.xScaleBonus+= 0.1;
+					host.yScaleBonus += 0.1;
 					host.damage += 1;
-					image_xscale+= 0.1;
-					image_yscale += 0.1
+					xScaleBonus += 0.1;
+					yScaleBonus += 0.1
 				}
 			}
 			instance_destroy(bullet)

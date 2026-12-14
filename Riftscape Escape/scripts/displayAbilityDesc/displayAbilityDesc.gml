@@ -120,7 +120,7 @@ function displayAbilityDesc(_ability, _upgrade){
 			desc = "On Explosion, Spawn Slowing Field";
 			break;
 			case (3):
-			desc = "On Explosion, Fire Spinning Lasers";
+			desc = "On Explosion, Fire Lasers";
 			break;
 			case (4):
 			desc = "Bombs Chase The Nearest Enemy";

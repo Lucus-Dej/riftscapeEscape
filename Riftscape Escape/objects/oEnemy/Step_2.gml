@@ -21,3 +21,5 @@ if (path_timer <= 0 && canPathfind && !brainDead) {
 		respawnTimer--;
 	}
 }
+image_xscale = baseXscale + xScaleBonus;
+image_yscale = baseYscale + yScaleBonus;

@@ -41,7 +41,7 @@ if (drawChallenge) {
 	challengeMenu.scrollPosition += (challengeMenu.scrollTarget - challengeMenu.scrollPosition) * 0.2;
 }
 if (drawChallenge && array_length(global.metaChallengeArray.textBoxArray) > 0) {
-	if (!instance_exists(challengeMenu.hintBox)) {
+	if (!instance_exists(challengeMenu.returnButton)) {
 		challengeMenu.returnButton = instance_create_layer(display_get_gui_width()*0.275, 64, "Instances", oButtonStartMenu, 
 			{buttonID: 8, image_yscale: 1.5, image_xscale: 4})
 		challengeMenu.returnButton.drawText = "RETURN"; 

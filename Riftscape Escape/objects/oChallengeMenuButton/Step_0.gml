@@ -1,4 +1,5 @@
 y = baseY - oSettingManager.challengeMenu.scrollPosition;
+
 if (global.do3d && display) {
 	var mx = device_mouse_x_to_gui(0);
 	var my = device_mouse_y_to_gui(0);

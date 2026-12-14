@@ -5,7 +5,7 @@ if instance_exists(workerX) {
 	claimY2 = workerY.y +64;
 	width = abs(workerX.x - workerY.x - 64);
 	
-	evilWallList = ds_list_create();
+	
 	with (oEvilWalls) {
 		if (x > other.claimX && x < other.claimX2 && y > other.claimY && y < other.claimY2) {
 			ds_list_add(other.evilWallList, id);
@@ -14,9 +14,15 @@ if instance_exists(workerX) {
 	with (oSuperwalls) {
 		if (x > other.claimX && x < other.claimX2 && y > other.claimY && y < other.claimY2) {
 			RoomID = other.RoomID;
+			var temp = {xpos: x, 
+			ypos: y, 
+			xscale: image_xscale, 
+			yscale: image_yscale
 		}
-		
+		array_push(other.miniMapWalls, temp);
+		}
 	}
+	
 }
 if (isChallenge) {
 	var request = getEnemPool(floorID)

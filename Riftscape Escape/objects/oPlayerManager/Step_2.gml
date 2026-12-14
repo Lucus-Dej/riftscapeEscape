@@ -38,9 +38,7 @@ if (global.playerKilled == true) {
 			
 	}
 	
-	if (oItemManager.hasActionFigure) {
-	instance_create_layer(oPlayerManager.lastKilledX, oPlayerManager.lastKilledY, "Instances", oActionFigureAttack)
-	}
+	
 	if (oItemManager.hasSmallSculpture) {
 		oItemManager.sculptureTimer = 300;
 		sculptureBonus = 1.25;

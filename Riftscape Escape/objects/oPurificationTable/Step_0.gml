@@ -1,6 +1,5 @@
 if (active) {
 	if (place_meeting(x, y, oPlayer)) {
-		drawDuration = 60;
 		if (instance_exists(orb) && keyboard_check(vk_space)) {
 			instance_destroy(orb);
 			powerDoor(RoomID, true);
@@ -24,7 +23,7 @@ if (active) {
 		unpowerDoor(RoomID, true);
 		oPlayerManager.canDestroyRune = true;
 		other.drawDuration = 60;
-		other.drawText = "Click On A Rune To Destroy It";
+		other.drawText = "The gift is yours. Use it well.";
 		other.active = false;
 		oItemManager.dustCount -= 12;
 	}

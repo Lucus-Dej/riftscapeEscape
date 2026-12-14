@@ -32,11 +32,7 @@ if (oPlayerManager.hasVirstRune) {
 runningTime = 0;
 nearWallDist = -1;
 line = instance_create_layer(x, y, "Instances", oLineCameraCheck);
-if (!instance_exists(oFloorManager)) {
-	with (oRoomManager) {
-		event_user(5);
-	}
-}
+
 if (oItemManager.hasRifterBug && !instance_exists(oRifterBugMinion)) {
 	instance_create_layer(x, y, "Items", oRifterBugMinion);
 }

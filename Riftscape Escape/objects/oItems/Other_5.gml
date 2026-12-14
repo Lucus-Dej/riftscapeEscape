@@ -20,3 +20,7 @@ if (shopItem) {
 	var rar = findItemRarity(object_index);
 	refreshItem(rar, object_index);
 }
+if (runeSourced) {
+	global.lifestats.runeProgressed++;
+	checkRoomLevelProg("rune");
+}

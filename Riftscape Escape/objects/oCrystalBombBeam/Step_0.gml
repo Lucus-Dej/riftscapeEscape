@@ -25,4 +25,4 @@ if (existance > 0) {
 } else {
 	instance_destroy();
 }
-image_angle += 13
+//image_angle += 13

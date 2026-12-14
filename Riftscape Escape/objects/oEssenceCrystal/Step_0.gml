@@ -1,21 +1,21 @@
-if (oItemManager.hasBloodCharm) {
-	var bloodCheck = irandom_range(1, 12) + global.playerTime * 0.6;
-	if (bloodCheck >= 12) {
-		var spill = instance_create_layer(x+random_range(-128, 128), y+random_range(-128, 128), "Items", oBloodSpill)
-		spill.dmg = damage*0.05;
-		var scale = random_range(0.5, 2);
-		scale = (image_xscale*0.5)*scale;
-		spill.image_xscale = scale;
-		spill.image_yscale = scale;
+if (oItemManager.hasFireCharm) {
+	var i = irandom_range(1, 40) + global.playerTime*0.6;
+	if (i >= 40) {
+		var fCount = 6;
+		var spacing = 8;
+		var startingAng = irandom_range(1, 360) - (spacing*fCount)/2;
+		for (var f = 0; f < fCount; f++) {
+			var ranSpeed = global.bullet_speed * (random_range(0.5, 1.5));
+			fireFireFireCharm(x, y, startingAng, ranSpeed);
+			startingAng += spacing;
+		}
 	}
 }
-if (oItemManager.hasFireCharm) {
-	 var fireCharmCheck = irandom_range(0, 8) + global.playerTime*0.75;
-	 if (fireCharmCheck >= 8) {
-		 var ang = irandom(359);
-		 var ranSpeed = global.bullet_speed * (random_range(0.5, 1.5));
-		 fireFireFireCharm(x,y, ang, ranSpeed);
-	 }
+if (oItemManager.hasLightningCharm) {
+	var i = irandom_range(1, 40) + global.playerTime*0.6;
+	if (i >= 40) {
+		chainLightningAt(damage, id, , false)
+	}
 }
 if (oPlayerManager.hasCrystalThought) {
 	target = instance_nearest(x, y, oEnemy);

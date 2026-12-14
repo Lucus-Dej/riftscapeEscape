@@ -11,7 +11,12 @@ if (prepped && !used) {
 	if (!used) {
 		playerTakeDamage(1);
 		if (global.healthPenalty > 0.1) {
-			global.healthPenalty -= 0.05;
+			if (global.meta.roomLvl.pure > 2) {
+				global.healthPenalty -= 0.03;
+			} else {
+				global.healthPenalty -= 0.05;
+			}
+			
 		} else if (!global.meta.challenges.gotItemSacDagger) {
 			global.meta.challenges.gotItemSacDagger = true;
 			showChallenge("gotItemSacDagger")

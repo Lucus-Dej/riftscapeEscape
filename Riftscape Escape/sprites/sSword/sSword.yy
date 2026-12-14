@@ -16,10 +16,10 @@
     {"$GMSpriteFrame":"v1","%Name":"04c67423-209b-4f9f-bce1-35f3126dcc7c","name":"04c67423-209b-4f9f-bce1-35f3126dcc7c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"3714a634-ebdc-45e8-b05f-890d30f19a59","name":"3714a634-ebdc-45e8-b05f-890d30f19a59","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"6f673f31-8bc1-42e7-9e22-3e37f3fd6780","name":"6f673f31-8bc1-42e7-9e22-3e37f3fd6780","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"7113b4a2-9c90-40b9-b802-24bf824f0a0b","name":"7113b4a2-9c90-40b9-b802-24bf824f0a0b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"b0d9e01d-eeb0-446a-9341-4a18b5e96a1e","name":"b0d9e01d-eeb0-446a-9341-4a18b5e96a1e","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"f144f42f-f9c6-4765-9b5e-ffb2aa7ab5bc","name":"f144f42f-f9c6-4765-9b5e-ffb2aa7ab5bc","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"f5fd4fab-38e1-4536-a45f-9de63620392a","name":"f5fd4fab-38e1-4536-a45f-9de63620392a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"7113b4a2-9c90-40b9-b802-24bf824f0a0b","name":"7113b4a2-9c90-40b9-b802-24bf824f0a0b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"0cffb75b-0c55-4322-927a-c2a7f5baf2e7","name":"0cffb75b-0c55-4322-927a-c2a7f5baf2e7","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
@@ -89,17 +89,17 @@
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6f673f31-8bc1-42e7-9e22-3e37f3fd6780","path":"sprites/sSword/sSword.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"4c5c0414-384c-49b6-9fae-8f46ed564134","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"7113b4a2-9c90-40b9-b802-24bf824f0a0b","path":"sprites/sSword/sSword.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"08d12895-acf0-4000-926b-0330034c6663","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"b0d9e01d-eeb0-446a-9341-4a18b5e96a1e","path":"sprites/sSword/sSword.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"1af71a6e-a3f5-4cd8-a7b1-cc8a1b9fd52f","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"1af71a6e-a3f5-4cd8-a7b1-cc8a1b9fd52f","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"f144f42f-f9c6-4765-9b5e-ffb2aa7ab5bc","path":"sprites/sSword/sSword.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"c10eb544-4ad6-42ed-a826-1c9cbbadf4e3","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"c10eb544-4ad6-42ed-a826-1c9cbbadf4e3","IsCreationKey":false,"Key":5.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"f5fd4fab-38e1-4536-a45f-9de63620392a","path":"sprites/sSword/sSword.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"24300771-214b-4b7f-a665-67a53c3298fa","IsCreationKey":false,"Key":7.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"24300771-214b-4b7f-a665-67a53c3298fa","IsCreationKey":false,"Key":6.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"7113b4a2-9c90-40b9-b802-24bf824f0a0b","path":"sprites/sSword/sSword.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"08d12895-acf0-4000-926b-0330034c6663","IsCreationKey":false,"Key":7.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"0cffb75b-0c55-4322-927a-c2a7f5baf2e7","path":"sprites/sSword/sSword.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"3adf8be5-2dce-48e5-a47d-2e9a973269c6","IsCreationKey":false,"Key":8.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},

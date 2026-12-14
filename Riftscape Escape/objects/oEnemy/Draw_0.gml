@@ -11,7 +11,7 @@ if (oPlayerManager.hasFirstPRune) {
 
 	matrix_set(matrix_world, matrix);
 
-	draw_sprite_ext(sprite_index, image_index, 0, 0, image_xscale, image_yscale, 0, image_blend, image_alpha);
+	draw_sprite_ext(sprite_index, image_index, 0, 0, image_xscale+xScaleBonus, image_yscale+yScaleBonus, 0, image_blend, image_alpha);
 	
 	if (oItemManager.hasGenStone && !sub) {
 		if (healthTotal > 0) {
@@ -23,7 +23,7 @@ if (oPlayerManager.hasFirstPRune) {
 	
 	matrix_set(matrix_world, matrix_build_identity());
 } else {
-	draw_self();
+	draw_sprite_ext(sprite_index, image_index, x, y, image_xscale+xScaleBonus, image_yscale+yScaleBonus, image_angle, image_blend, image_alpha);
 	if (oItemManager.hasGenStone) {
 		if (healthTotal > 0) {
 			var realHP = (enemyHP / healthTotal) * 100;

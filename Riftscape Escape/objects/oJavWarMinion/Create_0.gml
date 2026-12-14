@@ -23,5 +23,5 @@ fire = false;
 damageArray = [];
 damageTimerArray = [];
 dmgRefreshTime = 40;
-targetList = ds_list_create();
 damage = warPower;
+targetList = ds_list_create();

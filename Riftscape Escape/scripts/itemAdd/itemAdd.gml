@@ -767,6 +767,12 @@ function displayItemFunction(_item){
 		desc = "Unstable Energy: Bullets Split On Hit";
 		break;
 		
+		case oConductivityDummies:
+		desc = "Conductivity For Dummies: Smite Your Foes!"
+		break;
+		case oConductivityDummiesPage:
+		desc = "Conductivity For Dummies: Chance To Smite Your Foes!"
+		break;
 		case oPocketCasino:
 		desc = "Pocket Casino: Trigger A Random Slot Machine Effect";
 		break;
@@ -1424,11 +1430,15 @@ function rollItem(_allowBooks, _typeOfSeach = itemSearchType.basic, _takeOutOfPo
 		oItemManager.ultraPool += 10;
 	}
 	if (chosenList != oItemManager.simpleItemList && _takeOutOfPool) { 
-		ds_list_delete(chosenList, deleteIndex);
 		if (chosenList == oItemManager.masterItemList) {
 			savedIndex = ds_list_find_index(savedList, item);
 			if (savedIndex != -1) {
 				ds_list_delete(savedList, savedIndex);
+			}
+			var list = findItemList(item);
+			var flexIndex = ds_list_find_index(list, item);
+			if (flexIndex != -1) {
+				ds_list_delete(list, flexIndex);
 			}
 		} else {
 			savedIndex = ds_list_find_index(oItemManager.masterItemList, item);
@@ -1628,4 +1638,37 @@ function findItemRarity(_item) {
 	}
 	
 	return rarity;
+}
+function findItemList(_item) {
+	var list = oItemManager.masterItemList;
+	var check = -1;
+	if (instance_exists(oItemManager)) {
+		check = ds_list_find_index(oItemManager.simpleItemCopy, _item);
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.commonItemCopy, _item);
+			list = oItemManager.simpleItemList;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.rareItemCopy, _item);
+			list = oItemManager.rareItemList;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.powerfulItemCopy, _item);
+			list = oItemManager.powerfulItemList;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.mythicItemCopy, _item);
+			list = oItemManager.mythicItemList;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.runeItemCopy, _item);
+			list = oItemManager.runeItemList;
+		}
+		if (check == -1) {
+			check = ds_list_find_index(oItemManager.ultraItemCopy, _item);
+			list = oItemManager.ultraItemList;
+		}
+	}
+	
+	return list;
 }

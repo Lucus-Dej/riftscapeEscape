@@ -213,6 +213,8 @@
     {"name":"inst_2BAC6100","path":"rooms/flexArena7/flexArena7.yy",},
     {"name":"inst_6EA9F6EF","path":"rooms/flexArena7/flexArena7.yy",},
     {"name":"inst_6A5DAC0F","path":"rooms/flexArena7/flexArena7.yy",},
+    {"name":"inst_179B2A51","path":"rooms/flexArena7/flexArena7.yy",},
+    {"name":"inst_E21A8BE","path":"rooms/flexArena7/flexArena7.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -440,6 +442,8 @@
         {"$GMRInstance":"v4","%Name":"inst_2BAC6100","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2BAC6100","objectId":{"name":"oAbyss","path":"objects/oAbyss/oAbyss.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":544.0,"y":864.0,},
         {"$GMRInstance":"v4","%Name":"inst_6EA9F6EF","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6EA9F6EF","objectId":{"name":"oAbyss","path":"objects/oAbyss/oAbyss.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":800.0,"y":864.0,},
         {"$GMRInstance":"v4","%Name":"inst_6A5DAC0F","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6A5DAC0F","objectId":{"name":"oEnemyTurretsRandSpawner","path":"objects/oEnemyTurretsRandSpawner/oEnemyTurretsRandSpawner.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":160.0,"y":704.0,},
+        {"$GMRInstance":"v4","%Name":"inst_179B2A51","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_179B2A51","objectId":{"name":"oSifterNPC","path":"objects/oSifterNPC/oSifterNPC.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":608.0,"y":544.0,},
+        {"$GMRInstance":"v4","%Name":"inst_E21A8BE","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_E21A8BE","objectId":{"name":"oTipJarXP","path":"objects/oTipJarXP/oTipJarXP.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":736.0,"y":864.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"Tiles_1","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Tiles_1","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":88,"SerialiseWidth":88,"TileSerialiseData":[
           15,13,14,15,13,14,15,13,14,15,13,14,15,13,14,15,13,14,15,13,14,15,13,14,15,13,14,15,13,14,15,13,14,15,

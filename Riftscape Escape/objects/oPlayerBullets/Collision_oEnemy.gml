@@ -118,7 +118,7 @@ if (!array_contains(damageArray, other.id)) {
 			break;
 			
 			case oSwordLife:
-			enemyTakeDamage(damage, other,true , , damageType.sword);
+			enemyTakeDamage(damage, other,true , , damageType.sword,object_index);
 			break;
 			
 			case oMinonBullet:
@@ -130,10 +130,12 @@ if (!array_contains(damageArray, other.id)) {
 			break;
 			
 			default:
-			enemyTakeDamage(damage, hit);
+			enemyTakeDamage(damage, hit,,,,object_index);
 			break;
 		}
-		
+		if (checkDot) {
+			callDOT(other, dotDmg, dotTicks, dotDelay, dotElement, oTruePlayer);
+		}
 		if (canPois) {
 			callDOT(other, damage*0.01, 12, 12, dotType.poison, oTruePlayer);
 		}

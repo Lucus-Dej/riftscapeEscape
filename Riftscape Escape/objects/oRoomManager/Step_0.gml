@@ -82,11 +82,11 @@ if (roomStart && !ready) {
 	
 	// destory husk if it exists
 	if (instance_exists(oMindHusk)) {
-		instance_destroy(oMindHusk);
 		if (oPlayerManager.hasLifeHusk) {
-			killLifeHusk = true;
+			oMindHusk.kys = true;
 		}
 		oPlayerManager.huskCharge += 450;
+		instance_destroy(oMindHusk);
 		instance_destroy(oHuskLife);
 	}
 	oPlayerManager.incombat = true;

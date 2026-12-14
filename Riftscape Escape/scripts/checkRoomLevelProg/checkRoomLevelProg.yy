@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"checkRoomLevelProg",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"checkRoomLevelProg",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

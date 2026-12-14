@@ -6,8 +6,8 @@ if (oItemManager.hasLostCrown) {
 	deathPower = deathPowerKills;
 }
 chaseSpeed = baseChaseSpeed +deathPower*0.55 + accelSpeed;
-rot = baseRot + deathPower*0.2 + accelSpeed*0.5;
-damage = global.playerDamage*0.4 + 0.2 + (deathPower * 0.12)
+rot = baseRot + deathPower*0.03 + accelSpeed*0.4;
+damage = global.playerDamage*0.4 + 0.5 + (deathPower * 0.12)
 
 cooldown = baseCooldown - deathPower;
 

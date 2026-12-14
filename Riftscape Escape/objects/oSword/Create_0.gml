@@ -16,7 +16,22 @@ if (oItemManager.hasFireCharm) {
 		startingAng += spacing;
 	}
 }
+if (oItemManager.hasIceCharm) {
+	var fCount = 4;
+	var spacing = 12;
+	var startingAng = dir - (spacing*fCount)/2;
+	for (var i = 0; i < fCount; i++) {
+		var snow = instance_create_layer(x, y, "Instances", oSnowStorm);
+		snow.speed = global.bullet_speed*0.4;
+		snow.direction = startingAng;
+		startingAng += spacing;
+	}
+	
+}
 damage = global.playerDamage + oPlayerManager.swordDmgBonus + sqrt(global.playerEssence) * 0.45;
+if (oItemManager.hasLightningCharm) {
+	chainLightningAt(damage, id, ,false)
+}
 bloodInc = 180/18;
 if (oPlayerManager.hasSwordLife) {
 	playerBulletFire(x, y, dir, global.bullet_speed*2, damage, oSwordLife, oTruePlayer);

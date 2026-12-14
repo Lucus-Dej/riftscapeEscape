@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"chainLightningAt",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"chainLightningAt",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

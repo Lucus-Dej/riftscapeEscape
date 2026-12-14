@@ -1,4 +1,3 @@
-damagedList = ds_map_create();
 nearbyBullets = ds_list_create();
 dmgRefreshTime = 12;
 bounceX = 0;
@@ -45,6 +44,12 @@ canOrbit = false
 canPois = false;
 lastHit = noone;
 existance = 40+20*global.playerReality;
+
+checkDot = false;
+dotTicks = 0;
+dotDelay = 0;
+dotDmg = 0;
+dotElement = dotType.poison;
 
 orbitCenter = oTruePlayer;
 orbitRadius = 0;

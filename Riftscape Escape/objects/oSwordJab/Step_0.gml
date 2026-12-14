@@ -1,7 +1,14 @@
 var aim = oPlayer.image_angle;
 image_angle = aim  - 90;
 
-
+if (oItemManager.hasBloodCharm) {	
+	var spill = instance_create_layer(x, y, "Items", oBloodSpill)
+	spill.dmg = damage;
+	var scale = random_range(0.5, 0.75);
+	scale = (image_xscale*0.5)*scale;
+	spill.image_xscale = scale;
+	spill.image_yscale = scale;
+}
 
 
 

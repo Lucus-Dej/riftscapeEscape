@@ -19,15 +19,15 @@ if (!sub) {
 		if (!oPlayerManager.hasFamineRune) {
 			var blood = instance_create_layer(x, y, "Items", oRiftBloodSplatter)
 
-			blood.image_xscale = image_xscale;
-			blood.image_yscale = image_yscale;
+			blood.image_xscale = baseXscale+xScaleBonus;
+			blood.image_yscale = baseYscale+yScaleBonus;
 		} else {
 			var f = irandom_range(1, 6);
 			if (f > 1) {
 				var blood = instance_create_layer(x, y, "Items", oRiftBloodSplatter)
 
-				blood.image_xscale = image_xscale;
-				blood.image_yscale = image_yscale;
+				blood.image_xscale = baseXscale+xScaleBonus;
+				blood.image_yscale = baseYscale+yScaleBonus;
 			}
 		}
 	}

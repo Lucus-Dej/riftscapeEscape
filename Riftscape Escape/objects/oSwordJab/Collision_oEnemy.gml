@@ -11,8 +11,11 @@ if (!ds_map_exists(damagedList, other)) {
 		oPlayerManager.realitySwordBonus += global.playerReality;
 	}
 	healPlayer(global.lifesteal + damage*0.8 + global.playerEssence/5)
+	if (oItemManager.hasPoisonCharm) {
+		callDOT(other, damage*0.04, 12, 12, dotType.poison, oTruePlayer);
+	}
 	if (oPlayerManager.hasSwordLife) {
-		callDOT(other, damage*0.06, 25, 12, dotType.blood, oSword)
+		callDOT(other, 0.3+(global.playerEssence-5)*0.2, 6+global.playerLife, 12, dotType.blood, oSword);
 	}
 }
 

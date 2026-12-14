@@ -10,6 +10,6 @@ bullet_speed = 5.5;
 searchPlayer();
 spawnWeight = 2;
 image_blend = c_yellow;
-image_xscale = 3;
-image_yscale = 3;
+baseXscale = 3;
+baseYscale = 3;
 image_alpha = 0.2;

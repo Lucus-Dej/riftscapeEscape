@@ -2,6 +2,10 @@ if (tempEnem) {
 	egg.diff = spawnWeight;
 	instance_destroy();
 }
+xScaleBonus = 0;
+yScaleBonus = 0;
+baseXscale = 1;
+baseYscale = 1;
 path = -1;
 jabbed = false;
 canPathfind = true;

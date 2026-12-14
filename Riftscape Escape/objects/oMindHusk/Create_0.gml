@@ -10,3 +10,4 @@ existanceTot = existance;
 doRefund = false;
 tpSpotX = 0; 
 tpSpotY = 0;
+kys = false;

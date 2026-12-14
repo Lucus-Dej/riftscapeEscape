@@ -13,6 +13,7 @@ if (portalDelay <= 0) {
 	if (oPlayerManager.huskPressed) {
 		if (oItemManager.hasLightningCharm) {
 			instance_create_layer(x, y, "Items", oLightningCircle);
+			chainLightningAt(global.playerDamage, id, , false)
 		}
 		if (oPlayerManager.hasFateHusk) {
 			var rounds = clamp(3 - floor(existance / (existanceTot / 3)), 1, 3);

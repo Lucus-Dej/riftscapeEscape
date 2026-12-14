@@ -1,4 +1,5 @@
 width = 0;
+evilWallList = ds_list_create();
 builder = noone;
 ready = false;
 challengeArray = [];

@@ -23,9 +23,11 @@ if (attack == 1) {
 	// black hole
 	blackHole = instance_create_layer(x, y, "Items", oBlackHole)
 	blackHole.host = id;
-	blackHole.image_yscale = image_yscale;
-	blackHole.image_xscale = image_xscale;
-	blackHole.pull = 1+image_xscale;
+	blackHole.baseXscale = baseXscale;
+	blackHole.xScaleBonus = xScaleBonus;
+	blackHole.yScaleBonus = yScaleBonus;
+	blackHole.baseYscale = baseYscale;
+	blackHole.pull = 1+baseXscale+xScaleBonus;
 	blackHole.rotation = rotation/2;
 	blackholeDuration = 300;
 	attack = -2;

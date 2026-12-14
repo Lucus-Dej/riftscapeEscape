@@ -24,7 +24,7 @@ if (mode == SWORDMODE.attacking) {
 	
 	x += lengthdir_x(chaseSpeed, direction);
 	y += lengthdir_y(chaseSpeed, direction);
-	image_angle += 43;
+	
 	var dist = point_distance(x, y, xTo, yTo)
 	if (dist <= 48 ) { //&& attackTimer >= attackDuration) {
 		attackTimer = 0;
@@ -61,6 +61,7 @@ if (instance_exists(follow)) {
 	y += lengthdir_y(chaseSpeed, direction);
 	
 }
+ang += rot;
 if (validForTp) {
 	flash += flashRate;
 	if (flash >= 1 || flash <= -1) {
@@ -68,4 +69,39 @@ if (validForTp) {
 	}
 } else {
 	flash = 0;
+}
+if (oItemManager.hasIceCharm) {
+	var i = irandom_range(1, 120) + global.playerTime*0.6;
+	if (i >= 60) {
+		var snow = instance_create_layer(x, y, "Instances", oSnowStorm);
+		snow.speed = global.bullet_speed*0.4;
+		snow.direction = ang;
+	}
+}
+if (oItemManager.hasFireCharm) {
+	var i = irandom_range(1, 60) + global.playerTime*0.6;
+	if (i >= 60) {
+		var fCount = 6;
+		var spacing = 8;
+		var startingAng = ang - (spacing*fCount)/2;
+		for (var f = 0; f < fCount; f++) {
+			var ranSpeed = global.bullet_speed * (random_range(0.5, 1.5));
+			fireFireFireCharm(x, y, startingAng, ranSpeed);
+			startingAng += spacing;
+		}
+	}
+}
+if (oItemManager.hasLightningCharm) {
+	var i = irandom_range(1, 60) + global.playerTime*0.6;
+	if (i >= 60) {
+		chainLightningAt(damage, id, , false)
+	}
+}
+if (oItemManager.hasBloodCharm) {
+	var spill = instance_create_layer(x, y, "Items", oBloodSpill)
+	spill.dmg = damage;
+	var scale = random_range(0.5, 0.75);
+	scale = (image_xscale*0.5)*scale;
+	spill.image_xscale = scale;
+	spill.image_yscale = scale;
 }

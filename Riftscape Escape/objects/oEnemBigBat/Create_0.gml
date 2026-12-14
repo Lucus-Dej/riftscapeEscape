@@ -16,8 +16,8 @@ flying = true;
 if (layer_get_name(layer) != "Flying") {
 	layer = layer_get_id("Flying");
 }
-image_xscale += 1;
-image_yscale += 1;
+baseXscale += 1;
+baseYscale += 1;
 if (global.difficulty >= 4) {
 	dashSpeed = 5.4;
 	shoot_delay = 65;

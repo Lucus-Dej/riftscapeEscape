@@ -1,2 +1,2 @@
-mode = SWORDMODE.returning;
+//mode = SWORDMODE.returning;
 validForTp = false;

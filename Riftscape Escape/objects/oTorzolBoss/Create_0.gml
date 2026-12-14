@@ -46,8 +46,8 @@ move4limit = 4;
 move5BulletCount = 64;
 move5rngRate = 0;
 
-image_xscale = 2;
-image_yscale = 2;
+baseXscale = 2;
+baseYscale = 2;
 isBoss = true;
 if (global.difficulty >= 4) {
 	trueTorz = true;

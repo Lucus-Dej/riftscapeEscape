@@ -15,7 +15,7 @@ if (instance_exists(follow) && !oPlayerManager.inLevelMenu && !oPlayerManager.ha
 	if (drawInterval >= 0) {
 		
 		with (oRoomManager) {
-			if ((discovered || hinted || oItemManager.hasGenStone)) {
+			if ((instance_exists(oFloorManager) && (discovered || hinted || oItemManager.hasGenStone)) || (!instance_exists(oFloorManager))) {
 				
 				
 				var len = array_length(miniMapWalls);
@@ -51,7 +51,6 @@ if (instance_exists(follow) && !oPlayerManager.inLevelMenu && !oPlayerManager.ha
 				}
 				with (oShopRoomFlag) {
 					if (RoomID == other.RoomID) {
-						show_debug_message("I AM DRAWING THE SHOP SPAWNER")
 						draw_sprite_ext(sShopItemSpawner, 0, x, y, 8, 8, 0, c_white, 1);
 					}
 		
@@ -78,12 +77,7 @@ if (instance_exists(follow) && !oPlayerManager.inLevelMenu && !oPlayerManager.ha
 				}
 			}
 		}
-		with (oSuperwalls) {
-			if (RoomID == -1) {
-				draw_sprite_ext(sMinimapWall, 0, x, y, image_xscale, image_yscale, 0, c_white, 1);
-			}
 		
-		}
 		with (oItems) {
 			if (RoomID == -1) {
 				draw_sprite_ext(sMinimapItem, 0, x, y, 3, 3, 0, c_white, 1);

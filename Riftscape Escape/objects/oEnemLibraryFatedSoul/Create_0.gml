@@ -2,8 +2,8 @@
 event_inherited();
 shoot_cooldown = irandom_range(10, 110);
 shoot_delay = 120;
-image_xscale += 1;
-image_yscale += 1;
+baseXscale += 1;
+baseYscale += 1;
 enemyHP = 19;
 enemSpeed = 1.4;
 baseSpeed = enemSpeed;

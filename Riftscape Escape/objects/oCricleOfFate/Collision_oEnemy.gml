@@ -1,5 +1,5 @@
 if (oPlayerManager.hasCircleLife)
-oPlayerManager.dodgeLifeHP += 0.04 + global.playerFate*0.015
+oPlayerManager.dodgeLifeBonus += 0.04 + global.playerFate*0.015
 
 if (oItemManager.hasPoisonCharm) {
 	callDOT(other, (0.5 + global.playerFate*0.02)*0.5, 12, 12, dotType.poison, oTruePlayer);

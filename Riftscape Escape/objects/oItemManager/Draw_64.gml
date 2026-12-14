@@ -151,8 +151,29 @@ if (hoveredItem != noone) {
 		} else {
 			itemRemove(hoveredItem);
 		}
-		var newItem = rollItem(true);
-		itemAdd(newItem);
+		
+		
+		if (global.meta.roomLvl.ritual >= 2) {
+			if (keyboard_check(vk_alt)) {
+				var newItem = rollItem(true);
+				itemAdd(newItem);
+				flash = tempFlash;
+			} else {
+				var bonus = findItemRarity(hoveredItem);
+				luckBonus += bonus;
+				if (global.meta.roomLvl.ritual >= 3) { 
+					oPlayerManager.xpTotal += bonus*200+150;
+				}
+			}
+		} else {
+			if (global.meta.roomLvl.ritual >= 1) {
+				var bonus = findItemRarity(hoveredItem);
+				luckBonus += bonus;
+				if (global.meta.roomLvl.ritual >= 3) { 
+					oPlayerManager.xpTotal += bonus*200+150;
+				}
+			}
+		}
 		audio_play_sound(aShatter, 1, false, global.sfxAudio)
 		//show_debug_message("newItem item is "+string(newItem));
 		ritualRerollAvailable = false;

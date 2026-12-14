@@ -7,7 +7,13 @@ if (other.lastDamagedBy != id) {
 		oPlayerManager.realitySwordBonus += global.playerReality;
 	}
 	if (oPlayerManager.hasSwordLife) {
-		callDOT(other, damage*0.06, 25, 12, dotType.blood, oSword)
+		callDOT(other, 0.3+(global.playerEssence-5)*0.2, 6+global.playerLife, 12, dotType.blood, oSword);
+	}
+	if (oItemManager.hasLightningCharm) {
+		chainLightningAt(damage, id, , false)
+	}
+	if (oItemManager.hasPoisonCharm) {
+		callDOT(other, damage*0.04, 12, 12, dotType.poison, oTruePlayer);
 	}
 	healPlayer(global.lifesteal + global.playerEssence/5)
 }

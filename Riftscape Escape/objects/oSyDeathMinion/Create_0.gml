@@ -21,5 +21,4 @@ fire = false;
 damageArray = [];
 damageTimerArray = [];
 dmgRefreshTime = 90;
-targetList = ds_list_create();
 damage = 0;

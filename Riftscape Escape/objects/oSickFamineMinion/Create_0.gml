@@ -27,7 +27,6 @@ dmgRefreshTime = cooldown;
 passivePowerTimer = 12;
 attackDuration = 60;
 attackTimer = 0;
-targetList = ds_list_create();
 enum SICKLEMODE {
 	idle,
 	recharging,
