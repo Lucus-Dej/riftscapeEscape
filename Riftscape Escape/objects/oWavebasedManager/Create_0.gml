@@ -45,3 +45,5 @@ restrictedArrays = false;
 isLimited = false;
 waveLimit = 999999999999999999;
 roomManager = noone;
+encoreWaves = 3;
+offeredEncore = false;

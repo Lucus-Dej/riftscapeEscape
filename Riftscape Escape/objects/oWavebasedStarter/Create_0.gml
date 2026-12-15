@@ -13,4 +13,4 @@ if (instance_exists(oWavebasedManager) && !instance_exists(oFloorManager)) {
 		}
 	}
 }
-
+encoreStarted = false;

@@ -421,6 +421,33 @@ function itemAdd(_item, _addToInventory = true){
 		oItemManager.hasHorseCon = true;
 		break;
 		
+		// weird stuff
+		case oFreeRuneItem:
+		if (array_length(oPlayerManager.validRuneArray) > 0) {
+			var r = irandom(array_length(oPlayerManager.validRuneArray)-1);
+			var rune = oPlayerManager.validRuneArray[r];
+			array_delete(oPlayerManager.validRuneArray, r, 1);
+			array_push(oPlayerManager.activeRuneArray, rune);
+			enableRune(rune);
+		}
+		break;
+		case oItemReroll:
+		with (oItems) {
+			if (shopItem && validForReroll) {
+				instance_destroy();
+			}
+		}
+		with (oShopSpawner) {
+			item = noone;
+			bought = false;
+			price = 999;
+
+			item = rollItem(false, itemSearchType.basic,,10);
+			price = findItemRarity(item)*3+2;
+			var newItem = instance_create_layer(x, y, "Items", item, {price: price, RoomID: RoomID})
+			newItem.shopItem = true;
+		}
+		break;
 	}
 }
 function displayItemFunction(_item){
@@ -834,6 +861,14 @@ function displayItemFunction(_item){
 		desc = "The Sword Of Conquest: A Powerful Minion That Arrives Only After A Victory";
 		break;
 		
+		// weird stuff
+		
+		case oFreeRuneItem: 
+		desc = "Free Rune: Adds A Random Rune +6 Item Luck";
+		break;
+		case oItemReroll:
+		desc = "Rerolls All Shop Items";
+		break;
 		
 		
 	}
@@ -1246,6 +1281,10 @@ function itemRemove(_item, _removeFromInventory = true){
 		}
 		break;
 		
+		case oFreeRuneItem:
+		break;
+		case oItemReroll:
+		break;
 		
 		case oDepictionOfSeraphim:
 		for (var l = 0; l <= 2; l++) {
@@ -1338,7 +1377,6 @@ function rollItem(_allowBooks, _typeOfSeach = itemSearchType.basic, _takeOutOfPo
 	}
 
 	var chosenList = oItemManager.simpleItemList;
-	
 	if (j >= ultraMax && ds_list_size(oItemManager.ultraItemList) > 0) {
 		chosenList = oItemManager.ultraItemList;
 		itemRarity = 6;
@@ -1430,6 +1468,8 @@ function rollItem(_allowBooks, _typeOfSeach = itemSearchType.basic, _takeOutOfPo
 		oItemManager.ultraPool += 10;
 	}
 	if (chosenList != oItemManager.simpleItemList && _takeOutOfPool) { 
+		removeFromItemPool(item)
+	/*
 		if (chosenList == oItemManager.masterItemList) {
 			savedIndex = ds_list_find_index(savedList, item);
 			if (savedIndex != -1) {
@@ -1446,6 +1486,7 @@ function rollItem(_allowBooks, _typeOfSeach = itemSearchType.basic, _takeOutOfPo
 				ds_list_delete(savedList, savedIndex);
 			}
 		}
+		*/
 	}
 	if (item == -4) {
 		item = oDepictionOfSeraphim;
@@ -1516,12 +1557,12 @@ function removeFromItemPool (_item) {
 		break;
 	}
 }
-function spawnItem(_item, _location, _rID, _allowDuplicating = false, _bossSearch = false) {
+function spawnItem(_item, _location, _rID, _allowDuplicating = false, _bossSearch = false, _xBoost = 0, _yBoost = 0) {
 	
 	if (_item != noone) {
 		var uniqueID = global.itemClearNum;
 		global.itemClearNum++;
-		var newItem = instance_create_layer(_location.x, _location.y, "Instances", _item);
+		var newItem = instance_create_layer(_location.x+_xBoost, _location.y+_yBoost, "Instances", _item);
 		newItem.RoomID = _rID;
 		var rare = findItemRarity(newItem.object_index)
 		newItem.rarity = rare;
@@ -1532,13 +1573,14 @@ function spawnItem(_item, _location, _rID, _allowDuplicating = false, _bossSearc
 		}
 		var hallowedDiceCheck = irandom_range(1, 6);
 		if (rare == 0 && oItemManager.hasHollowedDice && hallowedDiceCheck == 6) {
-			var newerItem = instance_create_layer(_location.x, _location.y, "Instances", _item);
+			var newerItem = instance_create_layer(_location.x+_xBoost, _location.y+_yBoost, "Instances", _item);
 			newerItem.RoomID = _rID;
 			var newRare = findItemRarity(newerItem.object_index)
 			newerItem.rarity = newRare;
 			newerItem.clearID = uniqueID;
 			if (_bossSearch) {
 				newerItem.clearElseOnDeath = true;
+				newerItem.validForClear = true;
 			}
 		}
 		return newItem;

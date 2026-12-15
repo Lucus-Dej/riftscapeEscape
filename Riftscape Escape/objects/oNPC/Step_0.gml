@@ -1,9 +1,11 @@
 if (instance_exists(oTruePlayer) && !instance_exists(oEnemy)) {
-	if (image_alpha < 1) {
-		image_alpha += 0.02;
+	if (maxAlpha < 1) {
+		maxAlpha += 0.02;
 	}
 	var dist = point_distance(x, y, oTruePlayer.x, oTruePlayer.y);
+	var distAlpha = 1 - dist/maxDist;
 	
+	image_alpha = min(maxAlpha, distAlpha)
 	if (dist < 64 && keyboard_check_pressed(vk_space)) {
 		// logic here
 		if (index < array_length(dialArray)) {
@@ -12,9 +14,10 @@ if (instance_exists(oTruePlayer) && !instance_exists(oEnemy)) {
 		if (index >= array_length(dialArray)) {
 			newToSay = false;
 		}
-	}
+	} 
 } else {
-	if (image_alpha > 0) {
-		image_alpha -= 0.02;
+	if (maxAlpha > 0) {
+		maxAlpha -= 0.02;
 	}
+	image_alpha = maxAlpha
 }

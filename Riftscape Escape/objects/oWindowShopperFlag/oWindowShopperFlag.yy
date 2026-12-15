@@ -36,5 +36,5 @@
     "path":"sprites/sShopItemSpawner/sShopItemSpawner.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

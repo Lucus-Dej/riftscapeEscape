@@ -4,7 +4,7 @@ shoot_delay = 110;
 enemyHP = 2.3;
 enemSpeed = 0.5;
 baseSpeed = enemSpeed;
-damage = 10.5;
+damage = 14.5;
 bullet_speed = 6.5;
 searchPlayer();
 isDashing = false;

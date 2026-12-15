@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"enableEncore",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"enableEncore",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

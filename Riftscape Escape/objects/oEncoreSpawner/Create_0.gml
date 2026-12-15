@@ -1,1 +1,1 @@
-manager = noone;
+host = noone;

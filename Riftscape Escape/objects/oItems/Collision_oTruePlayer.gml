@@ -9,7 +9,8 @@ if (keyboard_check_pressed(vk_space)) {
 	
 	if (shopItem) {
 		if ((oItemManager.flagNextShopItemFree) 
-		|| (!oItemManager.hasBloodTranfusion && oItemManager.luckBonus + oItemManager.reflectiveGemLuckBonus > 0)
+		|| (object_index == oFreeRuneItem)
+		|| (!oItemManager.hasBloodTranfusion && oItemManager.luckBonus + oItemManager.reflectiveGemLuckBonus > shopLimit)
 		|| (oItemManager.hasBloodTranfusion && global.healthPenalty > 0.1)) {
 			grabed = true;
 			instance_destroy();

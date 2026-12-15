@@ -1,6 +1,10 @@
 if (oItemManager.hasVirstEssence && object_index != oDepictionOfSeraphim) {
 	randomItem = true;
 }
+costString = " Item Luck";
+if (oItemManager.hasBloodTranfusion) {
+	costString = "% Max HP";
+}
 if (idleTime > 0) {
 	idleTime--;
 } else if (randomItem) {

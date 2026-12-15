@@ -2,6 +2,7 @@ enum tipJarType {
 	xpMult,
 	itemLuck,
 	maxHP,
+	items,
 	
 	blank,
 }

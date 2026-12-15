@@ -36,5 +36,5 @@
     "path":"sprites/sBuyRandomRune/sBuyRandomRune.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

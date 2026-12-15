@@ -4,7 +4,7 @@ function realityUp() {
 }
 function fateUp() {
 	global.playerFate++;
-	oPlayerManager.fateDamageBuff = sqrt(global.playerFate)*0.22-0.23;
+	oPlayerManager.fateDamageBuff = sqrt(global.playerFate)*0.72-0.6;
 }
 function thoughtUp() {
 	global.playerThought++;
@@ -53,7 +53,7 @@ function realityDown() {
 function fateDown() {
 	if (global.playerFate > 1) {
 		global.playerFate--;
-		oPlayerManager.fateDamageBuff = sqrt(global.playerFate)*0.22-0.23;
+		oPlayerManager.fateDamageBuff = sqrt(global.playerFate)*0.72-0.6;
 	}
 }
 function thoughtDown() {

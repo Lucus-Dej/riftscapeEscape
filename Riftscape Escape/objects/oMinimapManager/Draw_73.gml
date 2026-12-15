@@ -83,12 +83,6 @@ if (instance_exists(follow) && !oPlayerManager.inLevelMenu && !oPlayerManager.ha
 				draw_sprite_ext(sMinimapItem, 0, x, y, 3, 3, 0, c_white, 1);
 			}
 		}
-		with (oRuneRoomFlag) {
-			if (RoomID == -1) {
-				draw_sprite_ext(sBlankRune, 0, x, y, 8, 8, 0, c_white, 1);
-			}
-		
-		}
 		
 		with (oRitualRoomManager) {
 			if (RoomID == -1) {

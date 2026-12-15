@@ -22,7 +22,7 @@ lightObjArray[6] = (oXPVault);
 
 
 smallLightArray = [oTruePlayer, oPlayerAbilities, oEnemy, oItems, oRifterTorch, oPowerUpConflux, 
-	oGoNext, oGoNextEvil, oNPC];
+	oGoNext, oGoNextEvil];
 tinyLightArray = [oEnemyBullets, oPlayerBullets, oLilFurnaceMinion, oTipJar]
 
 

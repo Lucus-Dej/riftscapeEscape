@@ -1,6 +1,6 @@
 event_inherited();
 
-enemyHP = 1.0;
+enemyHP = 2.0;
 shoot_delay = 75;
 on_cooldown = false;
 bite_timer = shoot_delay;

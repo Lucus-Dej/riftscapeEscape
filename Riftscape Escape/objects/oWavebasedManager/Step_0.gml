@@ -88,6 +88,7 @@ if (state == waveState.spawning) {
 		with (oEnemyTurrets) {
 			if (RoomID == other.RoomID) {
 				if (active) {
+					show_debug_message("TEST 1");
 					active = false;
 				}
 			}
@@ -135,7 +136,11 @@ if (state == waveState.spawning) {
 				instance_create_layer(x, y, "Instances", page);
 			}
 		} else {
-			rollConsumable(id);
+			if (global.meta.roomLvl.arena > 1 && restrictedArrays) {
+				enhancedArenaConsumableRoll(id)
+			} else {
+				rollConsumable(id);
+			}
 		}
 		state = waveState.inBetween;
 	}
@@ -293,6 +298,14 @@ if (state == waveState.inBetween) {
 		state = waveState.done;
 		active = false;
 		itemSpawner = noone;
+		if (global.meta.roomLvl.arena > 0 && !offeredEncore) {
+			offeredEncore = true;
+			with (oWavebasedStarter) {
+				var h =instance_create_layer(x, y+64, "Items", oEncoreSpawner);
+				h.host = other;
+			}
+			
+		}
 		with (oWavebasedStarter) {
 			other.itemSpawner = instance_nearest(x, y, oItemFlag);
 		}

@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 RoomID = 1;
- enemyHP = 450;
+ enemyHP = 600;
 healthTotal =  enemyHP;
 accel = 0;
 spawnPool = 350;

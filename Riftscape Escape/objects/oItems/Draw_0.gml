@@ -25,7 +25,9 @@ if (oPlayerManager.hasFirstPRune) {
 	draw_self();
 	if (shopItem) {
 		draw_set_colour(c_red);
-		if (oItemManager.flagNextShopItemFree) {
+		if (object_index = oFreeRuneItem) {
+			draw_text_transformed(x-string_width("Can't Pay? Grab Me For Extra Luck And A Rune!")/2, y+48, "Can't Pay? Grab Me For Extra Luck And A Rune!", 1, 1, 0)
+		} else if (oItemManager.flagNextShopItemFree) {
 			draw_text_transformed(x-string_width("Price: FREE!")/2, y+48, "Price: FREE!", 1, 1, 0)
 		} else if (oItemManager.flagNextShopItemDiscount) {
 			draw_text_transformed(x-string_width(discountString)/2, y+48, discountString, 1, 1, 0)

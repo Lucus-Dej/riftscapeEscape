@@ -9,6 +9,7 @@ if (childSpawner == noone && instance_exists(Manager)) {
 	childSpawner.host = id;
 	childSpawner.RoomID = RoomID;
 }
+
 /*
 if (con && !used && RoomID != 0) {
 	if (conMet && !childSpawned) {

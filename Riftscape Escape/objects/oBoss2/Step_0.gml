@@ -5,7 +5,7 @@ if (brainDead) {
 if (phasePoint1 >=  enemyHP && enraged == false) {
 	spawnNum -= 150;
 	enemSpeed -= 1;
-	bullet_speed = 1.5;
+	bullet_speed = 3.5;
 	fire_duration = 16;
 	shoot_delay = 30;
 	recoil_cooldown = 6;

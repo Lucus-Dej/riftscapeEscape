@@ -21,7 +21,7 @@ if (type == roomManagerType.arena && !wavebasedSpawned) {
 	waveManager.waveLimit = 5;
 	waveManager.roundsTillBoss = 4;
 	waveManager.restrictedArrays = true;
-	waveManager.startingWeight = diffPool+2;
+	waveManager.startingWeight = diffPool*1.2;
 	powerDoor(RoomID)
 	with (oEnemyTurrets) {
 		if (RoomID == other.RoomID) {
@@ -44,7 +44,7 @@ if (type == roomManagerType.arena && instance_exists(waveManager) && waveManager
 	for (var i = 0; i < array_length(temp.cArray); i++) {
 		waveManager.waveArray[startIndex + i] = temp.cArray[i];
 	}
-	waveManager.startingWeight *= 2;
+	waveManager.startingWeight *= 2.5;
 	addedChallenge = true;
 }
 // checks if boss exists, changing count logic if so

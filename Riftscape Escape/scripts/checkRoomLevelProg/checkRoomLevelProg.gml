@@ -95,19 +95,19 @@ function checkRoomLevelProg(_room){
 		case "pure":
 		switch (global.meta.roomLvl.pure) {
 			case 0: // testing to get to first upgrade
-			if (global.lifestats.pureProgressed >= 25) {
+			if (global.lifestats.purificationProgressed >= 25) {
 				global.meta.roomLvl.pure = 1;
 			}
 			break;
 			
 			case 1: // testing to get to second upgrade
-			if (global.lifestats.pureProgressed >= 50) {
+			if (global.lifestats.purificationProgressed >= 50) {
 				global.meta.roomLvl.pure = 2;
 			}
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.pureProgressed >= 100 && global.meta.challenges.slainTorzol) {
+			if (global.lifestats.purificationProgressed >= 100 && global.meta.challenges.slainTorzol) {
 				global.meta.roomLvl.pure = 3;
 			}
 			break;

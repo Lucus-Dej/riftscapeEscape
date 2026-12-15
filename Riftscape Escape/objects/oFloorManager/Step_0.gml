@@ -68,9 +68,7 @@ if (floorState == genState.complete ) {
 		//instance_destroy(oRoomReserve)
 } else if (floorState == genState.buildingSpecialRooms) {
 	
-	if (global.initEvilRoom) {
-		evilRoomFlag = true;
-	}
+	
 	var bossFlag = false;
 	var bossIndex = irandom(array_length(bossDoorArray)-1);
 	var bossDoor = bossDoorArray[bossIndex];
@@ -168,7 +166,7 @@ if (floorState == genState.complete ) {
 		ritualCheck += 30;
 	}
 	show_debug_message("Ritual index is: "+string(ritualCheck))
-	if (ritualCheck >= 85 || evilRoomFlag) {
+	if (ritualCheck >= 85 || evilFloor) {
 		var ritualFlag = false;
 		ritualIndex = irandom(array_length(bossDoorArray)-1);
 		while (ritualIndex == bossIndex || ritualIndex == itemIndex) {
@@ -217,7 +215,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasArenaCoin) {
 		arenaCheck += 30;
 	}
-	if (arenaCheck >= 75 || evilRoomFlag) {
+	if (arenaCheck >= 75 || evilFloor) {
 		var arenaFlag = false;
 		arenaIndex = irandom(array_length(bossDoorArray)-1);
 		while (arenaIndex == bossIndex || arenaIndex == itemIndex || arenaIndex == ritualIndex) {
@@ -269,7 +267,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasRuneCoin) {
 		runeCheck += 30;
 	}
-	if (runeCheck >= 60 || evilRoomFlag) {
+	if (runeCheck >= 60 || evilFloor) {
 		var runeFlag = false;
 		runeIndex = irandom(array_length(bossDoorArray)-1);
 		while (runeIndex == bossIndex || runeIndex == itemIndex || runeIndex == ritualIndex || runeIndex = arenaIndex) {
@@ -319,7 +317,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasConfluxCoin) {
 		confluxCheck += 30;
 	}
-	if (confluxCheck >= 90 && !evilRoomFlag) {
+	if (confluxCheck >= 90 && !evilFloor) {
 		var confluxFlag = false;
 		confluxIndex = irandom(array_length(bossDoorArray)-1);
 		while (confluxIndex == bossIndex || confluxIndex == itemIndex || confluxIndex == ritualIndex || confluxIndex == arenaIndex || confluxIndex == runeIndex) {
@@ -367,7 +365,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasPurificationCoin) {
 		pureCheck += 30;
 	}
-	if ((evilRoomFlag || pureCheck >= 65 ) && (room != caves0 && room != caves01)  && (array_length(oPlayerManager.activeRuneArray) > 1)) {
+	if ((evilFloor || pureCheck >= 65 ) && (room != caves0 && room != caves01)  && (array_length(oPlayerManager.activeRuneArray) > 1)) {
 		var pureFlag = false;
 		pureIndex = irandom(array_length(bossDoorArray)-1);
 		while (pureIndex == bossIndex || pureIndex == itemIndex || pureIndex == confluxIndex || pureIndex == ritualIndex || pureIndex == arenaIndex || pureIndex == runeIndex) {
@@ -414,7 +412,7 @@ if (floorState == genState.complete ) {
 		shopCheck += 10;
 	}
 	if (oItemManager.hasShopCoin) {
-		shopCheck += 30;
+		shopCheck += 300;
 	}
 	if (oItemManager.hasItemsPlus) {
 		shopCheck += 25;
@@ -423,7 +421,7 @@ if (floorState == genState.complete ) {
 		shopCheck += 10;
 	}
 	show_debug_message("shop Index is "+string(shopCheck))
-	if ((evilRoomFlag || shopCheck >= 75 ) && luck > 0) {
+	if ((evilFloor || shopCheck >= 75 ) && luck > 0) {
 		var shopFlag = false;
 		shopIndex = irandom(array_length(bossDoorArray)-1);
 		while (shopIndex == pureIndex || shopIndex == bossIndex || shopIndex == itemIndex || shopIndex == confluxIndex || shopIndex == ritualIndex || shopIndex == arenaIndex || shopIndex == runeIndex) {
@@ -473,7 +471,7 @@ if (floorState == genState.complete ) {
 		slotCheck += 30;
 	}
 	show_debug_message("slot Index is "+string(slotCheck))
-	if ((evilRoomFlag || slotCheck >= 80 )) {
+	if ((evilFloor || slotCheck >= 80 )) {
 		var slotFlag = false;
 		slotIndex = irandom(array_length(bossDoorArray)-1);
 		while (slotIndex == pureIndex || slotIndex == bossIndex || slotIndex == itemIndex || slotIndex == confluxIndex || slotIndex == ritualIndex || slotIndex == arenaIndex || slotIndex == runeIndex || slotIndex == shopIndex) {
@@ -514,10 +512,7 @@ if (floorState == genState.complete ) {
 		}
 	}
 	
-	if (evilRoomFlag) {
-		evilRoomFlag = false;
-		global.initEvilRoom = false;
-	}
+	
 	floorState = genState.runRoomManagers;
 } else if (floorState == genState.runRoomManagers) {
 	activateChallengeRoom(challengeDoorID);
@@ -533,7 +528,7 @@ if (floorState == genState.complete ) {
 		if (global.difficulty == 1) {
 			diffPool *= 0.7;
 		} else if (global.difficulty >= 3) {
-			diffPool *= 2;
+			diffPool *=1.3;
 		} 
 		var request = getEnemPool(floorID)
 		bossArray = request.bArray;

@@ -1,11 +1,11 @@
 event_inherited();
 shoot_cooldown = irandom_range(10, 110);
 shoot_delay = 140;
-enemyHP = 4.2;
+enemyHP = 9.2;
 enemSpeed = 0.5;
 baseSpeed = enemSpeed;
 damage = 17.5;
-bullet_speed = 4.5;
+bullet_speed = 7.5;
 searchPlayer();
 isDashing = false;
 dashDuration = 80;

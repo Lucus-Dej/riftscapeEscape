@@ -10,10 +10,11 @@ enum npcList {
 	
 	blank,
 }
+maxAlpha = 1;
 isLightExcluded = false;
 identity = npcList.blank;
 index = 0;
-
+maxDist = 256;
 dialArray = [];
 newToSay = true;
 sprs = {

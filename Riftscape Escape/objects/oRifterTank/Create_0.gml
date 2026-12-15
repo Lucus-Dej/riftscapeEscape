@@ -10,7 +10,7 @@ recoil_cooldown = 12;
 fire_duration = 4;
 fire_timer = fire_duration;
 recoil_timer = 0;
- enemyHP = 30;
+ enemyHP = 33;
 heldHP =  enemyHP;
 invincible = false;
 enrage_point =  enemyHP/2;
@@ -33,7 +33,7 @@ VesselPath_cooldown = 15;
 VesselShoot_cooldown = 120;
 VesselShootTimer = VesselShoot_cooldown;
 VesselPath_timer = 15;
-VesselBulletSpeed = 4;
+VesselBulletSpeed = 8;
 
 searchPlayer();
 if (global.difficulty >= 4) {

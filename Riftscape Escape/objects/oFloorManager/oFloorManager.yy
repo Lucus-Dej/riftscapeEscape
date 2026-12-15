@@ -38,6 +38,7 @@
     {"$GMObjectProperty":"v2","%Name":"minDiff","filters":[],"listItems":[],"multiselect":false,"name":"minDiff","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"maxDiff","filters":[],"listItems":[],"multiselect":false,"name":"maxDiff","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"10","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"floorFloor","filters":[],"listItems":[],"multiselect":false,"name":"floorFloor","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"fFloorOne","path":"tilesets/fFloorOne/fFloorOne.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"fFloorOne","varType":5,},
+    {"$GMObjectProperty":"v2","%Name":"evilFloor","filters":[],"listItems":[],"multiselect":false,"name":"evilFloor","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"False","varType":3,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

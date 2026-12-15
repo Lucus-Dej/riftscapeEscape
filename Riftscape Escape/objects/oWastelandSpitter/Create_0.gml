@@ -7,7 +7,7 @@ recoil_cooldown = 12;
 fire_duration = 3;
 fire_timer = fire_duration;
 recoil_timer = 4;
- enemyHP = 6.3;
+ enemyHP = 14.3;
 
 ang = 0;
 enemSpeed = 2.4;
