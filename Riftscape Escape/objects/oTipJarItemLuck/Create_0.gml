@@ -2,4 +2,4 @@
 event_inherited();
 
 currency = tipJarType.itemLuck;
-typeString = "Random Item";
+typeString = "Item Luck";
