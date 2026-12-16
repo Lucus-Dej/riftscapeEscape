@@ -1,6 +1,8 @@
 global.gameSeconds ++;
 if (global.gameSeconds < 10) {
 	displaySeconds = "0"+string(global.gameSeconds);
+} else {
+	displaySeconds = global.gameSeconds;
 }
 if (global.gameSeconds >= 60) {
 	global.gameSeconds = 0;
@@ -8,7 +10,7 @@ if (global.gameSeconds >= 60) {
 	if (global.gameMinutes < 10) {
 		displayMinutes = "0"+string(global.gameMinutes);
 	}
-	
+	displayMinutes = global.gameMinutes;
 	if (global.gameMinutes >= 60) {
 		global.gameMinutes = 0;
 		global.gameHours++;

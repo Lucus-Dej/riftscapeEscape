@@ -664,7 +664,7 @@ roomProgressMenu = {
 	shop: {
 		howTo: "Item Luck Sacrificed: ",
 		title: "Shop Room",
-		threshHolds: [100, 250, 500],
+		threshHolds: [50, 100, 250],
 		tier: global.meta.roomLvl.shop,
 		amount: global.lifestats.shopProgressed,
 		descs: ["Minimum Luck Reduced to -6", "Expanded Shop Offers", "Can Reroll The Shop Once"],
