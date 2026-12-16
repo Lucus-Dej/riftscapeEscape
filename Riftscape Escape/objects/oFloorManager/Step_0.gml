@@ -365,7 +365,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasPurificationCoin) {
 		pureCheck += 30;
 	}
-	if ((evilFloor || pureCheck >= 65 ) && (room != caves0 && room != caves01)  && (array_length(oPlayerManager.activeRuneArray) > 1)) {
+	if ((evilFloor || pureCheck >= 65 ) && (room != caves0 && room != caves01)) {
 		var pureFlag = false;
 		pureIndex = irandom(array_length(bossDoorArray)-1);
 		while (pureIndex == bossIndex || pureIndex == itemIndex || pureIndex == confluxIndex || pureIndex == ritualIndex || pureIndex == arenaIndex || pureIndex == runeIndex) {
