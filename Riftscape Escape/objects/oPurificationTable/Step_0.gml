@@ -20,7 +20,14 @@ if (active) {
 		}
 	}
 	if (check) {
-		unpowerDoor(RoomID, true);
+		with (oRoomManager) {
+			if (RoomID == other.RoomID) {
+				revealFlag = true;
+				discovered = true;
+				unpowerDoor(RoomID, true)
+				//hinted = true;
+			}
+		}
 		oPlayerManager.canDestroyRune = true;
 		other.drawDuration = 60;
 		other.drawText = "The gift is yours. Use it well.";

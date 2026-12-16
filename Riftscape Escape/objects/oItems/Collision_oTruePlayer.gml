@@ -13,6 +13,14 @@ if (keyboard_check_pressed(vk_space)) {
 		|| (!oItemManager.hasBloodTranfusion && oItemManager.luckBonus + oItemManager.reflectiveGemLuckBonus > shopLimit)
 		|| (oItemManager.hasBloodTranfusion && global.healthPenalty > 0.1)) {
 			grabed = true;
+			with (oRoomManager) {
+				if (RoomID == other.RoomID) {
+					revealFlag = true;
+					discovered = true;
+					unpowerDoor(RoomID, true)
+					//hinted = true;
+				}
+			}
 			instance_destroy();
 			removeFromItemPool(object_index)
 			oItemManager.itemsBought++;
@@ -44,6 +52,16 @@ if (keyboard_check_pressed(vk_space)) {
 	} else {
 		grabed = true;
 		veribroseMark = false;
+		if (inItemRoom) {
+			with (oRoomManager) {
+				if (RoomID == other.RoomID) {
+					revealFlag = true;
+					discovered = true;
+					unpowerDoor(RoomID, true)
+					//hinted = true;
+				}
+			}
+		}
 		if (clearElseOnDeath) {
 			with (oItems) {
 				if (clearID != other.clearID && validForClear) {

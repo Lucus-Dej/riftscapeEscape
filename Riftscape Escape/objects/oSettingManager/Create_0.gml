@@ -6,6 +6,10 @@ global.gameSteps = 0;
 global.inCombat = false;
 global.resH = 720;
 global.resW = 1280;
+global.gameSeconds = 0;
+global.gameMinutes = 0;
+global.gameHours = 0;
+
 restartRunKey = keyboard_check(ord("L"));
 restartRunTime = 30;
 restartRunCurrent = 0;
@@ -620,6 +624,77 @@ maxChallenges = tempIndex;
 //draw challenge stuff	
 drawChallenge = false;
 
+roomProgressMenu = {
+	rune: {
+		howTo: "Rune Items Skipped: ",
+		title: "Rune Room",
+		threshHolds: [25, 50, 100],
+		tier: global.meta.roomLvl.rune,
+		amount: global.lifestats.runeProgressed,
+		descs: ["Runes Grant 5% XP Multiplier", "Three Extra Runes Spawn", "Can Grab Up To Two Runes"],
+	},
+	
+	pure: {
+		howTo: "Health Sacrificed: ",
+		title: "Purification Chamber",
+		threshHolds: [25, 50, 100],
+		tier: global.meta.roomLvl.pure,
+		amount: global.lifestats.purificationProgressed,
+		descs: ["Can Hold Alt To Shatter Runes", "Can Interact With Focus Circles", "Purification Spikes Drain Less"],
+	},
+	
+	ritual: {
+		howTo: "Items Sacrificed: ",
+		title: "Ritual Chamber",
+		threshHolds: [25, 50, 100],
+		tier: global.meta.roomLvl.ritual,
+		amount: global.lifestats.ritualProgressed,
+		descs: ["Shattering An Item Grants Item Luck Bonus", "Can Hold Alt To Reroll Items", "Shattering An Item Grants XP Bonus"],
+	},
+	
+	slots: {
+		howTo: "Slots Broken: ",
+		title: "Slots Room",
+		threshHolds: [25, 50, 100],
+		tier: global.meta.roomLvl.slots,
+		amount: global.lifestats.slotsProgressed,
+		descs: ["Two More Slots Spawn", "Prevents Explosion Once Per Machine", "Minor Boost To Slot Luck"],
+	},
+	
+	shop: {
+		howTo: "Item Luck Sacrificed: ",
+		title: "Shop Room",
+		threshHolds: [100, 250, 500],
+		tier: global.meta.roomLvl.shop,
+		amount: global.lifestats.shopProgressed,
+		descs: ["Minimum Luck Reduced to -6", "Expanded Shop Offers", "Can Reroll The Shop Once"],
+	},
+	
+	arena: {
+		howTo: "XP Multiplier Sacrificed: ",
+		title: "Arena Room",
+		threshHolds: [10, 25, 50],
+		tier: global.meta.roomLvl.arena,
+		amount: global.lifestats.arenaProgressed,
+		descs: ["Optional Encore Waves", "Better Powerups", "More Reward Choices"],
+	},
+	
+	
+}
+
+var roomKey = variable_struct_get_names(roomProgressMenu);
+
+roomMenu = {
+	returnButton: noone,
+    roomData: roomProgressMenu,
+    roomKeys: roomKey,
+    roomCount: array_length(roomKey),
+
+    buttons: array_create(array_length(roomKey), noone),
+    activeIndex: -1,
+    infoBox: noone
+};
+drawRoomProgress = false;
 challengeMenu = {
 	challengeKeys: variable_struct_get_names(global.metaChallengeArray.challenges),
 	

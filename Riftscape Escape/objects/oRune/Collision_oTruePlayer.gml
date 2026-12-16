@@ -4,7 +4,14 @@ oPlayerManager.displayRuneDuration = 60;
 if (keyboard_check_pressed(vk_space) && object_index != oDullRune) {
 	if (instance_exists(oRuneRoomFlag)) {
 		endOfCombatCheck()
-		unpowerDoor(RoomID);
+		with (oRoomManager) {
+			if (RoomID == other.RoomID) {
+				revealFlag = true;
+				discovered = true;
+				unpowerDoor(RoomID, true)
+				//hinted = true;
+			}
+		}
 		powerTorzol();
 		with (oGhostBarrier) {
 			if (RoomID == other.RoomID) {

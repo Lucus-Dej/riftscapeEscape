@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"startMenuUnlockSliders",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"startMenuUnlockSliders",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -93,3 +93,119 @@ if (drawChallenge && array_length(global.metaChallengeArray.textBoxArray) > 0) {
 		}
 	}
 }
+if (drawRoomProgress) {
+    var guiW = display_get_gui_width();
+    var guiH = display_get_gui_height();
+
+
+    for (var i = 0; i < roomMenu.roomCount; i++) {
+        if (!instance_exists(roomMenu.buttons[i])) {
+            var key = roomMenu.roomKeys[i];
+            var currentRoom = roomMenu.roomData[$ key];
+
+            var roomName = string(key);
+			roomName = currentRoom.title;
+
+            var buttonX = guiW * 0.2;
+
+			var buttonSpacing = 96;
+			var totalHeight = (roomMenu.roomCount - 1) * buttonSpacing;
+			var startY = (guiH - totalHeight) * 0.5;
+
+			var buttonY = startY + i * buttonSpacing;
+
+            roomMenu.buttons[i] = instance_create_layer(buttonX, buttonY, "Instances", oButtonStartMenu, {
+                    buttonID: i,
+                    image_xscale: 8,
+                    image_yscale: 1.5
+                }
+            )
+            roomMenu.buttons[i].drawText = roomName;
+        }
+    }
+	
+	if (!instance_exists(roomMenu.returnButton)) {
+		roomMenu.returnButton = instance_create_layer(display_get_gui_width()*0.2, 64, "Instances", oButtonStartMenu, 
+			{buttonID: 8, image_yscale: 1.5, image_xscale: 4})
+		roomMenu.returnButton.drawText = "RETURN"; 
+	}
+	
+    // Check which room button is being hovered over
+    var hoveredIndex = -1;
+
+    for (var i = 0; i < roomMenu.roomCount; i++) {
+        var button = roomMenu.buttons[i];
+
+        if (instance_exists(button)) {
+			with (button) {
+				if (place_meeting(x, y, oMouseTracker)) {
+	                other.roomMenu.activeIndex = i;
+	                break;
+	            }
+			}
+            
+        }
+    }
+
+
+
+    // Display the information for the hovered room
+    if (roomMenu.activeIndex != -1) {
+        var key = roomMenu.roomKeys[roomMenu.activeIndex];
+        var currentRoom = roomMenu.roomData[$ key];
+
+        var roomName = string(key);
+
+        roomName = currentRoom.title;
+
+        var tier = currentRoom.tier;
+		//show_debug_message(tier)
+		var currency = currentRoom.howTo + string(currentRoom.amount);
+		
+        if (!instance_exists(roomMenu.infoBox)) {
+            roomMenu.infoBox = instance_create_layer(guiW * 0.7, guiH * 0.3, "Instances", oRoomProgressBox, {
+				image_xscale: 10,
+                image_yscale: 6
+            })
+        }
+		with (roomMenu.infoBox) {
+			draw.title = roomName;
+			draw.tier = "Tier: "+string(tier);
+			draw.currency = currency;
+			draw.descs = currentRoom.descs
+			draw.tierNum = tier;
+			if (tier == 3) {
+				draw.tillNextLevel = "Maximum Tier Aquired";
+				draw.percent = 100;
+			} else {
+				var neededToNextTier = currentRoom.threshHolds[tier]-currentRoom.amount;
+				draw.tillNextLevel = string(neededToNextTier) + " Until Next Tier";
+				draw.percent = (currentRoom.amount/currentRoom.threshHolds[tier])*100
+			}
+			
+		}
+
+    } else {
+        if (instance_exists(roomMenu.infoBox)) {
+            instance_destroy(roomMenu.infoBox);
+            roomMenu.infoBox = noone;
+        }
+    }
+
+
+} else {
+    for (var i = 0; i < roomMenu.roomCount; i++) {
+        if (instance_exists(roomMenu.buttons[i])) {
+            instance_destroy(roomMenu.buttons[i]);
+        }
+
+        roomMenu.buttons[i] = noone;
+    }
+
+    if (instance_exists(roomMenu.infoBox)) {
+        instance_destroy(roomMenu.infoBox);
+        roomMenu.infoBox = noone;
+    }
+
+    roomMenu.activeIndex = -1;
+}

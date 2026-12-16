@@ -10,6 +10,8 @@ enum npcList {
 	
 	blank,
 }
+canEndRoom = false;
+endedRoom = false;
 maxAlpha = 1;
 isLightExcluded = false;
 identity = npcList.blank;
@@ -30,7 +32,19 @@ runDial = function (_index) {
 		var txt = dialArray[_index];
 		index++;
 		oPlayerManager.runeTxt = txt;
-		oPlayerManager.displayRuneDuration = 180;
+		oPlayerManager.displayRuneDuration = 240;
+	} else if (canEndRoom && !endedRoom) {
+		endedRoom = true;
+		if (RoomID != -1) {
+			with (oRoomManager) {
+				if (RoomID == other.RoomID) {
+					revealNearbyRooms(id)
+					revealFlag = true;
+					discovered = true;
+					//hinted = true;
+				}
+			}
+		}
 	}
 	
 }

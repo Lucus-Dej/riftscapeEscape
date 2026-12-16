@@ -1,6 +1,6 @@
 event_inherited();
 
-if (active) {
+if (active && !global.playerCanFly) {
 	var push = global.player_speed+8;
 	var pushX = other.x - x;
 	var pushY = other.y - y;

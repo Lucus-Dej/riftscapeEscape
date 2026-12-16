@@ -5,9 +5,21 @@ if (collisionTimer > 0) {
 	displayText(txt, true);
 }
 if (instance_exists(oTruePlayer)) {
+	
 	var dist = point_distance(x, y, oTruePlayer.x, oTruePlayer.y);
 	
 	if (dist < 96 && keyboard_check_pressed(vk_space) && !exploded && collisionTimer <= 0) {
+		if (!clearedRoom) {
+			clearedRoom = true;
+			with (oRoomManager) {
+				if (RoomID == other.RoomID) {
+					revealFlag = true;
+					discovered = true;
+					unpowerDoor(RoomID, true)
+					//hinted = true;
+				}
+			}
+		}
 		if (global.healthPenalty > 0.1) {
 			global.healthPenalty -= 0.025;
 		} else if (!global.meta.challenges.gotItemSacDagger) {

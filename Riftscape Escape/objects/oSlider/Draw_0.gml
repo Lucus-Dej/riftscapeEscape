@@ -8,4 +8,3 @@ if (!global.do3d && display) {
 	}
 }
 
-

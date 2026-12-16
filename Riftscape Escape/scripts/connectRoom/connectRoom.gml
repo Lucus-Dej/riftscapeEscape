@@ -99,6 +99,7 @@ function connectRoom(_doorConnector, _doorDir, _room, _roomOwner, _force) {
 		
 		if (obj == oItemFlag && doorType == "item") {
 			newInst.onStart = true;
+			newInst.isItemRoom = true;
 		}
 		if (obj == oItemFlag && doorType == "boss") {
 			newInst.bossRoom = true;

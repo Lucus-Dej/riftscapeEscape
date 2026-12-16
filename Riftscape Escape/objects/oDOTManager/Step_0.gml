@@ -78,6 +78,7 @@ if (array_length(dotArray) > 0) {
 							}
 						}
 						var dmgType = damageType.dotBlood;
+						show_debug_message(string(dmgType)+string(dot.type));
 						switch (dot.type) {
 							case dotType.fire:
 							dmgType = damageType.dotFire;
@@ -98,6 +99,7 @@ if (array_length(dotArray) > 0) {
 							
 							
 						}
+						show_debug_message(string(dmgType)+string(dot.type));
 						if (dot.type == dotType.ice && instance_exists(dot.target)) {
 							with (dot.target) {
 								if (array_get_index(slowTargetArray, dot.source) == -1) {
@@ -109,7 +111,7 @@ if (array_length(dotArray) > 0) {
 							}
 						}
 						
-						enemyTakeDamage(dot.damage, dot.target, true, , dmgType)
+						enemyTakeDamage(dot.damage, dot.target, true, , dot.type)
 						
 					}
 					

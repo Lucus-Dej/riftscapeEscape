@@ -215,7 +215,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasArenaCoin) {
 		arenaCheck += 30;
 	}
-	if (arenaCheck >= 75 || evilFloor) {
+	if (arenaCheck >= 80 || evilFloor) {
 		var arenaFlag = false;
 		arenaIndex = irandom(array_length(bossDoorArray)-1);
 		while (arenaIndex == bossIndex || arenaIndex == itemIndex || arenaIndex == ritualIndex) {
@@ -267,7 +267,7 @@ if (floorState == genState.complete ) {
 	if (oItemManager.hasRuneCoin) {
 		runeCheck += 30;
 	}
-	if (runeCheck >= 60 || evilFloor) {
+	if (runeCheck >= 70 || evilFloor) {
 		var runeFlag = false;
 		runeIndex = irandom(array_length(bossDoorArray)-1);
 		while (runeIndex == bossIndex || runeIndex == itemIndex || runeIndex == ritualIndex || runeIndex = arenaIndex) {
@@ -310,14 +310,14 @@ if (floorState == genState.complete ) {
 	
 	
 	var confluxIndex = 0;
-	var confluxCheck = irandom_range(1, 100) + global.playerTime*0.4 + global.playerFate*0.2+global.specialRoomBonus.allRooms+global.specialRoomBonus.conflux;
+	var confluxCheck = irandom_range(1, 100) + global.playerTime*0.2 + global.playerFate*0.1+global.specialRoomBonus.allRooms+global.specialRoomBonus.conflux;
 	if (global.difficulty == 4) {
 		confluxCheck += 10;
 	}
 	if (oItemManager.hasConfluxCoin) {
 		confluxCheck += 30;
 	}
-	if (confluxCheck >= 90 && !evilFloor) {
+	if (confluxCheck >= 96 && !evilFloor) {
 		var confluxFlag = false;
 		confluxIndex = irandom(array_length(bossDoorArray)-1);
 		while (confluxIndex == bossIndex || confluxIndex == itemIndex || confluxIndex == ritualIndex || confluxIndex == arenaIndex || confluxIndex == runeIndex) {
@@ -407,12 +407,11 @@ if (floorState == genState.complete ) {
 	}
 	var shopIndex = 0;
 	var shopCheck = irandom_range(1, 100) + global.playerTime*0.8+global.specialRoomBonus.allRooms+global.specialRoomBonus.shop;
-	var luck = oItemManager.luckBonus+ oItemManager.reflectiveGemLuckBonus + global.playerTime;
 	if (global.difficulty == 4) {
 		shopCheck += 10;
 	}
 	if (oItemManager.hasShopCoin) {
-		shopCheck += 300;
+		shopCheck += 30;
 	}
 	if (oItemManager.hasItemsPlus) {
 		shopCheck += 25;
@@ -421,7 +420,7 @@ if (floorState == genState.complete ) {
 		shopCheck += 10;
 	}
 	show_debug_message("shop Index is "+string(shopCheck))
-	if ((evilFloor || shopCheck >= 75 ) && luck > 0) {
+	if ((evilFloor || shopCheck >= 65 )) {
 		var shopFlag = false;
 		shopIndex = irandom(array_length(bossDoorArray)-1);
 		while (shopIndex == pureIndex || shopIndex == bossIndex || shopIndex == itemIndex || shopIndex == confluxIndex || shopIndex == ritualIndex || shopIndex == arenaIndex || shopIndex == runeIndex) {
@@ -471,7 +470,7 @@ if (floorState == genState.complete ) {
 		slotCheck += 30;
 	}
 	show_debug_message("slot Index is "+string(slotCheck))
-	if ((evilFloor || slotCheck >= 80 )) {
+	if ((evilFloor || slotCheck >= 85)) {
 		var slotFlag = false;
 		slotIndex = irandom(array_length(bossDoorArray)-1);
 		while (slotIndex == pureIndex || slotIndex == bossIndex || slotIndex == itemIndex || slotIndex == confluxIndex || slotIndex == ritualIndex || slotIndex == arenaIndex || slotIndex == runeIndex || slotIndex == shopIndex) {

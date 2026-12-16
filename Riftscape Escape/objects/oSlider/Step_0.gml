@@ -8,5 +8,5 @@ if (instance_exists(child)) {
 }
 if (!display) {
 	instance_destroy(child)
-	instance_destroy(id);
+	//instance_destroy(id);
 }

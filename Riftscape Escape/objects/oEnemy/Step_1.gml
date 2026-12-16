@@ -5,7 +5,6 @@ event_inherited();
 if (oPlayerManager.hasBossRune && !sub && !isBoss && !bossModApplied && !bossRuneChecked) {
 	var bossI = irandom_range(1, 100);
 	if (bossI > 95) {
-		isBoss = true;
 		bossMod(id)
 	}
 	bossRuneChecked = true;

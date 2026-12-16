@@ -170,7 +170,7 @@ if (hoveredItem != noone) {
 				var bonus = findItemRarity(hoveredItem);
 				luckBonus += bonus;
 				if (global.meta.roomLvl.ritual >= 3) { 
-					oPlayerManager.xpTotal += bonus*200+150;
+					oPlayerManager.xpTotal += bonus*200+50;
 				}
 			}
 		}

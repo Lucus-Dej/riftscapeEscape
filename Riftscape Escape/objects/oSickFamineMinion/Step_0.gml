@@ -12,12 +12,12 @@ if (dmgRefreshTime < 12) {
 if (mode != SICKLEMODE.recharging) {
 	if (global.inCombat) {
 		if (famPower > 0) {
-			famPower -= 0.1;
+			famPower -= 0.05;
 		}
 	} else {
 		passivePowerTimer--;
 		if (famPower > 0 && passivePowerTimer <= 0) {
-			famPower -= 1;
+			famPower -= 0.25;
 			passivePowerTimer = 12;
 		}
 	}

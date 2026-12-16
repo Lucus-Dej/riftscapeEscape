@@ -33,7 +33,7 @@ if (onStart && !used && !veribroseItem) {
 			spawnItem(newItem, other.id, other.RoomID);
 		} else {
 			var newItem = rollItem(true);
-			spawnItem(newItem, other.id, other.RoomID);
+			spawnItem(newItem, other.id, other.RoomID,,,,,other.isItemRoom);
 			
 		}
 		/*searchItem = true;

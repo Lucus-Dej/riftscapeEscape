@@ -1557,7 +1557,7 @@ function removeFromItemPool (_item) {
 		break;
 	}
 }
-function spawnItem(_item, _location, _rID, _allowDuplicating = false, _bossSearch = false, _xBoost = 0, _yBoost = 0) {
+function spawnItem(_item, _location, _rID, _allowDuplicating = false, _bossSearch = false, _xBoost = 0, _yBoost = 0, _isItemRoom = false) {
 	
 	if (_item != noone) {
 		var uniqueID = global.itemClearNum;
@@ -1567,6 +1567,7 @@ function spawnItem(_item, _location, _rID, _allowDuplicating = false, _bossSearc
 		var rare = findItemRarity(newItem.object_index)
 		newItem.rarity = rare;
 		newItem.clearID = uniqueID;
+		newItem.inItemRoom = _isItemRoom;
 		if (_bossSearch) {
 			newItem.clearElseOnDeath = true;
 			newItem.validForClear = true;

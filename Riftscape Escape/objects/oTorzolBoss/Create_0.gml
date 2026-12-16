@@ -48,7 +48,7 @@ move5rngRate = 0;
 
 baseXscale = 2;
 baseYscale = 2;
-isBoss = true;
+bossMod(id);
 if (global.difficulty >= 4) {
 	trueTorz = true;
 }

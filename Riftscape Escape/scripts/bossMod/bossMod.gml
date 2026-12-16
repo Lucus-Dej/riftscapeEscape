@@ -1,5 +1,10 @@
 function bossMod(_enem){
 	with _enem {
+		if (_enem.isBoss) {
+			return;
+		} else {
+			_enem.isBoss = true;
+		}
 		switch object_index {
 			case oEnemBat:
 			dmgMult = 2;
@@ -33,6 +38,14 @@ function bossMod(_enem){
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
+			case oEnemExplosiveBat:
+			dmgMult = 1.3;
+			speedMult = 1.3;
+			hpMult = 3;
+			cooldownMult = 2;
+			baseXscale += 1;
+			baseYscale += 1;
+			break;
 			case oEnemCaveSpider:
 			dmgMult = 1.3;
 			speedMult = 2;
@@ -50,26 +63,26 @@ function bossMod(_enem){
 			baseYscale += 1;
 			break;
 			case oEnemDesertBiter:
-			dmgMult = 1.3;
+			dmgMult = 2.3;
 			speedMult = 2
-			hpMult = 3;
+			hpMult = 2;
 			cooldownMult = 2;
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
 			case oEnemDesertWasp:
 			dmgMult = 1.1;
-			speedMult = 2
-			hpMult = 2;
+			speedMult = 0.7
+			hpMult = 3;
 			cooldownMult = 2.5;
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
 			
 			case oCavesStoneGolem:
-			dmgMult = 1.2;
+			dmgMult = 1.3;
 			speedMult = 1.2;
-			hpMult = 5.5;
+			hpMult = 4.5;
 			rageBreak *= hpMult*0.6;
 			baseXscale += 1;
 			baseYscale += 1;
@@ -77,7 +90,7 @@ function bossMod(_enem){
 			
 			case oEnemMiniMummy:
 			dmgMult = 2;
-			speedMult = 1.1;
+			speedMult = 1.3;
 			hpMult = 3;
 			cooldownMult = 2;
 			baseXscale += 1;
@@ -85,10 +98,10 @@ function bossMod(_enem){
 			break;
 			
 			case oWastelandFireSpirit:
-			hpMult = 3;
-			cooldownMult = 3;
+			hpMult = 2;
+			cooldownMult = 2;
 			speedMult = 1.5;
-			dmgMult =  1.5;
+			dmgMult =  2;
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
@@ -105,7 +118,7 @@ function bossMod(_enem){
 			case oEnemMotherCaveSpider:
 			dmgMult = 2;
 			speedMult = 1.7;
-			hpMult = 4.1;
+			hpMult = 3.1;
 			count *= 2;
 			baseXscale += 1;
 			baseYscale += 1;
@@ -125,20 +138,23 @@ function bossMod(_enem){
 			case oEnemBigBat:
 			dmgMult = 2;
 			speedMult = 2.5;
-			hpMult = 4;
-			cooldownMult = 4;
+			hpMult = 3;
+			cooldownMult = 2;
 			baseXscale += 2;
 			baseYscale += 2;
 			break;
 			
 			case oWastelandBurner:
-			dmgMult = 2;
-			speedMult = 2;
+			dmgMult = 4;
+			speedMult = 1.2;
+			baseXscale += 1.5;
+			baseYscale += 1.5;
 			break;
 			
 			case oWastelandSpitter:
 			dmgMult = 1.2;
 			hpMult = 5;
+			speedMult = 1.2;
 			cooldownMult = 3;
 			baseXscale += 1.5;
 			baseYscale += 1.5
@@ -146,19 +162,28 @@ function bossMod(_enem){
 			
 			case oEnemSandSniper:
 			dmgMult = 1.5;
-			speedMult = 1.4;
-			hpMult = 5;
+			speedMult = 1.8;
+			hpMult = 3;
 			cooldownMult = 3;
 			baseXscale += 1.5;
 			baseYscale += 1.5;
 			break;
 			
+			case oEnemTurret:
+			dmgMult = 2;
+			speedMult = 1.8;
+			hpMult = 3;
+			cooldownMult = 2;
+			baseXscale += 1;
+			baseYscale += 1;
+			break;
+			
 			case oEnemBig:
 			baseXscale += 2;
 			baseYscale += 2;
-			dmgMult = 1;
+			dmgMult = 2;
 			speedMult = 1.1;
-			hpMult = 4.5;
+			hpMult = 3;
 			cooldownMult = 2;
 			break;
 			
@@ -171,7 +196,7 @@ function bossMod(_enem){
 			break;
 			
 			case oBoss:
-			hpMult = 2;
+			hpMult = 1.7;
 			dmgMult = 1.2;
 			cooldownMult = 2;
 			phasePoint1 *= hpMult;
@@ -180,17 +205,17 @@ function bossMod(_enem){
 			break;
 			
 			case oBoss2:
-			hpMult = 3;
-			dmgMult = 1.2;
-			cooldownMult = 1.4;
+			hpMult = 2.4;
+			dmgMult = 1.1;
+			cooldownMult = 1.7;
 			phasePoint1 *= hpMult;
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
 			
 			case oBoss3:
-			hpMult = 3.5;
-			dmgMult = 1.25;
+			hpMult = 2.5;
+			dmgMult = 1.3;
 			phasePoint1 *= hpMult;
 			cooldownMult = 2;
 			break;
@@ -205,27 +230,27 @@ function bossMod(_enem){
 			break;
 			
 			case oMiniBoss:
-			hpMult = 2;
+			hpMult = 1.3;
 			dmgMult = 1.3;
 			cooldownMult = 3.6;
-			speedMult = 1.3;
+			speedMult = 1.4;
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
 			
 			case oMiniBoss2:
-			hpMult = 1.3;
-			dmgMult = 1.3;
-			cooldownMult = 2;
-			speedMult = 1.2;
+			hpMult = 1.5;
+			dmgMult = 1.35;
+			cooldownMult = 2.2;
+			speedMult = 1.1;
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
 			
 			case oMiniBoss3:
-			hpMult = 2;
-			dmgMult = 1.5;
-			cooldownMult = 1.4;
+			hpMult = 1.7;
+			dmgMult = 2.3;
+			cooldownMult = 1.2;
 			phasePoint1 *= hpMult;
 			baseXscale += 1;
 			baseYscale += 1;
@@ -293,7 +318,7 @@ function bossMod(_enem){
 			break;
 			
 			case oRifterDrone:
-			hpMult = 10;
+			hpMult = 7;
 			dmgMult = 2;
 			speedMult = 2;
 			cooldownMult = 1.5;
@@ -308,6 +333,25 @@ function bossMod(_enem){
 			baseXscale += 1;
 			baseYscale += 1;
 			break;
+			
+			case oEnemLibraryExplosivneBook:
+			hpMult = 2;
+			dmgMult = 2;
+			speedMult = 2;
+			cooldownMult = 1.5;
+			baseXscale += 1;
+			baseYscale += 1;
+			break;
+			
+			case oEnemLibraryPaperGunner:
+			hpMult = 2;
+			dmgMult = 2;
+			speedMult = 0.8;
+			cooldownMult = 1.2;
+			baseXscale += 1;
+			baseYscale += 1;
+			break;
+			
 			case oEnemLibraryFatedSoul:
 			hpMult = 3;
 			dmgMult = 2;

@@ -10,7 +10,14 @@ if (array_length(spawnArray) >= 6 && !instance_exists(oEnemy) && !finished) {
 	displayDuration = 240;
 	disText = "Wonderful. Interact with a talisman to channel my boon.";
 	finished = true;
-	unpowerDoor(RoomID);
+	with (oRoomManager) {
+		if (RoomID == other.RoomID) {
+			revealFlag = true;
+			discovered = true;
+			unpowerDoor(RoomID, true)
+			//hinted = true;
+		}
+	}
 	endOfCombatCheck()
 	powerTorzol();
 	with (oGhostBarrier) {

@@ -5,7 +5,6 @@ for (var i = 0; i < bossNum; i++) {
 
 	spawn = instance_create_layer(target.x, target.y, "Instances", boss);
 	array_push(manager.spawnArray, spawn);
-	spawn.isBoss = true;
 
 	bossMod(spawn);
 	spawn.xp = 0;

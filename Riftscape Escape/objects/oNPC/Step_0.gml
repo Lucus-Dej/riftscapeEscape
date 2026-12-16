@@ -13,6 +13,17 @@ if (instance_exists(oTruePlayer) && !instance_exists(oEnemy)) {
 		}
 		if (index >= array_length(dialArray)) {
 			newToSay = false;
+			if (canEndRoom && !endedRoom) {
+				with (oRoomManager) {
+					if (RoomID == other.RoomID) {
+						revealFlag = true;
+						discovered = true;
+						unpowerDoor(RoomID, true)
+						//hinted = true;
+					}
+				}
+			}
+			
 		}
 	} 
 } else {

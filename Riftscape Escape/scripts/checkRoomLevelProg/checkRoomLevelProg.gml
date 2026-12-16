@@ -15,7 +15,7 @@ function checkRoomLevelProg(_room){
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.runeProgressed >= 100 && global.meta.challenges.slainVeri) {
+			if (global.lifestats.runeProgressed >= 100) {
 				global.meta.roomLvl.rune = 3;
 			}
 			break;
@@ -38,7 +38,7 @@ function checkRoomLevelProg(_room){
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.shopProgressedProgressed >= 500 && global.meta.challenges.slainAlextra) {
+			if (global.lifestats.shopProgressedProgressed >= 500) {
 				global.meta.roomLvl.shop = 3;
 			}
 			break;
@@ -49,19 +49,19 @@ function checkRoomLevelProg(_room){
 		case "arena":
 		switch (global.meta.roomLvl.arena) {
 			case 0: // testing to get to first upgrade
-			if (global.lifestats.arenaProgressed >= 1000) {
+			if (global.lifestats.arenaProgressed >= 10) {
 				global.meta.roomLvl.arena = 1;
 			}
 			break;
 			
 			case 1: // testing to get to second upgrade
-			if (global.lifestats.arenaProgressed >= 2500) {
+			if (global.lifestats.arenaProgressed >= 25) {
 				global.meta.roomLvl.arena = 2;
 			}
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.arenaProgressed >= 5000 && global.meta.challenges.slainSifter) {
+			if (global.lifestats.arenaProgressed >= 50) {
 				global.meta.roomLvl.arena = 3;
 			}
 			break;
@@ -84,7 +84,7 @@ function checkRoomLevelProg(_room){
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.ritualProgressed >= 100 && global.meta.challenges.slainKrost) {
+			if (global.lifestats.ritualProgressed >= 100) {
 				global.meta.roomLvl.ritual = 3;
 			}
 			break;
@@ -107,7 +107,7 @@ function checkRoomLevelProg(_room){
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.purificationProgressed >= 100 && global.meta.challenges.slainTorzol) {
+			if (global.lifestats.purificationProgressed >= 100) {
 				global.meta.roomLvl.pure = 3;
 			}
 			break;
@@ -130,7 +130,7 @@ function checkRoomLevelProg(_room){
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.slotsProgressed >= 100 && global.meta.challenges.slainVirst) {
+			if (global.lifestats.slotsProgressed >= 100) {
 				global.meta.roomLvl.slots = 3;
 			}
 			break;

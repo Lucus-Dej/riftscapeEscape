@@ -9,6 +9,9 @@ click = function () {
 	
 	case 1: // queue difficulty question. 
 	//room_goto(hordeSurvival);
+	if (oSettingManager.drawRoomProgress || oSettingManager.drawChallenge) {
+		exit;
+	}
 	with (oButtonStartMenu) {
 		instance_deactivate_object(self)
 	}
@@ -20,14 +23,41 @@ click = function () {
 	layer_set_visible("Assets_1", false)
 	break;
 	
-	case 2: // settings
+	case 2: // room menu stuff
+	if (oSettingManager.drawRoomProgress || oSettingManager.drawChallenge) {
+		exit;
+	}
+	with (oButtonStartMenu) {
+	    instance_deactivate_object(self);
+	}
+
+	if (room != startScreen) {
+	    instance_deactivate_object(oButtonLevel);
+	}
+
+	with (oSlider) {
+	    display = false;
+	}
+
+	layer_set_visible("Assets_1", false);
+
+
+	
+	oSettingManager.roomMenu.activeIndex = -1;
+	oSettingManager.drawRoomProgress = true;
 	break;
 	
 	case 3: // quit game
+	if (oSettingManager.drawRoomProgress || oSettingManager.drawChallenge) {
+		exit;
+	}
 	endGameAndSave();
 	break;
 	
 	case 4: // apply settings audio
+	if (oSettingManager.drawRoomProgress || oSettingManager.drawChallenge) {
+		exit;
+	}
 	show_debug_message("trying to do music")
 	editVolumeMusic();
 	editVolumeSFX();
@@ -35,6 +65,9 @@ click = function () {
 	break;
 	
 	case 5: // return to main settings
+	if (oSettingManager.drawRoomProgress || oSettingManager.drawChallenge) {
+		exit;
+	}
 	with (oPauseManager) {
 		instance_destroy(musicSlider);
 		instance_destroy(sfxSlider);
@@ -46,10 +79,16 @@ click = function () {
 	break;
 	
 	case 6: // start tutorial
+	if (oSettingManager.drawRoomProgress || oSettingManager.drawChallenge) {
+		exit;
+	}
 	room_goto(tutorial)
 	break;
 	
 	case 7: // show challenges
+	if (oSettingManager.drawRoomProgress || oSettingManager.drawChallenge) {
+		exit;
+	}
 	with (oButtonStartMenu) {
 		instance_deactivate_object(self)
 	}
@@ -82,11 +121,14 @@ click = function () {
 	
 	case 8: // return to menu
 	instance_activate_object(oButtonStartMenu)
-	with (oSlider) {
-		display = true;
-	}
+	show_debug_message("AHHHHH")
+	startMenuUnlockSliders()
 	layer_set_visible("Assets_1", true)
 	oSettingManager.drawChallenge = false;
+	oSettingManager.drawRoomProgress = false;
+	if (instance_exists(oSettingManager.roomMenu.returnButton)) {
+		instance_destroy(oSettingManager.roomMenu.returnButton);
+	}
 	deleteChallengeMenu();
 	break;
 	

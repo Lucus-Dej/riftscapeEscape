@@ -1,4 +1,5 @@
 shopItem = false;
+inItemRoom = false;
 shopLimit = 0;
 addToInv = true;
 validForReroll = true;

@@ -8,7 +8,6 @@ if (existance <= 0) {
 	}
 	if (bossEgg) {
 		enem.xp *= 2.5;
-		enem.isBoss = true;
 		bossMod(enem);
 	}
 	if (room == tutorial) {
