@@ -43,7 +43,7 @@ if (oItemManager.hasFireCharm) {
 if (oItemManager.hasLightningCharm) {
 	var i = irandom_range(1, 40) + global.playerTime*0.6;
 	if (i >= 40) {
-		chainLightningAt(damage, id, 64+global.playerReality*16+sprite_width , false)
+		chainLightningAt(global.playerDamage, id, 64+global.playerReality*16+sprite_width , false)
 	}
 }
 

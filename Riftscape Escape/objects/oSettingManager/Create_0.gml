@@ -628,7 +628,7 @@ roomProgressMenu = {
 	rune: {
 		howTo: "Rune Items Skipped: ",
 		title: "Rune Room",
-		threshHolds: [25, 50, 100],
+		threshHolds: [15, 30, 60],
 		tier: global.meta.roomLvl.rune,
 		amount: global.lifestats.runeProgressed,
 		descs: ["Runes Grant 5% XP Multiplier", "Three Extra Runes Spawn", "Can Grab Up To Two Runes"],
@@ -731,8 +731,11 @@ for (var i = maxChallenges; i > 0; i--) {
 	}
 	
 }
-
-
+var rmArray = ["rune", "pure", "shop", "slots", "ritual", "arena"];
+for (var i = 0; i < 6; i++) {
+	var rm = rmArray[i];
+	checkRoomLevelProg(rm);
+}
 function quickRestart() {
 	room_goto(hordeSurvival);
 	instance_destroy(oLightManager);
