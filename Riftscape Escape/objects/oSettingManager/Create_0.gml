@@ -637,7 +637,7 @@ roomProgressMenu = {
 	pure: {
 		howTo: "Health Sacrificed: ",
 		title: "Purification Chamber",
-		threshHolds: [25, 50, 100],
+		threshHolds: [10, 25, 50],
 		tier: global.meta.roomLvl.pure,
 		amount: global.lifestats.purificationProgressed,
 		descs: ["Can Hold Alt To Shatter Runes", "Can Interact With Focus Circles", "Purification Spikes Drain Less"],
