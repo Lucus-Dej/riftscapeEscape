@@ -14,7 +14,24 @@ if (instance_exists(oTruePlayer) && !instance_exists(oEnemy)) {
 				if (l > 0) {
 					var itm = oItemManager.itemList[l-1];
 					itemRemove(itm);
-					global.lifestats.ritualProgressed++;
+					switch (global.difficulty) {
+						case 1:
+						global.lifestats.ritualProgressed += 0.5;
+						break;
+		
+						case 2:
+						global.lifestats.ritualProgressed ++;
+						break;
+		
+						case 3:
+						global.lifestats.ritualProgressed += 1.5;
+						break;
+		
+						case 4:
+						global.lifestats.ritualProgressed += 2;
+						break
+					}
+					
 					checkRoomLevelProg("ritual");
 				}
 			}
@@ -25,8 +42,24 @@ if (instance_exists(oTruePlayer) && !instance_exists(oEnemy)) {
 			
 				case tipJarType.itemLuck:
 				if (oItemManager.luckBonus > 0) {
-					oItemManager.luckBonus -= 0.01;
-					global.lifestats.shopProgressed += 0.01;
+					oItemManager.luckBonus -= 0.02;
+					switch (global.difficulty) {
+						case 1:
+						global.lifestats.shopProgressed += 0.01;
+						break;
+		
+						case 2:
+						global.lifestats.shopProgressed += 0.02;
+						break;
+		
+						case 3:
+						global.lifestats.shopProgressed += 0.03;
+						break;
+		
+						case 4:
+						global.lifestats.shopProgressed += 0.05;
+						break
+					} 
 					checkRoomLevelProg("shop");
 				}
 				break;
@@ -34,15 +67,47 @@ if (instance_exists(oTruePlayer) && !instance_exists(oEnemy)) {
 				case tipJarType.maxHP:
 				if (global.healthPenalty > 0.1) {
 					global.healthPenalty -= 0.005;
-					global.lifestats.purificationProgressed += .005;
+					switch (global.difficulty) {
+						case 1:
+						global.lifestats.purificationProgressed += 0.002;
+						break;
+		
+						case 2:
+						global.lifestats.purificationProgressed += 0.005;
+						break;
+		
+						case 3:
+						global.lifestats.purificationProgressed += 0.0075;
+						break;
+		
+						case 4:
+						global.lifestats.purificationProgressed += 0.01;
+						break
+					}
 					checkRoomLevelProg("pure");
 				}
 				break;
 			
 				case tipJarType.xpMult:
 				if (oPlayerManager.xpMult > 0.1) {
-					oPlayerManager.xpMult -= 0.01;
-					global.lifestats.arenaProgressed += 0.01;
+					oPlayerManager.xpMult -= 0.02;
+					switch (global.difficulty) {
+						case 1:
+						global.lifestats.arenaProgressed += 0.01;
+						break;
+		
+						case 2:
+						global.lifestats.arenaProgressed += 0.02;
+						break;
+		
+						case 3:
+						global.lifestats.arenaProgressed += 0.03;
+						break;
+		
+						case 4:
+						global.lifestats.arenaProgressed += 0.05;
+						break
+					}
 					checkRoomLevelProg("arena");
 				}
 				break;

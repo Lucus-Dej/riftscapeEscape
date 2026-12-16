@@ -635,7 +635,7 @@ roomProgressMenu = {
 	},
 	
 	pure: {
-		howTo: "Health Sacrificed: ",
+		howTo: "Max Health Percent Sacrificed: ",
 		title: "Purification Chamber",
 		threshHolds: [10, 25, 50],
 		tier: global.meta.roomLvl.pure,

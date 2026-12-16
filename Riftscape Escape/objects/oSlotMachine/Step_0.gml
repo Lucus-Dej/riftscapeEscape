@@ -38,7 +38,23 @@ if (instance_exists(oTruePlayer)) {
 			} else {
 				exploded = true;
 				sprite_index = sSlotMachineExploded;
-				global.lifestats.slotsProgressed++;
+				switch (global.difficulty) {
+					case 1:
+					global.lifestats.slotsProgressed += 0.5;
+					break;
+		
+					case 2:
+					global.lifestats.slotsProgressed++;
+					break;
+		
+					case 3:
+					global.lifestats.slotsProgressed += 1.5;
+					break;
+		
+					case 4:
+					global.lifestats.slotsProgressed += 2;
+					break
+				}
 				checkRoomLevelProg("slots");
 				doSlotEffect(id);
 			}

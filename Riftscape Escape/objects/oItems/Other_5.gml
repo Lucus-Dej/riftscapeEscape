@@ -21,6 +21,23 @@ if (shopItem) {
 	refreshItem(rar, object_index);
 }
 if (runeSourced) {
-	global.lifestats.runeProgressed++;
+	switch (global.difficulty) {
+		case 1:
+		global.lifestats.runeProgressed += 0.5;
+		break;
+		
+		case 2:
+		global.lifestats.runeProgressed++;
+		break;
+		
+		case 3:
+		global.lifestats.runeProgressed += 1.5;
+		break;
+		
+		case 4:
+		global.lifestats.runeProgressed += 2;
+		break
+	} 
+	
 	checkRoomLevelProg("rune");
 }
