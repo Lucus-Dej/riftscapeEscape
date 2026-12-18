@@ -637,7 +637,7 @@ roomProgressMenu = {
 	pure: {
 		howTo: "Max Health Percent Sacrificed: ",
 		title: "Purification Chamber",
-		threshHolds: [10, 25, 50],
+		threshHolds: [6, 12, 24],
 		tier: global.meta.roomLvl.pure,
 		amount: global.lifestats.purificationProgressed,
 		descs: ["Can Hold Alt To Shatter Runes", "Can Interact With Focus Circles", "Purification Spikes Drain Less"],
@@ -664,7 +664,7 @@ roomProgressMenu = {
 	shop: {
 		howTo: "Item Luck Sacrificed: ",
 		title: "Shop Room",
-		threshHolds: [50, 100, 250],
+		threshHolds: [60, 120, 240],
 		tier: global.meta.roomLvl.shop,
 		amount: global.lifestats.shopProgressed,
 		descs: ["Minimum Luck Reduced to -6", "Expanded Shop Offers", "Can Reroll The Shop Once"],
@@ -673,7 +673,7 @@ roomProgressMenu = {
 	arena: {
 		howTo: "XP Multiplier Sacrificed: ",
 		title: "Arena Room",
-		threshHolds: [10, 25, 50],
+		threshHolds: [8, 16, 32],
 		tier: global.meta.roomLvl.arena,
 		amount: global.lifestats.arenaProgressed,
 		descs: ["Optional Encore Waves", "Better Powerups", "More Reward Choices"],

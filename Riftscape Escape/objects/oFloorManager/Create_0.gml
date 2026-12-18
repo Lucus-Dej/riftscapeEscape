@@ -1,4 +1,5 @@
 level = 1;
+veriRuneCheck = false;
 challengeDoorID = -2;
 retryCount = 0;
 doorList = ds_list_create();

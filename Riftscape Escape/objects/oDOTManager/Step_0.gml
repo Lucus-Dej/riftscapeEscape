@@ -8,6 +8,21 @@ if (array_length(dotArray) > 0) {
 		dot.time++;
 		if (dot.time >= dot.delay) {
 			if (dot.target.object_index == oTruePlayer) {
+				if (dot.type == dotType.ice) {
+					var f = array_get_index(oTruePlayer.slowTargetArray, other.object_index)
+					if (f == -1) {
+						array_push(oTruePlayer.slowArray,dot.damage*(dot.ticks*dot.delay)*0.25);
+						show_debug_message("SLOW IS: "+string(dot.damage*(dot.ticks*dot.delay)*0.2))
+						array_push(oTruePlayer.slowTargetArray, dot.source)
+						array_push(oTruePlayer.slowTimerArray,  dot.ticks*dot.delay);
+						array_push(oTruePlayer.slowMaxTimerArray, dot.ticks*dot.delay);
+					} else {
+						slowArray[f] = 90;
+						slowTimerArray[f] = dot.ticks*dot.delay;
+						slowMaxTimerArray[f] = dot.ticks*dot.delay;
+					}
+				}
+				
 				if (dot.type == dotType.poison && oItemManager.hasAntidote) {
 					dot.ticks--;
 					dot.time =0;
@@ -99,7 +114,6 @@ if (array_length(dotArray) > 0) {
 							
 							
 						}
-						show_debug_message(string(dmgType)+string(dot.type));
 						if (dot.type == dotType.ice && instance_exists(dot.target)) {
 							with (dot.target) {
 								if (array_get_index(slowTargetArray, dot.source) == -1) {

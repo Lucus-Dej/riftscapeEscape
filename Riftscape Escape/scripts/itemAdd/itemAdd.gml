@@ -437,6 +437,34 @@ function itemAdd(_item, _addToInventory = true){
 				instance_destroy();
 			}
 		}
+		with (oRuneShopperFlag) {
+			if (!instance_exists(runeItem)) {
+				if (global.meta.roomLvl.shop > 1) {
+					bought = false;
+					price = 999;
+					runeItem = oFreeRuneItem;
+					price = 2;
+					var newItem = instance_create_layer(x, y, "Items", runeItem, {price: price, RoomID: 99})
+					newItem.shopItem = true;
+					newItem.validForReroll = false;
+				}
+			}
+		}
+		with (oWindowShopperFlag) {
+			if (!instance_exists(page)) {
+				if (global.meta.roomLvl.shop > 1) {
+					bought = false;
+					price = 999;
+					var i = irandom(array_length(oItemManager.pageArray)-1);
+					page = oItemManager.pageArray[i];
+					price = 2;
+					var newItem = instance_create_layer(x, y, "Items", page, {price: price, RoomID: 999})
+					newItem.shopItem = true;
+					newItem.validForReroll = false;
+				}
+
+			}
+		}
 		with (oShopSpawner) {
 			item = noone;
 			bought = false;

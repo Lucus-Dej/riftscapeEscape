@@ -362,7 +362,10 @@ function playerTakeDamage(_dmg, _type = damageType.basic, _source = noone, _igno
 		}
 		oTruePlayer.flash = 1.5;
 		oPlayerManager.tookDamage = true;
-		oPlayerManager.iframes = oPlayerManager.iframeTotal;
+		if (!_ignoreIframes) {
+			oPlayerManager.iframes = oPlayerManager.iframeTotal;
+		}
+		
 		if (oItemManager.hasPlasmaOrb && _type == damageType.contact) {
 			var orbCheck = irandom_range(1, 3);
 			if (orbCheck + global.playerTime*0.2 >= 3) {

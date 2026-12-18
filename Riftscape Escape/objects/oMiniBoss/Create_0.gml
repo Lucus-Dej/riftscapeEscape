@@ -1,12 +1,12 @@
 event_inherited();
 shoot_cooldown = irandom_range(10, 25);
-shoot_delay = 70;
+shoot_delay = 85;
 angle = 10;
 recoil_cooldown = 16;
 fire_duration = 6;
 fire_timer = fire_duration;
 recoil_timer = 0;
-enemyHP = 11;
+enemyHP = 8.2;
 enemSpeed = 2.6;
 baseSpeed = enemSpeed;
 base_enemSpeed = enemSpeed;
@@ -21,6 +21,6 @@ if (layer_get_name(layer) != "Flying") {
 }
 if (global.difficulty >= 4) {
 	damage = 16.5;
-	shoot_delay = 45;
+	shoot_delay = 65;
 	bullet_speed = 8;
 }

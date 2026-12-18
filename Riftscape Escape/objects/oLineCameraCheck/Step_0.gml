@@ -3,5 +3,8 @@ if (instance_exists(host)) {
 	y = host.y;
 	
 	//image_angle = host.image_angle;
-	image_xscale = point_distance(x, y, oMouseTracker.x, oMouseTracker.y)
+	var ang = point_direction(x, y, oMouseTracker.x, oMouseTracker.y);
+	var extX = x + lengthdir_x(2500, ang);
+	var extY = y + lengthdir_y(2500, ang)
+	image_xscale = point_distance(x, y, extX, extY)
 }

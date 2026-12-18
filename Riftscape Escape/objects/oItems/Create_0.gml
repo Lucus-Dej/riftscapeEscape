@@ -3,6 +3,7 @@ inItemRoom = false;
 shopLimit = 0;
 addToInv = true;
 validForReroll = true;
+validForRandom = true;
 if (global.meta.roomLvl.shop > 0) {
 	shopLimit = -6;
 }

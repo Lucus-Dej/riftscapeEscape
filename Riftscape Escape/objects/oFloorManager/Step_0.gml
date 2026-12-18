@@ -523,7 +523,7 @@ if (floorState == genState.complete ) {
 			}	
 		}
 		floorID = other.floorID;
-		diffPool = other.difficultyPool * random_range(0.9, 1.5);
+		diffPool = other.difficultyPool * random_range(0.8, 1.2);
 		if (global.difficulty == 1) {
 			diffPool *= 0.7;
 		} else if (global.difficulty >= 3) {
@@ -537,7 +537,7 @@ if (floorState == genState.complete ) {
 		
 			show_debug_message("JUST ADDED TO THE CHALLENGE POOL OF THIS ROOM: "+string(RoomID))
 			array_concat(enemArray, request.cArray);
-			diffPool *= 1.25;
+			diffPool *= 1.1;
 		}
 		event_user(1);
 		event_user(3);

@@ -24,9 +24,20 @@ vessel of abyss. runs at you, similar to spider AI. can dodge bullets once in a 
 
 
 tundra
-withered husk. incapable of moving without being looked at. while in sight, they sprint quickly. while out of sight, it produces a slow field.
-frostbitten spider. spider that slows the player and deals ice dot on hit. on death, becomes a frozen husk. 
-the husk can be shot to fire ice bullets that damage both player and enemy. 
+normal
+	withered husk. incapable of moving without being looked at. while in sight, they sprint quickly. while out of sight, it produces a slow field.
+	frostbitten spider. spider that slows the player and deals ice dot on hit. on death, becomes a frozen husk. 
+	the husk can be shot to fire ice bullets that damage both player and enemy. 
+	manifested fear. ghostly enemy that haunts the player up close, dealing a ramping blood dot. it must be looked at to stop it. 
+	crawling corpse. shambling enemy that deals a very damaging ice dot. 
+	warmth. walking torch that buffs nearby enemies. 
+	phantom. enemy that spawns in, screams, and runs at the player. if the player looks away by the time they arrive, the phantom explodes. otherwise, huge ice dot
+	
+	
+
+alextra:
+	summons clones
+	will dash at the player multiple times. has to be looked at to be stopped. maybe only audible?
 
 
 atlantis
@@ -38,9 +49,7 @@ atlantian corspe speeker. casts waves of bullets and summons zombies. if the pla
 
 
 plains
-floral trap. plant creature that tugs itself around the map. once in sight with the player, it fires large bullets. 
-vine connecters. creatures that by themselves dont do much. fire slowly, move slow, high hp, leave poison behind it. 
-if another vine connecter is nearby, they will link a wall of vine, slowing the player and dealing massive poison damage on contact. 
+
 
 
 

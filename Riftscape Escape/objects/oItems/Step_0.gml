@@ -7,7 +7,7 @@ if (oItemManager.hasBloodTranfusion) {
 }
 if (idleTime > 0) {
 	idleTime--;
-} else if (randomItem) {
+} else if (randomItem && validForRandom) {
 	var newitem = rollItem(false, itemSearchType.random, false);
 	if (newitem != undefined) {
 		var newPrice = findItemRarity(newitem)*3+2;

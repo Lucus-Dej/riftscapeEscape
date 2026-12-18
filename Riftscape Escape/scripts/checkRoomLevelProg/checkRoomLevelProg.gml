@@ -26,19 +26,19 @@ function checkRoomLevelProg(_room){
 		case "shop":
 			switch (global.meta.roomLvl.shop) {
 			case 0: // testing to get to first upgrade
-			if (global.lifestats.shopProgressed >= 50) {
+			if (global.lifestats.shopProgressed >= 60) {
 				global.meta.roomLvl.shop = 1;
 			}
 			break;
 			
 			case 1: // testing to get to second upgrade
-			if (global.lifestats.shopProgressed >= 100) {
+			if (global.lifestats.shopProgressed >= 120) {
 				global.meta.roomLvl.shop = 2;
 			}
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.shopProgressed >= 250) {
+			if (global.lifestats.shopProgressed >= 240) {
 				global.meta.roomLvl.shop = 3;
 			}
 			break;
@@ -49,19 +49,19 @@ function checkRoomLevelProg(_room){
 		case "arena":
 		switch (global.meta.roomLvl.arena) {
 			case 0: // testing to get to first upgrade
-			if (global.lifestats.arenaProgressed >= 10) {
+			if (global.lifestats.arenaProgressed >= 8) {
 				global.meta.roomLvl.arena = 1;
 			}
 			break;
 			
 			case 1: // testing to get to second upgrade
-			if (global.lifestats.arenaProgressed >= 25) {
+			if (global.lifestats.arenaProgressed >= 16) {
 				global.meta.roomLvl.arena = 2;
 			}
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.arenaProgressed >= 50) {
+			if (global.lifestats.arenaProgressed >= 32) {
 				global.meta.roomLvl.arena = 3;
 			}
 			break;
@@ -95,19 +95,19 @@ function checkRoomLevelProg(_room){
 		case "pure":
 		switch (global.meta.roomLvl.pure) {
 			case 0: // testing to get to first upgrade
-			if (global.lifestats.purificationProgressed >= 10) {
+			if (global.lifestats.purificationProgressed >= 6) {
 				global.meta.roomLvl.pure = 1;
 			}
 			break;
 			
 			case 1: // testing to get to second upgrade
-			if (global.lifestats.purificationProgressed >= 25) {
+			if (global.lifestats.purificationProgressed >= 12) {
 				global.meta.roomLvl.pure = 2;
 			}
 			break;
 			
 			case 2: // testing to get to third upgrade
-			if (global.lifestats.purificationProgressed >= 50) {
+			if (global.lifestats.purificationProgressed >= 24) {
 				global.meta.roomLvl.pure = 3;
 			}
 			break;

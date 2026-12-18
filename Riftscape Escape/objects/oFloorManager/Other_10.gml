@@ -36,7 +36,7 @@ if (floorState == genState.done && !floorCompleteFlag) {
 		audio_play_sound(aRoomClear, 2, false, global.sfxAudio);
 	}
 } 
-if (oPlayerManager.hasVeribroseRune && !floorCompleteFlag) {
+if (oPlayerManager.hasVeribroseRune && !veriRuneCheck) {
 	var check = true;
 	for (var i = 0; i < array_length(veribroseLockArray); i++) {
 		var rmMnger = veribroseLockArray[i];
@@ -47,7 +47,7 @@ if (oPlayerManager.hasVeribroseRune && !floorCompleteFlag) {
 		}
 	}
 	if (check) {
-		floorCompleteFlag = true;
+		veriRuneCheck = true;
 		audio_play_sound(aUnlock, 2, false, global.sfxAudio);
 		with (oGhostBarrier) {
 			if (veribroseRuneLocked && awaitingUnlock) {

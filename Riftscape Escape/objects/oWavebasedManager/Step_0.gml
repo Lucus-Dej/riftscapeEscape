@@ -46,6 +46,7 @@ if (state == waveState.spawning) {
 		if (RoomID == other.RoomID && levelReq <= other.wave) {
 			if (!active) {
 				active = true;
+				show_debug_message("TEST 1");
 				if (object_index == oEnemyTurretsRandSpawner) {
 					event_user(0);
 				}
@@ -88,7 +89,7 @@ if (state == waveState.spawning) {
 		with (oEnemyTurrets) {
 			if (RoomID == other.RoomID) {
 				if (active) {
-					show_debug_message("TEST 1");
+					
 					active = false;
 				}
 			}

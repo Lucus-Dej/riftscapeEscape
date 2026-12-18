@@ -31,12 +31,8 @@ if (instance_exists(oEnemy)) {
 if (global.playerInvis) {
 	realSpeed *= 1.4;
 }
-var trap = instance_place(x, y, oTurretDOT);
-if (trap != noone) {
-	if (trap.type == "ice") {
-		realSpeed *= 0.4;
-	}
-}
+realSpeed = (global.player_speed*slowMult);
+
 if (torzPower > 0) {
 	var maxSlow = 0.80;
 	var multiplier = 1 - maxSlow * (1 - exp(-torzPower * 0.12));
@@ -177,5 +173,6 @@ if (array_length(damageArray) > 0) {
 		}
 	}
 }
+
 
 	

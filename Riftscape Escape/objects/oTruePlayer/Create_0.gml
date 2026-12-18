@@ -1,5 +1,12 @@
 inEssenceHuskCircle = false;
 isLightExcluded = false;
+
+slowPenaltyPercent = 0;
+slowArray = [];
+slowTimerArray = [];
+slowMaxTimerArray = [];
+slowTargetArray = [];
+slowMult = 1;
 hsp = 0;
 vsp = 0;
 immuneToContactDmg = false;
