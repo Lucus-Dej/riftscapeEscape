@@ -34,5 +34,8 @@
     "path":"sprites/sEnemStart/sEnemStart.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "FORROOMCONSTRUCTION",
+  ],
   "visible":false,
 }

@@ -11,6 +11,9 @@ function deleteChallengeMenu(){
 		if (instance_exists(challengeMenu.hintBox)) {
 			instance_destroy(challengeMenu.hintBox);
 		}
+		if (instance_exists(challengeMenu.buyBox)) {
+			instance_destroy(challengeMenu.buyBox);
+		}
 		if (instance_exists(challengeMenu.returnButton)) {
 			instance_destroy(challengeMenu.returnButton);
 		}

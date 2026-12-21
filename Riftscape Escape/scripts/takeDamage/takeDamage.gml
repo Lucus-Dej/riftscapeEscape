@@ -61,9 +61,9 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 			}
 		}
 		if (oPlayerManager.lastDamaged != _source) {
-			 if (oItemManager.hasYang && oItemManager.yangDmgBonus < 10) {
+			 if (oItemManager.hasYang && oItemManager.yangDmgBonus < 32) {
 				 oItemManager.yangDmgBonus++;
-				oItemManager.effectiveYangBonus = sqrt(oItemManager.yangDmgBonus * 1.2) * 0.39;
+				oItemManager.effectiveYangBonus = sqrt(oItemManager.yangDmgBonus * 1.2) * 0.79;
 			}
 			if (oItemManager.hasYin) {
 				oItemManager.yinFireRateBonus = 0;

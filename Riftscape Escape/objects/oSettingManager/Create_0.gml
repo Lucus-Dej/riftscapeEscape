@@ -9,16 +9,22 @@ global.resW = 1280;
 global.gameSeconds = 0;
 global.gameMinutes = 0;
 global.gameHours = 0;
-
+enum dustBuyType {
+	roomUpgrades, 
+	upgrades
+}
 restartRunKey = keyboard_check(ord("L"));
 restartRunTime = 30;
 restartRunCurrent = 0;
 global.lifestats = {
 	xp: 0,
 	timePlayedInSeconds: 0,
+	
+	dust: 0,
 	coverBroken: 0,
 	simpleSkipped: 0,
 	enemKilledHoming: 0,
+	
 	
 	// room leveling stuff
 	slotsProgressed: 0,
@@ -28,6 +34,8 @@ global.lifestats = {
 	arenaProgressed: 0,
 	shopProgressed: 0,
 	confluxProgressed: 0,
+	
+	hintsBought: {},
 }
 queueEvilRuneAdd = false;
 extendRun = false;
@@ -159,9 +167,11 @@ global.meta = {
 		
 	}
 }
+
 //resetSave()
 loadGame()
 unlockChallenges()
+//calculateDustLevel(global.lifestats.dust)
 // challenge checking;
 if (global.meta.levels.unlockedLibrary || 
 	global.meta.levels.unlockedPlains || 
@@ -689,7 +699,7 @@ roomMenu = {
     roomData: roomProgressMenu,
     roomKeys: roomKey,
     roomCount: array_length(roomKey),
-
+	buyBox: noone,
     buttons: array_create(array_length(roomKey), noone),
     activeIndex: -1,
     infoBox: noone
@@ -706,15 +716,18 @@ challengeMenu = {
 	titleText: "??????",
 	currentImg: sBloodySkull,
 	hintText: "Find The Man In The Field. Slay Him",
+	
 	activeBox: noone,
 	imageBox: noone,
 	hintBox: noone,
+	buyBox: noone,
 	returnButton: noone,
+	
 	//completedCurrentChallenge: false,
 	visibleChallenges: 2,
 }
 maxScroll = (challengeMenu.challengeSize - challengeMenu.visibleChallenges) * challengeMenu.challengeSpacing;
-
+dustBox = noone;
 var tempUnsortedArray = [];
 array_copy(tempUnsortedArray, 0, challengeMenu.challengeKeys, 0, array_length(challengeMenu.challengeKeys))
 array_delete(challengeMenu.challengeKeys, 0, array_length(challengeMenu.challengeKeys));

@@ -11,3 +11,4 @@ target = noone;
 image_alpha = 0.7;
 targetFound = false;
 scale = sprite_width;
+inheritAng = 0;

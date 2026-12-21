@@ -1,0 +1,1 @@
+drawText = ": "+string(global.lifestats.dust);

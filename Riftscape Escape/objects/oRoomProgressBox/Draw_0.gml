@@ -24,12 +24,14 @@ if (doDraw != noone) {
 			draw_sprite_ext(sButtonLocked, 0, x, yStart, xScale, yScale, 0, c_white, 1)
 			draw_text_ext_transformed(x - string_width("LOCKED"), yStart-30, "LOCKED", 4, 1024, 2, 2, 0);
 		}
-		
-		
 	}
-	if (draw.tierNum > 0) {
-		//show_debug_message(draw.descs[draw.tierNum])
-	}
+	//var yStart = y+initYOffest+spacing*4;
+	//draw_sprite_ext(sButtonLevel, 0, x, yStart, 6, 1.5, 0, c_white, 1)
+	//if (global.lifestats.dust > 0) {
+	//	draw_text_ext_transformed(x - string_width(dustTxt), yStart-30, dustTxt, 4, 1024, 1, 1, 0);
+	//}
+	
+
 	//draw_text_ext_transformed(x - string_width(draw.title) * 0.75, y-sprite_height*0.2, draw.title, 4, 1024, 1.5, 1.5, 0);
 	//draw_text_ext_transformed(x - string_width(draw.title) * 0.75, y-sprite_height*0.2, draw.title, 4, 1024, 1.5, 1.5, 0);
 }

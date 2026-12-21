@@ -21,7 +21,9 @@ if (!enraged) {
 		}
 	}
 	if (instance_exists(laser) && !laser.targetFound) {
-		laser.image_angle = lerp(laser.image_angle, laserAng, 0.1);
+		var tempAng = laserAng;
+		
+		laser.inheritAng = lerp(laser.inheritAng, tempAng, 0.1);
 	}
 	if (!active && instance_exists(laser)) {
 		instance_destroy(laser)
@@ -34,11 +36,11 @@ if (!enraged) {
 			oPlayerManager.displayRuneDuration = 60;
 			if (keyboard_check(vk_space) && pressTimer <= 0) {
 				pressTimer = pressInt
-					laserAng -= 15;
+				laserAng -= 15;
 			}
 			if (keyboard_check(vk_alt) && pressTimer <= 0) {
 				pressTimer = pressInt
-					laserAng += 15;
+				laserAng += 15;
 			}
 		}
 	

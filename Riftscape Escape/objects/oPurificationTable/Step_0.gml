@@ -32,6 +32,5 @@ if (active) {
 		other.drawDuration = 60;
 		other.drawText = "The gift is yours. Use it well.";
 		other.active = false;
-		oItemManager.dustCount -= 12;
 	}
 }

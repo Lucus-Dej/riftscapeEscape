@@ -9,6 +9,7 @@ if (array_length(spawnArray) >= 6 && !instance_exists(oEnemy) && !finished) {
 	oItemManager.ritualRerollAvailable = true;
 	displayDuration = 240;
 	disText = "Wonderful. Interact with a talisman to channel my boon.";
+	consumableAdd(oDust)
 	finished = true;
 	with (oRoomManager) {
 		if (RoomID == other.RoomID) {

@@ -68,5 +68,8 @@
     "path":"sprites/sRoomTracker/sRoomTracker.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "FORROOMCONSTRUCTION",
+  ],
   "visible":true,
 }

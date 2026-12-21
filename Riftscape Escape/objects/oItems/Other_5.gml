@@ -16,7 +16,7 @@ if (instance_exists(oItemManager) && room != hordeSurvival && room != itemRoom &
 		array_push(oItemManager.donArray, object_index)
 	}
 }
-if (shopItem) {
+if (shopItem && validForReroll) {
 	var rar = findItemRarity(object_index);
 	refreshItem(rar, object_index);
 }

@@ -65,7 +65,7 @@ if (hasIceSoup && !iceSoupTriggered) {
 }
 if (chosenList == simpleItemList) {
 	if (oPlayerManager.hasBossDropRune) {
-		item = oDust;
+		item = oDustBig;
 	} else {
 		var i = irandom(ds_list_size(chosenList)-1);
 		item = chosenList[| i];

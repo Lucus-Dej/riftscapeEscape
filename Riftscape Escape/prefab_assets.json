@@ -1,0 +1,21 @@
+{
+  "Version": "1.0",
+  "assets": [
+    {
+      "export": 2,
+      "name": "oRoomManager"
+    },
+    {
+      "export": 2,
+      "name": "oEnemStart"
+    },
+    {
+      "export": 2,
+      "name": "oRoomClaimX"
+    },
+    {
+      "export": 2,
+      "name": "oRoomClaimY"
+    }
+  ]
+}

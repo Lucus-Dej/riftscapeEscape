@@ -92,7 +92,7 @@ if (hasGunpowder) {
 }
 if (hasStaticSocks && instance_exists(oTruePlayer)) {
 	if (oTruePlayer.runningTime > 30) {
-		var i = irandom_range(1, 26)+global.playerTime*0.6;
+		var i = irandom_range(1, 22)+global.playerTime*0.2;
 		if (i >= 26) {
 			//var nearEnems = ds_list_create(); 
 			//collision_circle_list(oTruePlayer.x, oTruePlayer.y, 56+global.playerReality*8, oEnemy, false, false, nearEnems, false);

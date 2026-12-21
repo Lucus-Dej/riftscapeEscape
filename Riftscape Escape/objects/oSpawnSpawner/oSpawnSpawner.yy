@@ -42,5 +42,8 @@
     "path":"sprites/sStartRoomConditionalGhost/sStartRoomConditionalGhost.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "FORROOMCONSTRUCTION",
+  ],
   "visible":false,
 }

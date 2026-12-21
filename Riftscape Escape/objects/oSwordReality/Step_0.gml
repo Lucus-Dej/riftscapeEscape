@@ -94,7 +94,7 @@ if (oItemManager.hasFireCharm) {
 if (oItemManager.hasLightningCharm) {
 	var i = irandom_range(1, 60) + global.playerTime*0.6;
 	if (i >= 60) {
-		chainLightningAt(damage, id, , false)
+		chainLightningAt(damage*0.3, id, , false)
 	}
 }
 if (oItemManager.hasBloodCharm) {

@@ -1,2 +1,2 @@
-img = sActionFIgure;
+img = sDust;
 index = 0;

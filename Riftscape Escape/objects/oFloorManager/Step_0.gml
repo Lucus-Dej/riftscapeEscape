@@ -260,7 +260,7 @@ if (floorState == genState.complete ) {
 		
 	
 	var runeIndex = 0;
-	var runeCheck = irandom_range(1, 100) + global.playerTime*0.75 + oItemManager.dustCount+global.specialRoomBonus.allRooms+global.specialRoomBonus.rune;
+	var runeCheck = irandom_range(1, 100) + global.playerTime*0.8 +global.specialRoomBonus.allRooms+global.specialRoomBonus.rune;
 	if (global.difficulty == 4) {
 		runeCheck += 10;
 	}

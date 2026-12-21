@@ -17,6 +17,6 @@ if (contactIframe <= 0 && !other.immuneToContactDmg) {
 	}
 }
 if (oItemManager.hasCrackedEgg && oPlayerManager.inOverhealth) {	
-	callDOT(id, 0.08, 6, 18, dotType.poison, other);
+	callDOT(id, 0.04, 6, 18, dotType.poison, other);
 }
 

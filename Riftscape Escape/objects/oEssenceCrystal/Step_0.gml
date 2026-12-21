@@ -14,7 +14,7 @@ if (oItemManager.hasFireCharm) {
 if (oItemManager.hasLightningCharm) {
 	var i = irandom_range(1, 40) + global.playerTime*0.6;
 	if (i >= 40) {
-		chainLightningAt(damage, id, , false)
+		chainLightningAt(damage*0.1, id, , false)
 	}
 }
 if (oPlayerManager.hasCrystalThought) {

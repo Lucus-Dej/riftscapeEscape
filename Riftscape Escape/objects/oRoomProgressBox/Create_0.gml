@@ -10,4 +10,6 @@ draw = {
 	percent: 0,
 	
 	descs: [],
+	key: "",
 }
+dustTxt = "Contribute Dust To Progress Room?";

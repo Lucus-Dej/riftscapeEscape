@@ -291,6 +291,7 @@ if (state == waveState.inBetween) {
 	if (wave >= waveLimit && isLimited) {
 		unpowerDoor(RoomID);
 		powerTorzol();
+		consumableAdd(oDust)
 		with (oGhostBarrier) {
 			if (RoomID == other.RoomID) {
 				revealNearbyRooms(id);

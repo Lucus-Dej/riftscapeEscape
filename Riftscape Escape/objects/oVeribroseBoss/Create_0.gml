@@ -1,7 +1,7 @@
 // Inherit the parent event
 event_inherited();
 RoomID = 1;
-enemyHP = 400;
+enemyHP = 520;
 healthTotal =  enemyHP;
 accel = 0;
 spawnPool = 350;
@@ -30,7 +30,7 @@ maxMazeMoves = 3;
 maxUnleashedMoves = 3;
 maxTotalMoves = 0;
 currentMaxMoves = 0;
-damage = 25;
+damage = 45;
 attack = 0;
 enemSpeed = 0.2//.55;
 baseSpeed = enemSpeed;
@@ -99,6 +99,6 @@ resetAttack = function() {
 	attack = 0;
 }
 if (global.difficulty >= 4) {
-	damage = 30;
+	damage = 55;
 	trueVirst = true;
 }

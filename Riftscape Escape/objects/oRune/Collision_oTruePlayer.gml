@@ -21,7 +21,7 @@ if (keyboard_check_pressed(vk_space) && object_index != oDullRune) {
 	}
 	array_push(oPlayerManager.activeRuneArray, object_index);
 	//array_delete(oPlayerManager.validRuneArray, host.runeIndex, 1);
-	oItemManager.dustCount++;
+	global.lifestats.dust += 3;
 	enableRune(object_index);
 	if (global.meta.roomLvl.rune > 0) {
 		oPlayerManager.xpMult += 0.05;

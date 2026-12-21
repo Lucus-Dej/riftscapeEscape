@@ -3,6 +3,7 @@ if (!instance_exists(host)) {
 	exit;
 }
 if (!targetFound) {
+	image_angle = inheritAng;
 	var dir = image_angle;
 	var dirX = x + lengthdir_x(1280, dir);
 	var dirY = y + lengthdir_y(1280, dir);

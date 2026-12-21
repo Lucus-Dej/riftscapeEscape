@@ -40,6 +40,7 @@ if (drawChallenge) {
 	challengeMenu.scrollTarget = clamp(challengeMenu.scrollTarget, 320, maxScroll);
 	challengeMenu.scrollPosition += (challengeMenu.scrollTarget - challengeMenu.scrollPosition) * 0.2;
 }
+
 if (drawChallenge && array_length(global.metaChallengeArray.textBoxArray) > 0) {
 	if (!instance_exists(challengeMenu.returnButton)) {
 		challengeMenu.returnButton = instance_create_layer(display_get_gui_width()*0.275, 64, "Instances", oButtonStartMenu, 
@@ -58,6 +59,7 @@ if (drawChallenge && array_length(global.metaChallengeArray.textBoxArray) > 0) {
 		//textBox.y = 160 - (i*-96)
 
 	}
+	
 	if (instance_exists(challengeMenu.activeBox)) {
 		var currentIndex = challengeMenu.activeBox.buttonID;
 		var key = challengeMenu.challengeKeys[currentIndex];
@@ -82,7 +84,7 @@ if (drawChallenge && array_length(global.metaChallengeArray.textBoxArray) > 0) {
 		} else {
 			var txt = "";
 			var newSpr = sButtonLevel;
-			if (global.meta.challenges[$ key]) {
+			if (global.meta.challenges[$ key] || variable_struct_exists(global.lifestats.hintsBought, key)) {
 			    txt = challenge.desc;
 				newSpr = sChallengeTextbox;
 			} else {
@@ -91,12 +93,23 @@ if (drawChallenge && array_length(global.metaChallengeArray.textBoxArray) > 0) {
 			challengeMenu.hintBox.drawText = txt;
 			//challengeMenu.hintBox.sprite_index = newSpr;
 		}
+		if (!variable_struct_exists(global.lifestats.hintsBought, key) && !global.meta.challenges[$ key]) {
+			if (!instance_exists(challengeMenu.buyBox)) {
+				challengeMenu.buyBox = instance_create_layer(display_get_gui_width()*0.75, display_get_gui_height()*0.9, "Instances", oChallengeMenuBuyHintBox, 
+				{image_xscale: 6, image_yscale: 1.5, key: key})
+			} else {
+				
+				//challengeMenu.hintBox.sprite_index = newSpr;
+			}
+		} else if (instance_exists(challengeMenu.buyBox)) {
+			instance_destroy(challengeMenu.buyBox)
+		}
 	}
 }
 if (drawRoomProgress) {
     var guiW = display_get_gui_width();
     var guiH = display_get_gui_height();
-
+	
 
     for (var i = 0; i < roomMenu.roomCount; i++) {
         if (!instance_exists(roomMenu.buttons[i])) {
@@ -125,14 +138,13 @@ if (drawRoomProgress) {
     }
 	
 	if (!instance_exists(roomMenu.returnButton)) {
-		roomMenu.returnButton = instance_create_layer(display_get_gui_width()*0.2, 64, "Instances", oButtonStartMenu, 
+		roomMenu.returnButton = instance_create_layer(display_get_gui_width()*0.275, 64, "Instances", oButtonStartMenu, 
 			{buttonID: 8, image_yscale: 1.5, image_xscale: 4})
 		roomMenu.returnButton.drawText = "RETURN"; 
 	}
 	
     // Check which room button is being hovered over
-    var hoveredIndex = -1;
-
+    
     for (var i = 0; i < roomMenu.roomCount; i++) {
         var button = roomMenu.buttons[i];
 
@@ -157,7 +169,7 @@ if (drawRoomProgress) {
         var roomName = string(key);
 
         roomName = currentRoom.title;
-
+		
         var tier = currentRoom.tier;
 		//show_debug_message(tier)
 		var currency = currentRoom.howTo + string(currentRoom.amount);
@@ -169,6 +181,7 @@ if (drawRoomProgress) {
             })
         }
 		with (roomMenu.infoBox) {
+			draw.key = key;
 			draw.title = roomName;
 			draw.tier = "Tier: "+string(tier);
 			draw.currency = currency;
@@ -183,6 +196,13 @@ if (drawRoomProgress) {
 				draw.percent = (currentRoom.amount/currentRoom.threshHolds[tier])*100
 			}
 			
+		}
+		if (!instance_exists(roomMenu.buyBox)) {
+			roomMenu.buyBox = instance_create_layer(display_get_gui_width()*0.7, display_get_gui_height()*0.8, "Instances", oChallengeMenuBuyHintBox, 
+			{image_xscale: 8.5, image_yscale: 1.5});
+			roomMenu.buyBox.dustType = dustBuyType.roomUpgrades;
+		} else {
+			roomMenu.buyBox.buyID = key;
 		}
 
     } else {
@@ -208,4 +228,11 @@ if (drawRoomProgress) {
     }
 
     roomMenu.activeIndex = -1;
+}
+if ((drawChallenge || drawRoomProgress)) {
+	if (!instance_exists(dustBox)) {
+		dustBox = instance_create_layer(display_get_gui_width()*0.1, display_get_gui_height()*0.07, "Instances", oMenuDustBox)
+	}
+} else if (instance_exists(dustBox)) {
+	instance_destroy(dustBox)
 }

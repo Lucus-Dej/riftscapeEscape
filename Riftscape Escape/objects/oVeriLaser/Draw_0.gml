@@ -2,6 +2,7 @@ if (oPlayerManager.hasFirstPRune) {
 	if (!instance_exists(oCamera)) {
 		exit;
 	}
+	
 	var dir = image_angle;
 
 	var matrix = matrix_build(x, y, 26, 90+oCamera.tilt*zTilt, 0, dir, 1, 1, 1);

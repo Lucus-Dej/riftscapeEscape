@@ -12,5 +12,12 @@ if (oPlayerManager.hasFirstPRune) {
 
 	matrix_set(matrix_world, matrix_build_identity());
 } else {
+	if (oItemManager.hasMetalDetector) {
+		draw_sprite_ext(sMetalDetectorAura, metalDetectorIndex, x, y, 2, 2, 0, c_white, 1);
+		metalDetectorIndex++;
+		if (metalDetectorIndex > 20) {
+			metalDetectorIndex -= 20;
+		}
+	}
 	draw_self();
 }

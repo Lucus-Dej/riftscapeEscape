@@ -508,9 +508,9 @@ if (inOverhealth) {
 	}
 	dodgeLifeBonus = 0;
 	overHealthSpeedBonus = (sqrt(global.playerEssence) * 0.85)*overhealthEffec;
-	overHealthBulletDelay = (sqrt(global.playerEssence)*0.45)*overhealthEffec;
-	overHealthDamageBuff = (sqrt(global.playerEssence)*0.09)*overhealthEffec;
-	overHealthCooldownBuff = (sqrt(global.playerEssence)*0.98)*overhealthEffec;
+	overHealthBulletDelay = (sqrt(global.playerEssence)*0.25)*overhealthEffec;
+	overHealthDamageBuff = (sqrt(global.playerEssence)*0.16)*overhealthEffec;
+	overHealthCooldownBuff = (sqrt(global.playerEssence)*0.87)*overhealthEffec;
 	global.player_health = 115;
 }
 if (inOverhealth && overhealthFlag) {

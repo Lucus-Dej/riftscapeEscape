@@ -3,20 +3,47 @@ function consumableAdd (_item) {
 		case oPowerUpConflux:
 		initConflux();
 		break;
+		case oDustSmall:
+		global.lifestats.dust += 0.95;
+		if (oItemManager.hasMetalDetector) {
+			global.lifestats.dust++;
+		}
+		break;
 		case oDust:
-		oItemManager.dustCount++;
+		global.lifestats.dust++;
+		if (oItemManager.hasMetalDetector) {
+			global.lifestats.dust++;
+		}
+		break;
+		case oDustBig:
+		global.lifestats.dust += 5;
+		if (oItemManager.hasMetalDetector) {
+			global.lifestats.dust++;
+		}
 		break;
 		case oPowerUpXP:
 		oPlayerManager.xpMult += 0.01;
+		if (oItemManager.hasMetalDetector) {
+			oPlayerManager.xpMult += 0.01;
+		}
 		break;
 		case oPowerUpXPHigh:
 		oPlayerManager.xpMult += 0.1;
+		if (oItemManager.hasMetalDetector) {
+			oPlayerManager.xpMult += 0.1;
+		}
 		break;
 		case oPowerUpLuck:
 		oItemManager.luckBonus += 0.15;
+		if (oItemManager.hasMetalDetector) {
+			oItemManager.luckBonus += 0.15;
+		}
 		break;
 		case oPowerUpLuckHigh:
 		oItemManager.luckBonus += 1;
+		if (oItemManager.hasMetalDetector) {
+			oItemManager.luckBonus += 1;
+		}
 		break;
 		case oPowerUpHP:
 		healPlayer((oPlayerManager.max_hp*0.1));
@@ -85,6 +112,12 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		
 		// rares
+		case oMetalDetector:
+		oItemManager.hasMetalDetector = true;
+		break;
+		case oBrokenMagnet:
+		oItemManager.hasBrokenMagnet = true;
+		break;
 		case oBottledLightning:
 		oItemManager.hasBottledLightning = true;
 		break;
@@ -259,11 +292,10 @@ function itemAdd(_item, _addToInventory = true){
 		oItemManager.hasMagnet = true;
 		break;
 		case oMetalOrb:
-		oPlayerManager.statBulletDebuff += 6;
+		oPlayerManager.statBulletDebuff += 3;
 		oItemManager.hasMetalOrb = true;
 		break;
 		case oMirrorShard:
-		oPlayerManager.statBulletDebuff += 6;
 		oItemManager.hasMirrorShard = true;
 		break;
 		case oReflectiveGem:
@@ -299,7 +331,7 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		case oElectricDartGun:
 		oItemManager.hasDartGun = true;
-		oPlayerManager.statBulletDebuff += 32;
+		oPlayerManager.statBulletDebuff += 26;
 		thoughtUp();
 		break;
 		case oSifterEssence:
@@ -372,11 +404,9 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		case oBrokenSnowglobe:
 		oItemManager.hasBrokenSnowglobe = true;
-		oPlayerManager.statBulletDebuff += 6;
 		break;
 		case oElectricKite:
 		oPlayerManager.canRich = true
-		oPlayerManager.statBulletDebuff += 12;
 		break;
 		case oPoorFingerPainting:
 		fateUp();
@@ -401,7 +431,7 @@ function itemAdd(_item, _addToInventory = true){
 		break;
 		case oUnstableEnergy:
 		oItemManager.hasUnstableEnergy = true;
-		oPlayerManager.statBulletDebuff += 12;
+		oPlayerManager.statBulletDebuff += 6;
 		break;
 		
 		// ultra
@@ -424,9 +454,9 @@ function itemAdd(_item, _addToInventory = true){
 		// weird stuff
 		case oFreeRuneItem:
 		if (array_length(oPlayerManager.validRuneArray) > 0) {
-			var r = irandom(array_length(oPlayerManager.validRuneArray)-1);
-			var rune = oPlayerManager.validRuneArray[r];
-			array_delete(oPlayerManager.validRuneArray, r, 1);
+			var e = irandom(array_length(oPlayerManager.validRuneArray)-1);
+			var rune = oPlayerManager.validRuneArray[e];
+			array_delete(oPlayerManager.validRuneArray, e, 1);
 			array_push(oPlayerManager.activeRuneArray, rune);
 			enableRune(rune);
 		}
@@ -444,9 +474,9 @@ function itemAdd(_item, _addToInventory = true){
 					price = 999;
 					runeItem = oFreeRuneItem;
 					price = 2;
-					var newItem = instance_create_layer(x, y, "Items", runeItem, {price: price, RoomID: 99})
-					newItem.shopItem = true;
-					newItem.validForReroll = false;
+					var newItem1 = instance_create_layer(x, y, "Items", runeItem, {price: price, RoomID: 99})
+					newItem1.shopItem = true;
+					newItem1.validForReroll = false;
 				}
 			}
 		}
@@ -458,9 +488,9 @@ function itemAdd(_item, _addToInventory = true){
 					var i = irandom(array_length(oItemManager.pageArray)-1);
 					page = oItemManager.pageArray[i];
 					price = 2;
-					var newItem = instance_create_layer(x, y, "Items", page, {price: price, RoomID: 999})
-					newItem.shopItem = true;
-					newItem.validForReroll = false;
+					var newItem2 = instance_create_layer(x, y, "Items", page, {price: price, RoomID: 999})
+					newItem2.shopItem = true;
+					newItem2.validForReroll = false;
 				}
 
 			}
@@ -472,8 +502,8 @@ function itemAdd(_item, _addToInventory = true){
 
 			item = rollItem(false, itemSearchType.basic,,10);
 			price = findItemRarity(item)*3+2;
-			var newItem = instance_create_layer(x, y, "Items", item, {price: price, RoomID: RoomID})
-			newItem.shopItem = true;
+			var newItem3 = instance_create_layer(x, y, "Items", item, {price: price, RoomID: RoomID})
+			newItem3.shopItem = true;
 		}
 		break;
 	}
@@ -499,7 +529,13 @@ function displayItemFunction(_item){
 		break;
 		
 		case oDust:
-		desc = "Dust: Does Nothing.";
+		desc = "Dust: Does Something.";
+		break;
+		case oDustSmall:
+		desc = "Dust: Does Something.";
+		break;
+		case oDustBig:
+		desc = "Dust: Does Something.";
 		break;
 		
 		// power ups:
@@ -542,6 +578,12 @@ function displayItemFunction(_item){
 		break;
 		
 		// rares
+		case oMetalDetector:
+		desc = "Metal Detector: Double The Strength Of Powerups";
+		break;
+		case oBrokenMagnet:
+		desc = "Broken Magnet: Increased Magnet Pull Range";
+		break;
 		case oBottledLightning:
 		desc = "Bottled Lightning: Killing Enemies With Lightning Damage Attracts Lightning";
 		break;
@@ -927,9 +969,6 @@ function itemRemove(_item, _removeFromInventory = true){
 		
 		switch (item) {
 			
-		case oDust:
-		oItemManager.dustCount--;
-		break;
 		// commons
 		case oBlueprint:
 		realityDown()
@@ -951,6 +990,12 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		
 		// rares
+		case oMetalDetector:
+		oItemManager.hasMetalDetector = false;
+		break;
+		case oBrokenMagnet:
+		oItemManager.hasBrokenMagnet = false;
+		break;
 		case oBottledLightning:
 		oItemManager.hasBottledLightning = false;
 		break;
@@ -1135,11 +1180,10 @@ function itemRemove(_item, _removeFromInventory = true){
 		oItemManager.hasMagnet = false;
 		break;
 		case oMetalOrb:
-		oPlayerManager.statBulletDebuff -= 6;
+		oPlayerManager.statBulletDebuff -= 3;
 		oItemManager.hasMetalOrb = false;
 		break;
 		case oMirrorShard:
-		oPlayerManager.statBulletDebuff -= 6;
 		oItemManager.hasMirrorShard = false;
 		break;
 		case oReflectiveGem:
@@ -1230,7 +1274,7 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		
 		case oElectricDartGun:
-		oPlayerManager.statBulletDebuff -= 32;
+		oPlayerManager.statBulletDebuff -= 26;
 		oItemManager.hasDartGun = false;
 		break;
 		case oHauntedGravestone:
@@ -1241,11 +1285,9 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		case oBrokenSnowglobe:
 		oItemManager.hasBrokenSnowglobe = false;
-		oPlayerManager.statBulletDebuff -= 6;
 		break;
 		case oElectricKite:
 		oPlayerManager.canRich = false
-		oPlayerManager.statBulletDebuff -= 12;
 		break;
 		case oPoorFingerPainting:
 		fateDown();
@@ -1273,7 +1315,7 @@ function itemRemove(_item, _removeFromInventory = true){
 		break;
 		case oUnstableEnergy:
 		oItemManager.hasUnstableEnergy = false;
-		oPlayerManager.statBulletDebuff -= 12;
+		oPlayerManager.statBulletDebuff -= 6;
 		break;
 		
 		
@@ -1329,6 +1371,10 @@ function itemRemove(_item, _removeFromInventory = true){
 	}
 }
 function refreshItem (_rairty, _item) {
+	if (_rairty == -1) {
+		return;
+	}
+	
 	ds_list_add(oItemManager.masterItemList, _item)
 	switch (_rairty) {
 		case 1:

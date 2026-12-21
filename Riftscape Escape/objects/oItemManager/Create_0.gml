@@ -65,6 +65,8 @@ rarity = 0;
 randomise();
 
 // rare passive
+hasMetalDetector = false;
+hasBrokenMagnet = false;
 hasRifterBloodSample = false;
 hasPropheticRune = false;
 hasBottledLightning = false;
@@ -114,9 +116,9 @@ ds_list_add(runeItemList, oBloodCharm, oPoisonCharm, oIceCharm, oLightningCharm,
 
 ds_list_add(simpleItemList, oBloodySkull, oPottedPlant, oDeformedBrain,oTornPainting,oBurntBook,oBlueprint);
 
-ds_list_add(commonItemList, oRadioactiveMaterial, oBottledLightning, oPocketCasino, oHarvestBook,
+ds_list_add(commonItemList, oBrokenMagnet, oRadioactiveMaterial, oBottledLightning, oPocketCasino, oHarvestBook,
 	oPropheticRune, oD2, oSmallSculpture, oBrokenBoomerang)
-ds_list_add(rareItemList, oRifterBloodSample, oPlasmaOrb, 
+ds_list_add(rareItemList, oMetalDetector, oRifterBloodSample, oPlasmaOrb, 
 	oAntidote, oWeightlessHourglass, oOilBarrel, oConductivityDummies,
 	oCrackedEgg, oBlackHoleCharge, oBrokenBloodVial, oImageOfYou, oDirtyMirror, oCriminalRecord);
 ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oStaticSocks,

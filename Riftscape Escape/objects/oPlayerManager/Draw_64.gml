@@ -257,7 +257,6 @@ if (array_length(activeRuneArray) > 0) {
 						array_delete(oPlayerManager.validRuneArray, runeIndex, 1);
 						array_push(oPlayerManager.activeRuneArray, tempRune);
 						enableRune(tempRune);
-						oItemManager.dustCount++;
 					}
 				}
 			} else {
@@ -268,7 +267,6 @@ if (array_length(activeRuneArray) > 0) {
 					array_delete(oPlayerManager.validRuneArray, runeIndex, 1);
 					array_push(oPlayerManager.activeRuneArray, tempRune);
 					enableRune(tempRune);
-					oItemManager.dustCount++;
 				}
 			}
 			audio_play_sound(aShatter, 1, false, global.sfxAudio)

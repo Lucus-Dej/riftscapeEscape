@@ -34,5 +34,8 @@
     "path":"sprites/sBoxY/sBoxY.yy",
   },
   "spriteMaskId":null,
+  "tags":[
+    "FORROOMCONSTRUCTION",
+  ],
   "visible":false,
 }

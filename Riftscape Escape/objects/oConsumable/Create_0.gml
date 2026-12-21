@@ -9,6 +9,7 @@ veribroseMark = false;
 displayDesc = false;
 existenceTime = 300;
 maxExistTime = existenceTime;
+metalDetectorIndex = 19;
 /*
 if (ds_list_find_index(oItemManager.rareItemList, object_index) != -1) {
     rarity = 1;

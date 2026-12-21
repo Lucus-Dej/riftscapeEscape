@@ -21,6 +21,7 @@ if (keyboard_check_pressed(vk_space)) {
 					//hinted = true;
 				}
 			}
+			consumableAdd(oDust)
 			instance_destroy();
 			removeFromItemPool(object_index)
 			oItemManager.itemsBought++;

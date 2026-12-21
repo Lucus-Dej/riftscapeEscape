@@ -9,6 +9,7 @@ if (prepped && !used) {
 	    other.y += sign(pushY) * push;
 	}
 	if (!used) {
+		consumableAdd(oDustSmall)
 		playerTakeDamage(1);
 		if (global.healthPenalty > 0.1) {
 			if (global.meta.roomLvl.pure > 2) {
