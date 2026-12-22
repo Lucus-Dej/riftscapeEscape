@@ -250,6 +250,7 @@ xpThreshdolds = [200];
 
 //rune stuff
 validRuneArray = [oWarRune, oDeathRune, oFamineRune, oPestRune, oBloodRune, oPowerUpRune, oBossRune, oTrapRune, oVeribroseRune, oVirstRune, oTorzolRune, oAlextraRune, oKrostRune, oSifterRune, oLifestealRune, oOverhealthRune, oBulletRangeRune, oBossDropRune, oExplosiveRune, oLuckRune, oXPReducedRune];
+spawnedRuneArray = [];
 activeRuneArray = [];
 hasWarRune = false;
 hasDeathRune = false;

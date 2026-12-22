@@ -258,3 +258,25 @@ function disableRune(_rune){
 		break;
 	}
 }
+	
+function searchAndSpawnRune(_posX, _posY, _caller) {
+	var rune = noone;
+	if (array_length(oPlayerManager.validRuneArray) > 0) {
+		show_debug_message("valid runes are: ", oPlayerManager.validRuneArray)
+		show_debug_message("spawned runes are: ", oPlayerManager.spawnedRuneArray)
+		var runeIndex = irandom(array_length(oPlayerManager.validRuneArray)-1);
+		var tempRune = oPlayerManager.validRuneArray[runeIndex];
+		rune = instance_create_layer(_posX, _posY, "Instances", tempRune);
+		show_debug_message(tempRune)
+		rune.host = _caller;
+		rune.index = runeIndex;
+		rune.RoomID = _caller.RoomID;
+		array_delete(oPlayerManager.validRuneArray, runeIndex, 1);
+		array_push(oPlayerManager.spawnedRuneArray, tempRune);
+	}
+	
+	if (rune == noone) {
+		rune = instance_create_layer(_posX, _posY, "Instances", oDullRune);
+	}
+	return rune;
+}

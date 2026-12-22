@@ -20,5 +20,3 @@ if (oPlayerManager.hasFirstPRune) {
 }
 
 shader_reset();
-if (instance_exists(laser))
-draw_text(x, y-128, laser.inheritAng)

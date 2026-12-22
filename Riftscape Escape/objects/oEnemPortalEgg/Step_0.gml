@@ -1,5 +1,5 @@
 existance--;
-if (existance <= 0) {
+if (existance <= 0 && instance_exists(Manager)) {
 	var enem = instance_create_layer(Spawner.x, Spawner.y, "Instances", enemHatchling);
 	enem.RoomID = RoomID;
 	enem.Manager = Manager;

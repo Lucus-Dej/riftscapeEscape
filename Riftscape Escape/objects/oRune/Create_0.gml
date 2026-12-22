@@ -6,3 +6,4 @@ active = false;
 activeDuration = 0;
 RoomID = -2;
 runeLives = oSettingManager.runeLivesLimit;
+grabbed = false;

@@ -19,6 +19,7 @@ if (keyboard_check_pressed(vk_space) && object_index != oDullRune) {
 			}
 		}
 	}
+	grabbed = true;
 	array_push(oPlayerManager.activeRuneArray, object_index);
 	//array_delete(oPlayerManager.validRuneArray, host.runeIndex, 1);
 	global.lifestats.dust += 3;
@@ -28,7 +29,7 @@ if (keyboard_check_pressed(vk_space) && object_index != oDullRune) {
 	}
 	with (oRuneSpawner) {
 		if (instance_exists(rune) && realRune && id != other.host) {
-			array_push(oPlayerManager.validRuneArray, rune.object_index);
+			//array_push(oPlayerManager.validRuneArray, rune.object_index);
 		}
 	}
 	with (oRune) {
