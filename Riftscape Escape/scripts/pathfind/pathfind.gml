@@ -1,12 +1,14 @@
 function pathfind(_grid, _target, _speed, _inst) {
 
-    if (!instance_exists(_target) || !instance_exists(_inst)) return false;
+    if (!instance_exists(_target) || !instance_exists(_inst)) {
+		return;
+	}
 	
 	if (_target == oTruePlayer && global.playerInvis) {
 		return false;
 	}
     searchPlayer();
-
+	
     with (_inst) {
 		path_end()
 	}
@@ -22,5 +24,5 @@ function pathfind(_grid, _target, _speed, _inst) {
         return true;
     }
 
-    return false;
+    return;
 }

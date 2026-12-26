@@ -42,8 +42,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sMinion",
-    "path":"sprites/sMinion/sMinion.yy",
+    "name":"sMinionFate",
+    "path":"sprites/sMinionFate/sMinionFate.yy",
   },
   "spriteMaskId":null,
   "visible":true,

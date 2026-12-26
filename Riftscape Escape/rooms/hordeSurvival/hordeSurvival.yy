@@ -369,6 +369,7 @@
     {"name":"inst_D341FC7","path":"rooms/hordeSurvival/hordeSurvival.yy",},
     {"name":"inst_2DC56FD4","path":"rooms/hordeSurvival/hordeSurvival.yy",},
     {"name":"inst_2559AD56","path":"rooms/hordeSurvival/hordeSurvival.yy",},
+    {"name":"inst_6B9A2C07","path":"rooms/hordeSurvival/hordeSurvival.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -829,7 +830,7 @@
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1536.0,"y":1152.0,},
         {"$GMRInstance":"v4","%Name":"inst_6DF6D485_1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6DF6D485_1","objectId":{"name":"oEnemStart","path":"objects/oEnemStart/oEnemStart.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEnemStart","path":"objects/oEnemStart/oEnemStart.yy",},"propertyId":{"name":"RoomID","path":"objects/oEnemStart/oEnemStart.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
-          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":2048.0,"y":1696.0,},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":2080.0,"y":1696.0,},
         {"$GMRInstance":"v4","%Name":"inst_5374ED1F1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5374ED1F1","objectId":{"name":"oEnemStart","path":"objects/oEnemStart/oEnemStart.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEnemStart","path":"objects/oEnemStart/oEnemStart.yy",},"propertyId":{"name":"RoomID","path":"objects/oEnemStart/oEnemStart.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1984.0,"y":2144.0,},
@@ -1139,6 +1140,9 @@
         {"$GMRInstance":"v4","%Name":"inst_D341FC7","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_D341FC7","objectId":{"name":"oRoomClaimY","path":"objects/oRoomClaimY/oRoomClaimY.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oRoomClaimY","path":"objects/oRoomClaimY/oRoomClaimY.yy",},"propertyId":{"name":"RoomID","path":"objects/oRoomClaimY/oRoomClaimY.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"3",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":3008.0,"y":3008.0,},
+        {"$GMRInstance":"v4","%Name":"inst_6B9A2C07","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6B9A2C07","objectId":{"name":"oEnemStart","path":"objects/oEnemStart/oEnemStart.yy",},"properties":[
+            {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oEnemStart","path":"objects/oEnemStart/oEnemStart.yy",},"propertyId":{"name":"RoomID","path":"objects/oEnemStart/oEnemStart.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
+          ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1536.0,"y":2240.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"Assets_1","assets":[
         {"$GMRTextItem":"v3","%Name":"text_6D2EE905","alignment":0,"charSpacing":0.0,"colour":4294967295,"fontId":{"name":"fLevels","path":"fonts/fLevels/fLevels.yy",},"frameH":0.0,"frameW":0.0,"frozen":false,"ignore":false,"inheritedItemId":null,"inheritItemSettings":false,"lineSpacing":0.0,"name":"text_6D2EE905","paragraphSpacing":0.0,"resourceType":"GMRTextItem","resourceVersion":"2.0","rotation":0.0,"scaleX":2.0,"scaleY":2.0,"text":"Survive As Long As You Can Below\r\nTravel Through The Portal To Begin","wrap":false,"x":1280.0,"y":256.0,},

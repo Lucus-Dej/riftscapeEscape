@@ -26,6 +26,8 @@ if (!maxHPSet) {
 		}
 		 enemyHP *= 1.05;
 	} 
+	var speedVar = random_range(0.8, 1.1)
+	enemSpeed *= speedVar;
 	baseSpeed = enemSpeed;
 	initalSpeed = enemSpeed;
 	maxHP =  enemyHP;

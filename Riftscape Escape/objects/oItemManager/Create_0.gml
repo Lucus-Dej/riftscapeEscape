@@ -120,8 +120,8 @@ ds_list_add(commonItemList, oBrokenMagnet, oRadioactiveMaterial, oBottledLightni
 	oPropheticRune, oD2, oSmallSculpture, oBrokenBoomerang)
 ds_list_add(rareItemList, oMetalDetector, oRifterBloodSample, oPlasmaOrb, 
 	oAntidote, oWeightlessHourglass, oOilBarrel, oConductivityDummies,
-	oCrackedEgg, oBlackHoleCharge, oBrokenBloodVial, oImageOfYou, oDirtyMirror, oCriminalRecord);
-ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oStaticSocks,
+	oCrackedEgg, oBlackHoleCharge, oBrokenBloodVial, oImageOfYou, oDirtyMirror);
+ds_list_add(powerfulItemList, oElementalVortex, oYin, oYang, oFreedom, oStaticSocks, oCriminalRecord,
 	oDeathBook, oMagnet, oBrainInAJar, oWhisperingCrystal, oBrokenSnowglobe, oMirrorShard);
 ds_list_add(mythicItemList, oCondensedRift, oPetrifiedHeart, oMolotov,  oTesseract, oBloodyGem, 
 oElectricKite, oGunpowder, oMetalOrb, oActionFigure);
@@ -157,7 +157,11 @@ if (global.meta.challenges.gotItemRifterBug) {
 if (global.meta.challenges.gotItemPiggyBank) {
 	ds_list_add(rareItemList, oPiggyBank);
 }
-if (global.meta.challenges.gotItemFoolsGold) {
+if (global.meta.challenges.gotItemFlipside) {
+	ds_list_add(rareItemList, oFlipsideBook);
+	array_push(pageArray, oFlipsidePage);
+}
+if (global.meta.challenges.gotItemFlipside) {
 	ds_list_add(rareItemList, oFoolsGold);
 	array_push(pageArray, oFoolsGoldPage);
 }

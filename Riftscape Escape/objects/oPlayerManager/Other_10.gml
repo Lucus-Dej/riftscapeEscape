@@ -58,7 +58,7 @@ dodgeState = DODGE_PHASE.locked;
 
 //crystal stuff
 initCrystal = false;
-crystalMax = 2500;
+crystalMax = 800;
 crystalCharge = crystalMax;
 crystalTotal = crystalMax;
 crystalCooldown = 100;
@@ -90,7 +90,7 @@ essenceMinionCount = 0;
 
 
 // fate circle stuff
-circleMax = 2250;
+circleMax = 600;
 initCircle = false;
 circleCharge = circleMax;
 circleTotal = circleMax;
@@ -106,7 +106,7 @@ hasCircleLife = false;
 hasCircleEssence = false;
 // mind husk
 initHusk = false;
-huskMax = 1600;
+huskMax = 1100;
 huskCharge = huskMax;
 huskTotal = huskMax;
 huskCooldown = 100;

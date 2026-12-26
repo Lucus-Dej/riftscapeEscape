@@ -12,7 +12,10 @@ global.roomStack = ds_stack_create();
 currentRequest = noone;
 doorTimer = 12;
 
-
+fakeRooms = [];
+validForLong = [];
+validForTall = [];
+validForNormal = [];
 
 enum genState {
 	idle, 
@@ -35,14 +38,14 @@ nextLevel = levelArray[startingIndex];
 initGenComplete = false;
 switch (room) {
 	case desert0:
-	changeTrack(desertTemples)
+	//changeTrack(desertTemples)
 	break;
 	
 	case d1:
-	changeTrack(aDesertTheme2)
+	//changeTrack(aDesertTheme2)
 	
 	case kingdom0:
-	changeTrack(aLongDrawnBreath)
+	//changeTrack(aLongDrawnBreath)
 	break;
 }
 floorCompleteFlag = false;

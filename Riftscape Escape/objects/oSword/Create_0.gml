@@ -28,7 +28,7 @@ if (oItemManager.hasIceCharm) {
 	}
 	
 }
-damage = global.playerDamage + oPlayerManager.swordDmgBonus + sqrt(global.playerEssence) * 0.45;
+damage = global.playerDamage*0.6 + oPlayerManager.swordDmgBonus + sqrt(global.playerEssence) * 0.45;
 if (oItemManager.hasLightningCharm) {
 	chainLightningAt(damage, id, ,false)
 }

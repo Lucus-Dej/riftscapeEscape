@@ -1,9 +1,13 @@
+if (pbCount > pbMax) {
+	exit;
+}
 if (tempGhostTimer > 0) {
 	if (!array_contains(ignoreWalls, other)) {
 		array_push(ignoreWalls, other);
 	}
 	exit;
 }
+show_debug_message(bounceNum)
 if (bounceNum > 0 && canBounce) {
 	array_push(ignoreWalls, other);
 	bounceNum -= 1;

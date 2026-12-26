@@ -49,8 +49,8 @@ if (fire && !oPlayerManager.hasMinionThought) {
 		}
 		if (bulletDelay <= 0) {
 			var dir =  point_direction(x, y, target.x, target.y);
-			playerBulletFire(x, y, dir, bulletSpeed, dmg, oMinonBullet, oTruePlayer);
-			bulletDelay = bulletCoolDown;
+			playerBulletFire(x, y, dir, bulletSpeed, dmg, oMinonBullet, id);
+			bulletCoolDown = global.bullet_delay;
 		}
 	} else {
 		target = noone;

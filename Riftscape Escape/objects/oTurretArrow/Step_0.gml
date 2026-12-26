@@ -18,7 +18,7 @@ if (cooldown > 0) {
 	if (fire) {
 		checker.image_alpha = 0.2;
 		cooldown = delay;
-		var b = bulletFire(x, y, targetDir+90, 36, 20, oArrowBullet, id);
+		var b = bulletFire(x, y, targetDir+90, 48, 20, oArrowBullet, id);
 		b.dotDamage = 2.5;
 		b.dotDelay = 12;
 		b.dotTarget = oTruePlayer;

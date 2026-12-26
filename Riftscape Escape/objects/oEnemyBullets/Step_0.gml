@@ -86,7 +86,17 @@ if (isGhost && isGhosting) {
 } 
 if (homeDuration <= 0)
 speed = finalSpeed;
-
+if (doLineCollCheck) {
+	var line = collision_line(x, y, xprevious, yprevious, oTruePlayer, false, false);
+	show_debug_message(line)
+	if (instance_exists(line)) {
+		show_debug_message("hit player via line check")
+		if (oPlayerManager.iframes <= 0 && ignorePlayerFrames <= 0) {
+			
+			hitPlayer();
+		}
+	}
+}
 isGhosting = false;
 //inCircle = false;
 //currentSpeed = baseSpeed;

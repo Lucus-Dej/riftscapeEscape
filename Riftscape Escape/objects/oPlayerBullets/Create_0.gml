@@ -4,11 +4,11 @@ bounceX = 0;
 bounceY = 0;
 skipDeath = false;
 flying = false;
-tempGhostTimer = 0;
+tempGhostTimer = 6;
 damageArray = [];
 damageTimerArray = [];
 links = [];
-maxLinks = 6;
+maxLinks = 2;
 linkTimer = 0;
 linkCooldown = 12;
 makeTime = global.gameSteps;
@@ -16,7 +16,6 @@ connecter = noone;
 connected = false;
 damage = global.playerDamage;
 critShot = false;
-bounceNum = 0;
 tracking = 0;
 canBounce = false
 canSpread = false;
@@ -96,14 +95,14 @@ if (oPlayerManager.canRich) {
 } else {
 	richCount = 0;
 }
-if (oItemManager.hasHeartPendent) {
-	canBounce = true;
-	bounceNum += 1;
-}
 if (oItemManager.hasUnstableEnergy) {
 	canSpread = true
 	spreadCount = 6+global.playerTime;
 } 
+if (oItemManager.hasHeartPendent) {
+	canBounce = true;
+	bounceNum += 1;
+}
 if (oItemManager.hasMirrorShard) {
 	canBounce = true;
 	bounceNum += 1;
@@ -131,7 +130,5 @@ if (oItemManager.hasBrokenBoomerang) {
 if (oItemManager.hasMagnet || global.playerCanFly) {
 	flying = true
 }
-/*var pbCount = instance_number(oPlayerBullets);
-if (pbCount > 999) {
-	//existance = 4;
-}
+pbCount = 0;
+pbMax = 200;

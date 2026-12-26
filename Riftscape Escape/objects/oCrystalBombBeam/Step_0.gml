@@ -1,7 +1,8 @@
-
-while (!place_meeting(x, y, oIndestructable)) {
+if (spread) {
 	image_xscale += spreadSpeed;
-	//spreadSpeed += 0.01
+	if (place_meeting(x, y, oIndestructable)) {
+		spread = false;
+	}
 }
 if (place_meeting(x, y, oIndestructable)) {
 	spread = false;

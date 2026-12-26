@@ -32,7 +32,7 @@ y += (yTo - y)/(minionSpeed);
 
 if (fire && !oPlayerManager.hasMinionThought) {
 	var dir =  point_direction(x, y, mouse_x, mouse_y);
-	playerBulletFire(x, y, dir, bulletSpeed, global.playerLife*0.045+minionCrownDmgBonus, oMinonBullet, oTruePlayer);
+	playerBulletFire(x, y, dir, bulletSpeed, global.playerLife*0.045+minionCrownDmgBonus, oMinonBullet, id);
 	fire = false;
 } else if (oPlayerManager.hasMinionThought) {
 	if (instance_exists(oEnemy)) {
@@ -42,8 +42,8 @@ if (fire && !oPlayerManager.hasMinionThought) {
 		}
 		if (bulletDelay <= 0) {
 			var dir =  point_direction(x, y, target.x, target.y);
-			playerBulletFire(x, y, dir, bulletSpeed, global.playerLife*0.045+minionCrownDmgBonus, oMinonBullet, oTruePlayer);
-			bulletDelay = bulletCoolDown;
+			playerBulletFire(x, y, dir, bulletSpeed, global.playerLife*0.045+minionCrownDmgBonus, oMinonBullet, id);
+			bulletDelay = global.bullet_delay;
 		}
 	} else {
 		target = noone;

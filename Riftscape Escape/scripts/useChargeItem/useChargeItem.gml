@@ -157,6 +157,15 @@ function useChargeItem(){
 			oItemManager.flagNextShopItemFree = true;
 			break;
 			
+			case oFlipsideBook:
+			oItemManager.luckBonus *= -1;
+			break;
+			
+			case oFlipsidePage:
+			oItemManager.luckBonus *= -1;
+			global.chargeItem = noone;
+			break;
+			
 			case oCriminalRecordPage:
 			oItemManager.flagNextShopItemDiscount = true;
 			global.chargeItem = noone;

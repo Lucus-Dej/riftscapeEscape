@@ -2,6 +2,9 @@ if (contactIframe <= 0 && !other.immuneToContactDmg) {
 	if (oPlayerManager.iframes <= 0) {
 		playerTakeDamage(contactDamage, damageType.contact);
 		audio_play_sound_at(aBite, x, y, 1, 1, 1, 1, false, 1, global.sfxAudio);
+		if (doDot) {
+			callDOT(other, dotDmg, dotTicks, dotDelay, dotT, object_index);
+		}
 	}
 	
 	if (object_index == oTorzling && instance_exists(oTorzolBoss)) {

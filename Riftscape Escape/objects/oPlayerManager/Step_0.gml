@@ -98,6 +98,14 @@ if (tookDamage) {
 	//iframes = 24;
 	tookDamage = false;
 }
+if (global.difficulty == 1) {
+	iframeTotal = 60+(global.playerReality-1)*1.5;
+} else if (global.difficulty == 2) {
+	iframeTotal = 40+(global.playerReality-1)*1.25;
+} else if (global.difficulty >= 3) {
+	iframeTotal = 20+(global.playerReality-1)*1 ;
+}
+
 if (instance_exists(oEnemy)) {
 	global.inCombat = true;
 } else {
@@ -137,7 +145,18 @@ if (fireRate < fireRateCap) {
 } else {
 	global.bullet_delay = fireRate;
 }
-global.playerDamage = (tesseractBonusDamage + baseDamage + oItemManager.effectiveYangBonus + fateDamageBuff + overHealthDamageBuff + boomerangDmg)/staticItemDmgPercent;
+if (instance_exists(oTruePlayer)) {
+	with (oTruePlayer) {
+		if (place_meeting(x, y, oCricleOfFate)) {
+			other.circleDmgBonus = 1 + global.playerFate*0.02;
+		} else {
+			other.circleDmgBonus = 1;
+		}
+	}
+} else {
+	circleDmgBonus = 1;
+}
+global.playerDamage = ((tesseractBonusDamage + baseDamage + oItemManager.effectiveYangBonus + fateDamageBuff + overHealthDamageBuff + boomerangDmg)*circleDmgBonus)/staticItemDmgPercent;
 global.bullet_speed = 5+ sqrt(global.playerReality*0.8);
 global.contactDmg = krostEssenceSpeedBouns*0.8 + dodgeContactDmg;
 if (oItemManager.hasKrostEssence) {
@@ -380,7 +399,7 @@ if (hasDodgeEssence && dodgeDuration > 0 && inDodge) {
 //crystal stuff
 crystalPressed = keyboard_check_pressed(ord(crystalKey));
 if (initCrystal) {
-	crystalCharge = crystalTotal/25;
+	crystalCharge = (crystalTotal/crystalMax)*100;
 	if (crystalTotal <= crystalMax) {
 		if (!lockAbilities)
 		crystalTotal +=1+(cooldownRate)+(realityBombCooldownBoost);

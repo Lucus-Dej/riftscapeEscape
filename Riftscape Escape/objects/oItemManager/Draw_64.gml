@@ -73,7 +73,7 @@ for (var i = 0; i < array_length(itemList); i++) {
 	
 }
 	
-
+if (!oPlayerManager.inLevelMenu)
 if (global.chargeItem != noone) {
     var obj = global.chargeItem.object_index;
     var spr = object_get_sprite(obj);

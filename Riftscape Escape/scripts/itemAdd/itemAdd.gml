@@ -55,6 +55,9 @@ function consumableAdd (_item) {
 }
 function rollConsumable(_mngr, _xBon = 0, _yBon = 0) {
 	var ranCheck = irandom_range(1, 100) + global.playerTime*1.5 - 1.5;
+	if (oItemManager.hasBrokenMagnet) {
+		ranCheck += 6;
+	}
 	if (global.difficulty == 1) {
 		ranCheck += 15;
 	}
@@ -578,11 +581,19 @@ function displayItemFunction(_item){
 		break;
 		
 		// rares
+		case oFlipsideBook:
+		desc = "Flipside: Inverts Your Luck";
+		break;
+		
+		case oFlipsidePage:
+		desc = "Flipside: Inverts Your Luck";
+		break;
+		
 		case oMetalDetector:
 		desc = "Metal Detector: Double The Strength Of Powerups";
 		break;
 		case oBrokenMagnet:
-		desc = "Broken Magnet: Increased Magnet Pull Range";
+		desc = "Dented Magnet: Increased Magnet Pull Range + Increased Chance For Powerups";
 		break;
 		case oBottledLightning:
 		desc = "Bottled Lightning: Killing Enemies With Lightning Damage Attracts Lightning";

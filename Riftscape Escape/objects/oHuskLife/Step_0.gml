@@ -54,7 +54,7 @@ if (instance_exists(oEnemy)) {
 			bulletDelay --;
 		}
 	if (bulletDelay <= 0) {
-		bulletDelay = global.bullet_delay/1+(global.playerThought*0.15);
-		playerBulletFire(x, y, dir, 6, global.playerDamage*0.08 + 0.01 + sqrt(global.playerThought)*0.1, oHuskBullet, id);
+		bulletDelay = global.bullet_delay*0.4;
+		playerBulletFire(x, y, dir, 6, global.playerDamage*0.04 + 0.01 + sqrt(global.playerThought)*0.1, oHuskBullet, id);
 	}
 }

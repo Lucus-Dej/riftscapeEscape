@@ -15,7 +15,7 @@ if (oPlayerManager.hasDodgeFate) {
 }
 damagedList = ds_map_create();
 followPlayer = false;
-damage = global.playerDamage + sqrt(global.playerReality) * 0.65;
+damage = global.playerDamage*0.6 + sqrt(global.playerReality*2.3) * 0.8;
 if (oItemManager.hasLightningCharm) {
 	instance_create_layer(x, y, "Items", oLightningCircle);
 	chainLightningAt(damage, id, , false)

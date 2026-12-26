@@ -1,7 +1,7 @@
-//var pbCount = instance_number(oPlayerBullets);
-//if (pbCount > 99) {
-//	existance -= 0.1*pbCount;
-//}
+pbCount = instance_number(oPlayerBullets);
+if (pbCount > pbMax) {
+	existance -= 6;
+}
 existance--;
 if (oPlayerManager.hasBulletRangeRune) {
 	existance--;
@@ -68,16 +68,15 @@ if (!firedFromTurret && !turretApplied && isTurret) {
 }
 
 if (oItemManager.hasWeightlessHourglass) {
-	
+	image_xscale += 0.005;
+	image_yscale += 0.005;
+	damage += 0.005;
 	if (speed > 0) {
 		speed -= decayRate;
 		if (speed < 0 && speed != 0) {
 			speed = 0;
 		}
-		image_xscale += 0.01;
-		image_yscale += 0.01;
-	
-		damage += 0.01;
+		
 	} 
 }
 if (isTurret && !firedFromTurret && turretApplied) {
@@ -157,6 +156,12 @@ if (instance_exists(target) && !array_contains(damageArray, target)) {
 if (oPlayerManager.canPierce && !pierceDebuffed) {
 	speed *= 0.8
 	pierceDebuffed = true;
+}
+if (primedForLightning) {
+	var i = irandom_range(1, 8)+global.playerTime*0.35;
+	if (i >= 8) {
+		chainLightningAt(damage, id, ,false)
+	}
 }
 if (array_length(damageArray) > 0) {
 	for (var i = array_length(damageArray) - 1; i >= 0; i--) {

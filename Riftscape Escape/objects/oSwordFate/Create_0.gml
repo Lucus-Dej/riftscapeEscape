@@ -1,2 +1,2 @@
 swordAng = oPlayerManager.swordAng;
-damage = global.playerDamage +sqrt(global.playerEssence) * 0.15;
+damage = global.playerDamage*0.6 + oPlayerManager.swordDmgBonus + sqrt(global.playerEssence) * 0.45;

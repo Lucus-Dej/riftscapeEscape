@@ -1,6 +1,9 @@
-function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent = false, _skipMagnet = false) {
+function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent = false, _skipMagnet = false, _bounceNum = 0) {
 	var parent = noone;
-	
+	var bounce = true;
+	if (_bounceNum <= 0) {
+		bounce = false;
+	}
 	if (instance_exists(_owner)) {
 		parent = object_get_parent(_owner.object_index);
 	}
@@ -8,9 +11,9 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 	if (instance_exists(_owner) && _owner.object_index == oTruePlayer) {
 		
 		if (global.playerCanFly) {
-			 b = instance_create_layer(_x, _y, "Flying", _bulletType);
+			 b = instance_create_layer(_x, _y, "Flying", _bulletType,{bounceNum: _bounceNum});
 		} else {
-			 b = instance_create_layer(_x, _y, "Instances", _bulletType);
+			 b = instance_create_layer(_x, _y, "Instances", _bulletType,{bounceNum: _bounceNum});
 		}
 		if (oItemManager.hasPoisonCharm) {
 			var poisCheck = irandom_range(1, 12);
@@ -25,7 +28,7 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 			}
 		}
 	} else {
-		 b = instance_create_layer(_x, _y, "Instances", _bulletType);
+		 b = instance_create_layer(_x, _y, "Instances", _bulletType,{bounceNum: _bounceNum});
 	}
    
 	if (variable_instance_exists(b, "currentSpeed")) {
@@ -79,6 +82,8 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
     b.speed = _speed;
     b.damage = _damage;
     b.owner = _owner;
+	b.bounceNum = _bounceNum;
+	b.canBounce = bounce;
 	if (instance_exists(_owner) && _owner.object_index == oTruePlayer) {
 		var critNum = irandom_range(1, 100) + global.playerTime;
 		if (place_meeting(_owner.x, _owner.y, oCricleOfFate) && oPlayerManager.hasCircleTime) {
@@ -90,13 +95,11 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 		if (critNum >= 100 || oPlayerManager.trueCrit) {
 			oPlayerManager.trueCrit = false;
 			b.damage = _damage * (1.3+(global.playerTime*0.015));
-			b.image_xscale += 0.5;
-			b.image_yscale += 0.5;
+			b.image_xscale += 0.2;
+			b.image_yscale += 0.2;
 			b.image_blend = c_aqua;
 			b.critShot = true;
-			if (b.object_index == oMinonBullet) {
-				b.sprite_index = sMinionFateBullet;
-			}
+			
 			if (!_silent) {
 				audio_play_sound_at(aSniperMiss, x, y, 0, global.maxHearingDist, global.dropOffStarting, global.audioMultiplier, false, 1, global.sfxAudio)
 			}
@@ -108,7 +111,7 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 			if (oItemManager.hasMagnet && oTruePlayer.orbitCount < 16) {
 				var rand = irandom_range(1, 15);
 				if (rand+6 >= 15) {
-					var c =  bulletFire(_x, _y, _dir, _speed, _damage*.4, _bulletType, _owner, false, true);
+					var c =  bulletFire(_x, _y, _dir, _speed, _damage*.4, _bulletType, _owner, false, true,_bounceNum);
 					c.image_xscale -= 0.25;
 					c.image_yscale -= 0.25;
 					c.existance *= 3;
@@ -120,12 +123,13 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 					c.orbitRadius = 0;
 					c.orbitAngle = _dir;
 					c.orbitSpeed = _speed;
+					c.bounceNum = _bounceNum;
+					c.canBounce = bounce;
 				}
 			}
 		}
 	}
-	if (instance_exists(_owner) && instance_exists(id))
-	if (id.object_index == oTruePlayer && !_skipMagnet) {
+	if (instance_exists(_owner) && instance_exists(id) && !_skipMagnet && parent != oEnemy) {
 		var critNum = irandom_range(1, 100) + global.playerTime;
 		if (_bulletType == oMinonBullet && oPlayerManager.hasMinionTime) {
 			critNum *= 2.5;
@@ -133,18 +137,15 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 		if (critNum >= 100 || oPlayerManager.trueCrit) {
 			oPlayerManager.trueCrit = false;
 			b.damage = _damage * (1.3+(global.playerTime*0.015));
-			b.image_xscale += 0.5;
-			b.image_yscale += 0.5;
+			b.image_xscale += 0.2;
+			b.image_yscale += 0.2;
 			b.image_blend = c_aqua;
 			b.critShot = true;
-			if (b.object_index == oMinonBullet) {
-				b.sprite_index = sMinionFateBullet;
-			}
 		}
 		if (oItemManager.hasMagnet && oTruePlayer.orbitCount < 16) {
 		var rand = irandom_range(1, 15);
 			if (rand+global.playerTime >= 15) {
-				var c =  bulletFire(_x, _y, _dir, _speed, _damage*.4, _bulletType, _owner, false, true);
+				var c =  bulletFire(_x, _y, _dir, _speed, _damage*.4, _bulletType, _owner, false, true, _bounceNum);
 				c.image_xscale -= 0.25;
 				c.image_yscale -= 0.25;
 				c.existance *= 3;
@@ -156,6 +157,8 @@ function bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner, _silent 
 				c.orbitRadius = 0;
 				c.orbitAngle = _dir;
 				c.orbitSpeed = _speed;
+				c.bounceNum = _bounceNum;
+				c.canBounce = bounce;
 			}
 		}
 	}
@@ -174,8 +177,23 @@ function playerBulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner) {
 	if (!instance_exists(_owner)) {
 		exit;
 	}
+	
 	var parent = object_get_parent(_owner.object_index);
-	 var b =  bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner);   //instance_create_layer(_x, _y, "Instances", _bulletType);
+	var numBounce = 0;
+	var shouldBounce = false;
+	if (oItemManager.hasHeartPendent) {
+		shouldBounce = true;
+		numBounce += 1;
+	}
+	if (oItemManager.hasMirrorShard) {
+		shouldBounce = true;
+		numBounce += 1;
+	} 
+	if (oItemManager.hasDirtyMirror) {
+		shouldBounce = true;
+		numBounce += 3;
+	}
+	 var b =  bulletFire(_x, _y, _dir, _speed, _damage, _bulletType, _owner,,,numBounce);   //instance_create_layer(_x, _y, "Instances", _bulletType);
 	 if (variable_instance_exists(b, "currentSpeed")) {
 		 b.currentSpeed = _speed;
 	 }

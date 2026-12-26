@@ -5,6 +5,6 @@ flagDestroy = false;
 bulletDelay = 0;
 bulletCooldown = bulletDelay;
 target = noone;
-existance = 900;
+existance = 180;
 doRefund = false;
 existanceTot = existance;

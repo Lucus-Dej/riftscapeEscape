@@ -108,7 +108,6 @@ function connectRoom(_doorConnector, _doorDir, _room, _roomOwner, _force) {
 		
 		if (obj == oGhostBarrier) {
 			if (obj == neededDoorObj) {
-				show_debug_message("I HAVE FOUND THE MATCHING DOOR")
 				newInst.checked = true;
 				newInst.spawned = true;
 				newInst.onStart = true;
@@ -117,7 +116,6 @@ function connectRoom(_doorConnector, _doorDir, _room, _roomOwner, _force) {
 				newInst.validForSpecialRoom = true
 			}
 			newInst.RoomID = oFloorManager.IDCount +1;
-			//if (doorType == "boss") newInst.state = doorState.init
 		}
 		if (obj == oSpawnSpawner) {
 			spawner = newInst;

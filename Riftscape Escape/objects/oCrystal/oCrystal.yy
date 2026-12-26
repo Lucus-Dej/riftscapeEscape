@@ -2,10 +2,7 @@
   "$GMObject":"",
   "%Name":"oCrystal",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":7,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"oCrystal",
@@ -15,8 +12,8 @@
     "path":"folders/playerstuff/Abilities/SHATTERCRYSTALS.yy",
   },
   "parentObjectId":{
-    "name":"oPlayerAbilities",
-    "path":"objects/oPlayerAbilities/oPlayerAbilities.yy",
+    "name":"oPlayerBombParent",
+    "path":"objects/oPlayerBombParent/oPlayerBombParent.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

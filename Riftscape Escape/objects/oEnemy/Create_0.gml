@@ -2,6 +2,11 @@ if (tempEnem) {
 	egg.diff = spawnWeight;
 	instance_destroy();
 }
+doDot = false;
+dotDmg = 0;
+dotTicks = 0;
+dotDelay = 0;
+dotT = dotType.fire;
 xScaleBonus = 0;
 yScaleBonus = 0;
 baseXscale = 1;

@@ -204,7 +204,7 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 		if ((_type == damageType.dotLightning || _type == damageType.playerLightning) && oItemManager.hasBottledLightning) {
 			instance_create_layer(oPlayerManager.lastKilledX, oPlayerManager.lastKilledY, "Instances", oLightningCircle)
 		}
-	
+		
 		
 		if (instance_exists(oElementalAura)) {
 			with (oElementalAura) {
@@ -223,6 +223,10 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 		} else {
 			oItemManager.elementalAuraPoints += oItemManager.elementalAuraPointsOnKill;
 		}
+		if (oPlayerManager.hasCrystalEssence && _type == damageType.bomb) {
+			blood = instance_create_layer(_source.x, _source.y, "Instances", oEssenceCrystal)
+		}
+		oPlayerManager.hasBombKilled = true;
 		if (oItemManager.hasActionFigure) {
 			var figure = instance_create_layer(oPlayerManager.lastKilledX, oPlayerManager.lastKilledY, "Instances", oActionFigureAttack);
 			figure.bullet = _bullet;
@@ -283,7 +287,7 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 						showChallenge("beatBossWithOnlyDodge")
 					}
 					
-					if (dmgCheck == damageType.husk && !global.meta.challenges.beatBossWithOnlyHus) {
+					if (dmgCheck == damageType.husk && !global.meta.challenges.beatBossWithOnlyHusk) {
 						global.meta.challenges.beatBossWithOnlyHusk = true;
 						showChallenge("beatBossWithOnlyHusk")
 					}
@@ -320,11 +324,12 @@ function enemyTakeDamage(_dmg, _source, _isDot = false, _trueDmg = false, _type 
 			}
 			if (xp > 0) {
 				oPlayerManager.swordKills++;
-				oPlayerManager.swordDmgBonus = sqrt(oPlayerManager.swordKills)*1.3 - 1.2;
+				oPlayerManager.swordDmgBonus = sqrt(oPlayerManager.swordKills)*1.6 - 1.5;
 			}
 		}
 	}
 }
+
 function playerTakeDamage(_dmg, _type = damageType.basic, _source = noone, _ignoreIframes = false) {
 	if (oPlayerManager.iframes <= 0 || _ignoreIframes) {
 		if (instance_exists(oJavWarMinion)) {

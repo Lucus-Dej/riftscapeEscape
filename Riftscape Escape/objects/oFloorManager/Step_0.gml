@@ -67,7 +67,9 @@ if (floorState == genState.complete ) {
 		floorState = genState.buildingSpecialRooms;
 		//instance_destroy(oRoomReserve)
 } else if (floorState == genState.buildingSpecialRooms) {
-	
+	for (var i = 0; i < array_length(bossDoorArray); i++) {
+		
+	}
 	
 	var bossFlag = false;
 	var bossIndex = irandom(array_length(bossDoorArray)-1);

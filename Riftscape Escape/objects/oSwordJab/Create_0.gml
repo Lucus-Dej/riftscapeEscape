@@ -25,4 +25,4 @@ maxJabRadius = 48;
 flipped = false;
 increaseRate = 4;
 
-damage = (global.playerDamage + oPlayerManager.swordDmgBonus + sqrt(global.playerEssence) * 0.45)*0.1;
+damage = (global.playerDamage*0.6 + oPlayerManager.swordDmgBonus + sqrt(global.playerEssence) * 0.45)*0.1;

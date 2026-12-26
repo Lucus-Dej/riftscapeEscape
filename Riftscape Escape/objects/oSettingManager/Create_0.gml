@@ -93,6 +93,9 @@ global.meta = {
 		
 		
 		// item unlocks
+		
+		gotItemFlipside: false, 
+		
 		gotItemGoldCoin: false,
 		
 		gotItemItemsPlus: false,
@@ -168,9 +171,9 @@ global.meta = {
 	}
 }
 
-//resetSave()
-loadGame()
-unlockChallenges()
+//resetSave();
+loadGame();
+unlockChallenges();
 //calculateDustLevel(global.lifestats.dust)
 // challenge checking;
 if (global.meta.levels.unlockedLibrary || 
@@ -548,6 +551,15 @@ global.metaChallengeArray = {
 			arIndex: tempIndex++,
 			hint: "For A Rainy Day...",
 			desc: "Store More Than 99,999XP In Your Vault",
+		},
+		
+		gotItemFlipside: {
+			title: "Flipside",
+			spr: sFlipside,
+			sprIndex: 0,
+			arIndex: tempIndex++,
+			hint: "Burn The Witch!",
+			desc: "Try To Harm Alextra With Fire",
 		},
 		
 		gotItemWaterdamagedNote: {

@@ -1,3 +1,6 @@
+if (pbCount > pbMax) {
+	exit;
+}
 if (!array_contains(damageArray, other.id)) {
 	array_push(damageArray, other.id);
 	array_push(damageTimerArray, 0);
@@ -111,7 +114,7 @@ if (bounceNum > 0 && canBounce) {
 	}
 	if (oItemManager.hasHeartPendent) {
 		damage *= 0.65;
-		var copy = bulletFire(nx, ny, newDir+15, newSpeed, damage, object_index, self);
+		var copy = bulletFire(nx, ny, newDir+15, newSpeed, damage, object_index, self,,,bounceNum);
 		if (tracking > 0) {
 			//copy.tempGhostTimer = 3;
 			copy.ignoreWall = ignoreWall;
@@ -119,7 +122,7 @@ if (bounceNum > 0 && canBounce) {
 		copyBullet(id, copy)
 		newDir -= 15;
 	}
-	var copy = bulletFire(nx, ny, newDir, newSpeed, damage, object_index, self);
+	var copy = bulletFire(nx, ny, newDir, newSpeed, damage, object_index, self,,,bounceNum);
 	if (tracking > 0) {
 		//copy.tempGhostTimer = 3;
 		copy.ignoreWall = ignoreWall;

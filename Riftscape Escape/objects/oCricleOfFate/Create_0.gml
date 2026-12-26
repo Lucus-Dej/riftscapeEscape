@@ -1,5 +1,5 @@
 event_inherited();
-existance = 1000;
+existance = 600;
 existanceTot = existance;
 doRefund = false;
 playerOnCircle = false;

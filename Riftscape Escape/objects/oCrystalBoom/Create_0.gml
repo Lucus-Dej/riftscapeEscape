@@ -1,6 +1,3 @@
-damagedList = ds_map_create();
-damage = 2 + global.playerDamage * 0.7 + sqrt(global.playerTime) * 1.2;
-existance = 12;
-didColide = false;
-hasSpawned = false;
-shotBeams = false;
+event_inherited();
+damage = 1.4 + global.playerDamage * 1.1 + sqrt(global.playerTime*3.6) * 1.6;
+child = false;

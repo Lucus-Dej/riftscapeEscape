@@ -6,7 +6,6 @@ if (passiveSwitch && RoomID != -1) {
 		switchTimer--;
 	}
 	if (switchTimer <= 0 && Manager != noone) {
-		show_debug_message("OH MY GOD BRUH")
 		switchTimer = switchCooldown;
 		if (instance_exists(currentTurret)) {
 			instance_destroy(currentTurret);

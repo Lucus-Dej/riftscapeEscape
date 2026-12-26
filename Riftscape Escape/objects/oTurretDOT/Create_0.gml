@@ -23,8 +23,8 @@ switch (elementType) {
 	type = "poison";
 	break;
 	case "ice":
-	dotDmg = 1.5;
-	dotTicks = 8;
+	dotDmg = 1.2;
+	dotTicks = 16;
 	type = "ice";
 	spr = sTurretDOTIce;
 	break;
